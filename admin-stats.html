@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>סטטיסטיקה – Kosher Latvia</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2024;--muted:#6b7280;--line:#e3e6ea;--brand:#0f766e}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+h1{font-size:17px;margin:0}
+select,button{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+main{padding:14px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h2{font-size:15px;margin:0 0 10px;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;grid-column:1/-1}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.kpi b{display:block;font-size:26px}
+.kpi span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:start;padding:5px 6px;border-bottom:1px solid #eef1f4}
+th{color:var(--muted);font-weight:600;font-size:12px}
+.bar{height:6px;background:#e6f4f2;border-radius:3px;overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--brand)}
+.chart{display:flex;align-items:flex-end;gap:2px;height:110px}
+.chart div{flex:1;background:var(--brand);border-radius:2px 2px 0 0;min-height:1px}
+.muted{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>סטטיסטיקה</h1>
+  <select id="days">
+    <option value="7">7 ימים</option>
+    <option value="30">30 ימים</option>
+    <option value="90" selected>90 ימים</option>
+    <option value="365">שנה</option>
+  </select>
+  <button id="reload">רענן</button>
+  <a href="admin-local.html" style="margin-inline-start:auto;color:var(--brand);text-decoration:none">חזרה לניהול מוצרים</a>
+</header>
+<main id="out"><p class="muted">טוען נתונים...</p></main>
+<script>
+(function(){
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function pct(v,max){return Math.round((v/(max||1))*100)}
+  function table(rows,label,mapKey){
+    if(!rows||!rows.length) return '<p class="muted">אין נתונים עדיין</p>';
+    var max=rows[0].count;
+    return '<table><tr><th>'+label+'</th><th style="width:70px">פעמים</th></tr>'+
+      rows.map(function(r){
+        var name=mapKey?mapKey(r.key):r.key;
+        return '<tr><td>'+esc(name)+'<div class="bar"><i style="width:'+pct(r.count,max)+'%"></i></div></td><td>'+r.count+'</td></tr>';
+      }).join('')+'</table>';
+  }
+  function chart(daily){
+    if(!daily||!daily.length) return '';
+    var max=Math.max.apply(null,daily.map(function(d){return d.views}))||1;
+    return '<div class="chart">'+daily.map(function(d){
+      var h=Math.max(1,Math.round((d.views/max)*100));
+      return '<div title="'+d.date+': '+d.views+' צפיות" style="height:'+h+'%"></div>';
+    }).join('')+'</div>';
+  }
+  var names={};
+  function productName(id){
+    var p=(window.KOSHER_DATA&&window.KOSHER_DATA.products||[]).filter(function(x){return x.id===id})[0];
+    if(!p) return id;
+    return (p.he&&p.he.name)||(p.en&&p.en.name)||id;
+  }
+  function render(d){
+    var out=document.getElementById('out');
+    out.innerHTML=
+      '<div class="kpis">'+
+        '<div class="kpi"><b>'+d.totals.views+'</b><span>צפיות בעמודים</span></div>'+
+        '<div class="kpi"><b>'+d.totals.searches+'</b><span>חיפושים</span></div>'+
+        '<div class="kpi"><b>'+d.totals.opens+'</b><span>פתיחות מוצר</span></div>'+
+      '</div>'+
+      '<section class="card" style="grid-column:1/-1"><h2>צפיות לפי יום</h2>'+chart(d.daily)+
+        '<p class="muted">'+d.range.from+' עד '+d.range.to+'</p></section>'+
+      '<section class="card"><h2>עמודים</h2>'+table(d.pages,'עמוד')+'</section>'+
+      '<section class="card"><h2>מאיפה הגיעו</h2>'+table(d.referrers,'מקור')+'</section>'+
+      '<section class="card"><h2>שפות</h2>'+table(d.languages,'שפה')+'</section>'+
+      '<section class="card"><h2>30 החיפושים הנפוצים</h2>'+table(d.topSearches,'חיפוש')+'</section>'+
+      '<section class="card"><h2>חיפושים בלי תוצאות</h2>'+table(d.zeroResultSearches,'חיפוש')+'</section>'+
+      '<section class="card"><h2>30 המוצרים שנפתחו הכי הרבה</h2>'+table(d.topProducts,'מוצר',productName)+'</section>';
+  }
+  function load(){
+    var days=document.getElementById('days').value;
+    document.getElementById('out').innerHTML='<p class="muted">טוען נתונים...</p>';
+    fetch('/api/stats?days='+days,{credentials:'same-origin'}).then(function(r){
+      if(r.status===401){location.href='/admin.html';throw new Error('unauthorized')}
+      return r.json();
+    }).then(render).catch(function(e){
+      document.getElementById('out').innerHTML='<p class="muted">לא הצלחתי לטעון סטטיסטיקה. '+
+        'הנתונים זמינים רק כשהאתר מתארח ב־Cloudflare Pages עם ה־API פעיל.</p>';
+    });
+  }
+  document.getElementById('days').onchange=load;
+  document.getElementById('reload').onclick=load;
+  load();
+})();
+</script>
+<script src="data.js"></script>
+</body>
+</html>

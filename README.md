@@ -79,3 +79,27 @@ admin.html (ניהול מוצרים מהדפדפן) ורישום הסטטיסט�
   2. Cloudflare Pages: בוחרים את שם הפרויקט, ומקבלים <שם>.pages.dev.
   3. GitHub Pages: <משתמש>.github.io/<ריפו>.
 - דומיין משלך (למשל kosherlatvia.lv): רוכשים דומיין, ואז Netlify או Cloudflare נותנים חיבור אוטומטי עם תעודת SSL חינם.
+
+## הגנת סיסמה וסטטיסטיקה (Cloudflare Pages)
+GitHub Pages לא יכול להריץ שרת, ולכן סיסמה אמיתית וסטטיסטיקות דורשות אחסון שמריץ קוד. Cloudflare Pages עושה את זה בחינם.
+
+### מה כבר בנוי בחבילה
+- functions/_middleware.js — שער סיסמה על admin.html, admin-local.html ו־admin-stats.html
+- functions/api/login.js, logout.js — התחברות עם קוקי חתום ל־7 ימים
+- functions/api/t.js — קולט את אירועי השימוש שהאתר כבר שולח (צפייה, חיפוש, פתיחת מוצר)
+- functions/api/stats.js — מחזיר סיכום: לפי ימים, עמודים, מקורות הגעה, שפות, 30 חיפושים נפוצים, חיפושים בלי תוצאות, 30 מוצרים נפתחים, וציון פופולריות ל־30 יום
+- admin-stats.html — מסך הסטטיסטיקה עם גרף יומי וטבלאות
+
+### שלבי ההתקנה
+1. פותח חשבון ב https://dash.cloudflare.com ומוסיף Pages, ואז Connect to Git ובוחר את הריפו kosher-latvia.
+2. Build command: ריק. Build output directory: `/`.
+3. בהגדרות הפרויקט: Functions ואז KV namespace bindings, יוצר namespace בשם KL_STATS ומקשר אותו בשם KL_STATS.
+4. Environment variables: מוסיף ADMIN_PASSWORD (הסיסמה שלך) ו־ADMIN_SECRET (מחרוזת אקראית ארוכה, למשל 40 תווים).
+5. Deploy. מעכשיו admin.html מבקש סיסמה, ו־admin-stats.html מציג את הנתונים.
+6. האתר החי נמצא בכתובת <שם>.pages.dev, ואפשר לחבר דומיין משלך.
+
+### מה חשוב לדעת
+1. הסטטיסטיקות מתחילות להיאסף מרגע ההעלאה. הנתונים ההיסטוריים שנאספו ב־Tab לא עוברים לכאן.
+2. הנתונים נשמרים ב־KV, בלי עוגיות ובלי מזהים אישיים, רק מונה צפיות, מונחי חיפוש ופתיחות מוצר.
+3. ציון הפופולריות מוצג במסך הסטטיסטיקה. כדי שישפיע על סדר המוצרים באתר צריך לחבר אותו לשדה popularity בנתונים, וזה שלב נוסף.
+4. להגנה חזקה יותר מסיסמה: Cloudflare Zero Trust ואז Access, עם קוד חד־פעמי למייל, חינם עד 50 משתמשים.
