@@ -1,5 +1,6 @@
 // Password gate for the admin pages. Requires env.ADMIN_PASSWORD and env.ADMIN_SECRET.
-const PROTECTED = ["/admin.html", "/admin-local.html", "/admin-stats.html"];
+// Cloudflare Pages serves clean URLs (/admin), so match both forms.
+const PROTECTED = /^\/(admin|admin-local|admin-stats)(\.html)?$/;
 
 function b64url(buf) {
   return btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -25,7 +26,7 @@ export async function validCookie(request, secret) {
 export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
-  if (!PROTECTED.includes(url.pathname)) return next();
+  if (!PROTECTED.test(url.pathname)) return next();
   if (await validCookie(request, env.ADMIN_SECRET)) return next();
   return new Response(loginPage(), { status: 401, headers: { "content-type": "text/html; charset=utf-8" } });
 }
