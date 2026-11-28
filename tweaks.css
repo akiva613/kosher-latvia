@@ -1,0 +1,17 @@
+/* Local tweaks: image placeholder + fade-in, hide the photo-only filter, store link */
+.thumb img, .m-img img, img[loading="lazy"] {
+  background: linear-gradient(110deg, #eef1f4 8%, #f6f8f9 18%, #eef1f4 33%);
+  background-size: 200% 100%;
+  animation: klShimmer 1.2s linear infinite;
+}
+.thumb img.ld, .m-img img.ld, img[loading="lazy"].ld {
+  animation: none;
+  background: #eef1f4;
+  opacity: 1;
+  transition: opacity .18s ease-out;
+}
+.thumb img:not(.ld), .m-img img:not(.ld) { opacity: .999; }
+@keyframes klShimmer { 0%{background-position: 0 0} 100%{background-position: -200% 0} }
+label.pv-chip:has(#withphoto) { display: none !important; }
+.kl-store-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:inherit;font-size:14px;padding:6px 10px;border-radius:99px;border:1px solid currentColor;opacity:.85}
+.kl-store-link:hover{opacity:1}

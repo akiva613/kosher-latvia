@@ -2,11 +2,331 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="refresh" content="0; url=admin-local.html">
 <title>ניהול – Kosher Latvia</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#1a1d21;--muted:#697586;--line:#e2e6eb;--brand:#0f766e;--danger:#b91c1c;--warn:#fff6e5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+button,input,select,textarea{font:inherit}
+header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:10px 12px}
+.hrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h1{font-size:16px;margin:0;font-weight:700;flex:1 1 auto;min-width:0}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:99px;cursor:pointer;font-size:15px}
+.tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:10px;cursor:pointer;font-size:15px}
+.btn.p{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn.d{color:var(--danger);border-color:#f0c9c9}
+.btn:disabled{opacity:.5}
+main{padding:12px;max-width:1100px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.filters .full{grid-column:1/-1}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chips label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:8px 12px;font-size:14px;background:#fff;cursor:pointer}
+.chips input{width:auto;margin:0}
+input[type=text],input[type=search],input[type=url],select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+textarea{min-height:80px;resize:vertical}
+label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.prow{display:flex;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff;cursor:pointer;align-items:center}
+.prow img,.prow .ph{width:46px;height:46px;border-radius:9px;object-fit:cover;background:#eef1f4;flex:0 0 auto;display:grid;place-items:center;font-size:20px}
+.prow .t{min-width:0;flex:1}
+.prow .t b{display:block;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow .t small{color:var(--muted);font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{font-size:11px;padding:2px 7px;border-radius:99px;background:#eef1f4;color:var(--muted);margin-inline-start:4px}
+.tag.o{background:#fdeaea;color:#a32727}
+.tag.n{background:#fff4d6;color:#7a5b12}
+.sheet{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding:12px;display:none}
+.sheet.on{display:block}
+.sheet .bar{position:sticky;top:0;background:var(--bg);padding:6px 0 10px;display:flex;gap:8px;z-index:2}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+.thumbbox{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.thumbbox figure{margin:0;text-align:center}
+.thumbbox img{width:92px;height:92px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#eef1f4}
+.thumbbox figcaption{font-size:12px;color:var(--muted)}
+.stlist{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px}
+.stlist label{display:flex;gap:8px;align-items:center;padding:7px 6px;font-size:15px}
+.stlist input{width:auto}
+.hint{font-size:13px;color:var(--muted)}
+.warn{background:var(--warn);border:1px solid #f0dcb0;border-radius:10px;padding:10px;font-size:14px;margin:10px 0}
+iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:12px;background:#fff}
+.empty{color:var(--muted);text-align:center;padding:20px}
+.fab{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;border:0;border-radius:99px;padding:14px 18px;background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(15,118,110,.35);font-size:15px;cursor:pointer}
+@media(min-width:641px){.fab{display:none}}
+</style>
 </head>
-<body style="font:15px system-ui;padding:24px">
-<p>מעביר לעמוד הניהול... <a href="admin-local.html">לחץ כאן אם לא עבר אוטומטית</a></p>
+<body>
+<header>
+  <div class="hrow">
+    <h1>ניהול Kosher Latvia</h1>
+    <button class="btn" id="saveDl">הורדה</button>
+    <button class="btn p" id="saveGh">שמירה</button>
+    <button class="btn d" id="logout">יציאה</button>
+  </div>
+  <div class="tabs" id="tabs">
+    <button data-tab="products" class="on">מוצרים</button>
+    <button data-tab="stores">חנויות</button>
+    <button data-tab="symbols">כשרויות</button>
+    <button data-tab="stats">סטטיסטיקה</button>
+    <button data-tab="settings">הגדרות</button>
+  </div>
+</header>
+<main id="view"></main>
+<button class="fab" id="fabAdd">+ מוצר</button>
+<div class="sheet" id="sheet"><div class="bar" id="sheetBar"></div><div id="sheetBody"></div></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var D=window.KOSHER_DATA||{products:[],categories:[],stores:[]};
+  D.products=D.products||[]; D.stores=D.stores||[]; D.categories=D.categories||[]; D.symDefs=D.symDefs||[];
+  var tab='products', sel=null, dirty=false;
+  var F={q:'',cat:'',noimg:false,oos:false,nostore:false,nm:false};
+  var cfg={}; try{cfg=JSON.parse(localStorage.getItem('kl-admin-cfg')||'{}')}catch(e){}
+
+  function $(s,r){return (r||document).querySelector(s)}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function catName(id){var c=D.categories.filter(function(x){return x.id===id})[0];return c?(c.he||c.en||id):id}
+  function catIcon(id){var c=D.categories.filter(function(x){return x.id===id})[0];return c&&c.icon?c.icon:'📦'}
+  function mark(){dirty=true}
+
+  /* ---------- products ---------- */
+  function matches(p){
+    if(F.cat && p.cat!==F.cat) return false;
+    if(F.noimg && p.img) return false;
+    if(F.oos && !p.outOfStock) return false;
+    if(F.nm && !p.notMehadrin) return false;
+    if(F.nostore && (p.stores||[]).length) return false;
+    var q=F.q.toLowerCase().trim();
+    if(!q) return true;
+    var hay=[p.he&&p.he.name,p.en&&p.en.name,p.ru&&p.ru.name,p.brand,p.cat,(p.stores||[]).join(' '),(p.symbols||[]).join(' ')].join(' ').toLowerCase();
+    return hay.indexOf(q)>=0;
+  }
+  function productsView(){
+    var rows=D.products.filter(matches);
+    var opts=D.categories.map(function(c){return '<option value="'+esc(c.id)+'"'+(F.cat===c.id?' selected':'')+'>'+esc((c.icon?c.icon+' ':'')+(c.he||c.en||c.id))+'</option>'}).join('');
+    var html='<div class="card"><div class="filters">'+
+      '<div class="full"><input type="search" id="fq" placeholder="חיפוש מוצר, מותג, חנות" value="'+esc(F.q)+'"></div>'+
+      '<div><select id="fcat"><option value="">כל הקטגוריות</option>'+opts+'</select></div>'+
+      '<div><button class="btn" id="fclear">נקה סינון</button></div></div>'+
+      '<div class="chips">'+
+        '<label><input type="checkbox" id="fnoimg"'+(F.noimg?' checked':'')+'> בלי תמונה</label>'+
+        '<label><input type="checkbox" id="foos"'+(F.oos?' checked':'')+'> אזל מהמלאי</label>'+
+        '<label><input type="checkbox" id="fnm"'+(F.nm?' checked':'')+'> לא מהדרין</label>'+
+        '<label><input type="checkbox" id="fnostore"'+(F.nostore?' checked':'')+'> בלי חנות</label>'+
+      '</div><p class="hint" style="margin:10px 0 0">'+rows.length+' מתוך '+D.products.length+' מוצרים</p></div>'+
+      '<div id="plist">'+ (rows.length? rows.map(function(p){
+        var img=p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'<div class="ph">'+catIcon(p.cat)+'</div>';
+        return '<div class="prow" data-id="'+esc(p.id)+'">'+img+'<div class="t"><b>'+(esc(p.he&&p.he.name)||esc(p.brand)||p.id)+
+          (p.outOfStock?'<span class="tag o">אזל</span>':'')+(p.notMehadrin?'<span class="tag n">✻</span>':'')+
+          (!p.img?'<span class="tag">בלי תמונה</span>':'')+'</b><small>'+esc(p.brand||'')+' · '+esc(catName(p.cat))+' · '+esc((p.stores||[]).join(', ')||'בלי חנות')+'</small></div></div>';
+      }).join('') : '<p class="empty">אין תוצאות</p>')+'</div>';
+    $('#view').innerHTML=html;
+    $('#fq').oninput=function(){F.q=this.value;var s=this.selectionStart;productsView();var q=$('#fq');q.focus();q.setSelectionRange(s,s)};
+    $('#fcat').onchange=function(){F.cat=this.value;productsView()};
+    $('#fnoimg').onchange=function(){F.noimg=this.checked;productsView()};
+    $('#foos').onchange=function(){F.oos=this.checked;productsView()};
+    $('#fnm').onchange=function(){F.nm=this.checked;productsView()};
+    $('#fnostore').onchange=function(){F.nostore=this.checked;productsView()};
+    $('#fclear').onclick=function(){F={q:'',cat:'',noimg:false,oos:false,nostore:false,nm:false};productsView()};
+    Array.prototype.forEach.call(document.querySelectorAll('.prow'),function(el){el.onclick=function(){openProduct(el.getAttribute('data-id'))}});
+  }
+
+  function openProduct(id){
+    var p=D.products.filter(function(x){return x.id===id})[0];
+    if(!p){p={id:'p'+Date.now().toString(36),cat:(D.categories[0]||{}).id||'',brand:'',symbols:[],notMehadrin:false,outOfStock:false,natural:false,stores:[],img:'',img2:'',he:{name:'',details:''},en:{name:'',details:''},ru:{name:'',details:''},review:''};D.products.unshift(p);mark()}
+    sel=id;
+    var catOpts=D.categories.map(function(c){return '<option value="'+esc(c.id)+'"'+(p.cat===c.id?' selected':'')+'>'+esc((c.icon?c.icon+' ':'')+(c.he||c.en||c.id))+'</option>'}).join('');
+    var storeBox=D.stores.map(function(s){return '<label><input type="checkbox" data-store="'+esc(s.name)+'"'+((p.stores||[]).indexOf(s.name)>=0?' checked':'')+'> '+esc(s.name)+'</label>'}).join('')||'<p class="hint">אין חנויות עדיין</p>';
+    var symNames={};(D.symDefs||[]).forEach(function(s){if(s.key)symNames[s.key]=s.logo});
+    (p.symbols||[]).forEach(function(s){if(!symNames[s])symNames[s]=''});
+    var symBox=Object.keys(symNames).map(function(k){return '<label><input type="checkbox" data-sym="'+esc(k)+'"'+((p.symbols||[]).indexOf(k)>=0?' checked':'')+'> '+esc(k)+'</label>'}).join('')||'<p class="hint">לא הוגדרו כשרויות</p>';
+    $('#sheetBar').innerHTML='<button class="btn" id="closeSheet">סגור</button><span style="flex:1"></span><button class="btn d" id="delP">מחק</button><button class="btn p" id="applyP">שמור מוצר</button>';
+    $('#sheetBody').innerHTML=
+      '<div class="card">'+
+      '<label class="f">שם בעברית</label><input type="text" id="he_name" value="'+esc(p.he&&p.he.name)+'">'+
+      '<div class="grid3"><div><label class="f">אנגלית</label><input type="text" id="en_name" value="'+esc(p.en&&p.en.name)+'"></div>'+
+      '<div><label class="f">רוסית</label><input type="text" id="ru_name" value="'+esc(p.ru&&p.ru.name)+'"></div>'+
+      '<div><label class="f">מותג</label><input type="text" id="brand" value="'+esc(p.brand)+'"></div></div>'+
+      '<label class="f">קטגוריה</label><select id="cat">'+catOpts+'</select>'+
+      '<label class="f">תיאור עברית</label><textarea id="he_det">'+esc(p.he&&p.he.details)+'</textarea>'+
+      '<label class="f">תיאור אנגלית</label><textarea id="en_det">'+esc(p.en&&p.en.details)+'</textarea>'+
+      '<label class="f">תיאור רוסית</label><textarea id="ru_det">'+esc(p.ru&&p.ru.details)+'</textarea>'+
+      '</div>'+
+      '<div class="card"><label class="f">תמונות</label><div class="thumbbox">'+
+        '<figure><img id="t1" src="'+esc(p.img||'')+'" alt=""><figcaption>תמונה 1</figcaption><button class="btn" data-pick="img" style="margin-top:6px">החלף</button></figure>'+
+        '<figure><img id="t2" src="'+esc(p.img2||'')+'" alt=""><figcaption>תמונה 2</figcaption><button class="btn" data-pick="img2" style="margin-top:6px">החלף</button></figure>'+
+      '</div><input type="text" id="img" placeholder="נתיב תמונה 1" value="'+esc(p.img||'')+'" style="margin-top:8px">'+
+      '<input type="text" id="img2" placeholder="נתיב תמונה 2 (אופציונלי)" value="'+esc(p.img2||'')+'" style="margin-top:6px">'+
+      '<input type="file" id="file" accept="image/*" style="display:none"></div>'+
+      '<div class="card"><label class="f">חנויות</label><div class="stlist">'+storeBox+'</div>'+
+      '<label class="f">כשרויות</label><div class="stlist">'+symBox+'</div>'+
+      '<div class="chips" style="margin-top:10px">'+
+        '<label><input type="checkbox" id="oos"'+(p.outOfStock?' checked':'')+'> אזל מהמלאי</label>'+
+        '<label><input type="checkbox" id="nm"'+(p.notMehadrin?' checked':'')+'> לא מהדרין</label>'+
+        '<label><input type="checkbox" id="nat"'+(p.natural?' checked':'')+'> מוצר טבעי</label>'+
+      '</div></div>';
+    $('#sheet').classList.add('on');
+    $('#closeSheet').onclick=closeSheet;
+    $('#applyP').onclick=function(){
+      p.he=p.he||{};p.en=p.en||{};p.ru=p.ru||{};
+      p.he.name=$('#he_name').value.trim(); p.en.name=$('#en_name').value.trim(); p.ru.name=$('#ru_name').value.trim();
+      p.brand=$('#brand').value.trim(); p.cat=$('#cat').value;
+      p.he.details=$('#he_det').value; p.en.details=$('#en_det').value; p.ru.details=$('#ru_det').value;
+      p.img=$('#img').value.trim(); p.img2=$('#img2').value.trim();
+      p.stores=Array.prototype.filter.call(document.querySelectorAll('[data-store]'),function(e){return e.checked}).map(function(e){return e.getAttribute('data-store')});
+      p.symbols=Array.prototype.filter.call(document.querySelectorAll('[data-sym]'),function(e){return e.checked}).map(function(e){return e.getAttribute('data-sym')});
+      p.outOfStock=$('#oos').checked; p.notMehadrin=$('#nm').checked; p.natural=$('#nat').checked;
+      dirty=true; closeSheet(); productsView();
+    };
+    $('#delP').onclick=function(){
+      if(!confirm('למחוק את המוצר?')) return;
+      D.products=D.products.filter(function(x){return x.id!==p.id}); dirty=true; closeSheet(); productsView();
+    };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pick]'),function(b){
+      b.onclick=function(){ var which=b.getAttribute('data-pick'); $('#file').onchange=function(ev){
+        var f=ev.target.files[0]; if(!f) return; var r=new FileReader();
+        r.onload=function(){ $('#img') && (which==='img'? $('#img').value=r.result : $('#img2').value=r.result); $('#'+(which==='img'?'t1':'t2')).src=r.result; mark(); };
+        r.readAsDataURL(f);
+      }; $('#file').click(); };
+    });
+  }
+  function closeSheet(){ $('#sheet').classList.remove('on'); }
+
+  /* ---------- stores ---------- */
+  function storesView(){
+    $('#view').innerHTML='<div class="card"><h2 style="font-size:16px;margin:0 0 10px">חנויות ('+D.stores.length+')</h2>'+
+      D.stores.map(function(s,i){return '<div class="prow" style="cursor:default"><div class="t"><b>'+esc(s.name)+'</b><small>'+esc(s.en||'')+'</small></div>'+
+        '<button class="btn" data-edit="'+i+'">עריכה</button><button class="btn d" data-del="'+i+'">מחיקה</button></div>'}).join('')+
+      '<button class="btn p" id="addStore" style="margin-top:10px">הוספת חנות</button></div>';
+    $('#addStore').onclick=function(){ storeForm(-1) };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-edit]'),function(b){b.onclick=function(){storeForm(+b.getAttribute('data-edit'))}});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-del]'),function(b){b.onclick=function(){
+      var i=+b.getAttribute('data-del'); if(!confirm('למחוק את '+D.stores[i].name+'?')) return;
+      D.stores.splice(i,1); dirty=true; storesView();
+    }});
+  }
+  function storeForm(i){
+    var s=i<0?{name:'',en:'',ru:'',url:'',urlKind:'site'}:D.stores[i];
+    $('#sheetBar').innerHTML='<button class="btn" id="closeSheet">סגור</button><span style="flex:1"></span><button class="btn p" id="okStore">שמור</button>';
+    $('#sheetBody').innerHTML='<div class="card"><label class="f">שם החנות</label><input type="text" id="s_name" value="'+esc(s.name)+'">'+
+      '<label class="f">כתובת / פרטים (אנגלית)</label><input type="text" id="s_en" value="'+esc(s.en)+'">'+
+      '<label class="f">כתובת / פרטים (רוסית)</label><input type="text" id="s_ru" value="'+esc(s.ru)+'">'+
+      '<label class="f">קישור</label><input type="url" id="s_url" value="'+esc(s.url)+'"></div>';
+    $('#sheet').classList.add('on'); $('#closeSheet').onclick=closeSheet;
+    $('#okStore').onclick=function(){
+      var o={name:$('#s_name').value.trim(),en:$('#s_en').value.trim(),ru:$('#s_ru').value.trim(),url:$('#s_url').value.trim(),urlKind:s.urlKind||'site'};
+      if(!o.name){alert('צריך שם לחנות');return}
+      if(i<0) D.stores.push(o); else D.stores[i]=o;
+      dirty=true; closeSheet(); storesView();
+    };
+  }
+
+  /* ---------- symbols (hechsherim) ---------- */
+  function symbolsView(){
+    $('#view').innerHTML='<div class="card"><h2 style="font-size:16px;margin:0 0 10px">כשרויות ('+D.symDefs.length+')</h2>'+
+      (D.symDefs.length?D.symDefs.map(function(s,i){return '<div class="prow" style="cursor:default">'+
+        (s.logo?'<img src="'+esc(s.logo)+'" alt="">':'<div class="ph">✡</div>')+
+        '<div class="t"><b>'+esc(s.key)+'</b><small>'+esc(s.logo||'בלי לוגו')+'</small></div>'+
+        '<button class="btn" data-edit="'+i+'">עריכה</button><button class="btn d" data-del="'+i+'">מחיקה</button></div>'}).join(''):'<p class="empty">לא הוגדרו כשרויות</p>')+
+      '<button class="btn p" id="addSym" style="margin-top:10px">הוספת כשרות</button>'+
+      '<p class="hint" style="margin-top:10px">שם הכשרות הוא מה שמופיע אצל המוצרים. הלוגו מוצג ליד המוצר ולצידו הסבר.</p></div>';
+    $('#addSym').onclick=function(){symForm(-1)};
+    Array.prototype.forEach.call(document.querySelectorAll('[data-edit]'),function(b){b.onclick=function(){symForm(+b.getAttribute('data-edit'))}});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-del]'),function(b){b.onclick=function(){
+      var i=+b.getAttribute('data-del'); if(!confirm('למחוק את '+D.symDefs[i].key+'?')) return;
+      D.symDefs.splice(i,1); dirty=true; symbolsView();
+    }});
+  }
+  function symForm(i){
+    var s=i<0?{key:'',logo:''}:D.symDefs[i];
+    $('#sheetBar').innerHTML='<button class="btn" id="closeSheet">סגור</button><span style="flex:1"></span><button class="btn p" id="okSym">שמור</button>';
+    $('#sheetBody').innerHTML='<div class="card"><label class="f">שם הכשרות</label><input type="text" id="y_key" value="'+esc(s.key)+'" placeholder="למשל: OU, Star-K, הרב לנדא">'+
+      '<label class="f">לוגו</label><div class="thumbbox"><figure><img id="ylogo" src="'+esc(s.logo||'')+'" alt=""><figcaption>לוגו</figcaption><button class="btn" data-pick="1" style="margin-top:6px">העלה</button></figure></div>'+
+      '<input type="text" id="y_logo" value="'+esc(s.logo||'')+'" placeholder="נתיב או תמונה" style="margin-top:8px"><input type="file" id="yfile" accept="image/*" style="display:none"></div>';
+    $('#sheet').classList.add('on'); $('#closeSheet').onclick=closeSheet;
+    $('[data-pick]').onclick=function(){ $('#yfile').onchange=function(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$('#y_logo').value=r.result;$('#ylogo').src=r.result;mark()};r.readAsDataURL(f)}; $('#yfile').click(); };
+    $('#okSym').onclick=function(){
+      var o={key:$('#y_key').value.trim(),logo:$('#y_logo').value.trim()};
+      if(!o.key){alert('צריך שם לכשרות');return}
+      if(i<0) D.symDefs.push(o); else D.symDefs[i]=o;
+      dirty=true; closeSheet(); symbolsView();
+    };
+  }
+
+  /* ---------- stats ---------- */
+  function statsView(){
+    $('#view').innerHTML='<div class="card"><h2 style="font-size:16px;margin:0 0 10px">סטטיסטיקה</h2>'+
+      '<div class="chips" style="margin-bottom:10px"><label><input type="radio" name="d" value="7">7 ימים</label>'+
+      '<label><input type="radio" name="d" value="30">30</label><label><input type="radio" name="d" value="90" checked>90</label></div>'+
+      '<iframe class="stats" id="sf" src="admin-stats.html?days=90" title="סטטיסטיקה"></iframe>'+
+      '<p class="hint" style="margin-top:8px">הנתונים נאספים מרגע שהאתר עלה ל־Cloudflare. אם מופיע 0, עוד לא נרשמו ביקורים.</p></div>';
+    Array.prototype.forEach.call(document.querySelectorAll('input[name=d]'),function(r){r.onchange=function(){ $('#sf').src='admin-stats.html?days='+this.value; }});
+  }
+
+  /* ---------- settings ---------- */
+  function settingsView(){
+    $('#view').innerHTML='<div class="card"><h2 style="font-size:16px;margin:0 0 10px">שמירה ל־GitHub</h2>'+
+      '<div class="warn">בלי הגדרות אלה אפשר עדיין לשמור בקובץ: כפתור "הורדה" מוריד data.js, ואתה מחליף אותו בריפו.</div>'+
+      '<div class="grid2"><div><label class="f">בעלים</label><input type="text" id="o" value="'+esc(cfg.owner||'')+'"></div>'+
+      '<div><label class="f">ריפו</label><input type="text" id="r" value="'+esc(cfg.repo||'')+'"></div></div>'+
+      '<div class="grid2"><div><label class="f">ענף</label><input type="text" id="b" value="'+esc(cfg.branch||'main')+'"></div>'+
+      '<div><label class="f">נתיב</label><input type="text" id="p" value="'+esc(cfg.path||'data.js')+'"></div></div>'+
+      '<label class="f">טוקן</label><input type="text" id="tk" value="'+esc(cfg.token||'')+'" placeholder="ghp_...">'+
+      '<button class="btn p" id="okCfg" style="margin-top:12px">שמור הגדרות</button>'+
+      '<p class="hint" style="margin-top:10px">ההגדרות נשמרות בדפדפן הזה בלבד.</p></div>';
+    $('#okCfg').onclick=function(){
+      cfg={owner:$('#o').value.trim(),repo:$('#r').value.trim(),branch:$('#b').value.trim()||'main',path:$('#p').value.trim()||'data.js',token:$('#tk').value.trim()};
+      localStorage.setItem('kl-admin-cfg',JSON.stringify(cfg)); alert('נשמר');
+    };
+  }
+
+  /* ---------- save / logout ---------- */
+  function payload(){ D.updated=new Date().toISOString().slice(0,10); return 'window.KOSHER_DATA = '+JSON.stringify(D)+';'; }
+  $('#saveDl').onclick=function(){
+    var b=new Blob([payload()],{type:'text/javascript'}), a=document.createElement('a');
+    a.href=URL.createObjectURL(b); a.download='data.js'; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  };
+  function b64(s){var by=new TextEncoder().encode(s),bin='';for(var i=0;i<by.length;i++)bin+=String.fromCharCode(by[i]);return btoa(bin)}
+  function gh(path,opts){opts=opts||{};opts.headers=Object.assign({'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json'},opts.headers||{});
+    return fetch('https://api.github.com/repos/'+cfg.owner+'/'+cfg.repo+'/contents/'+path+(opts.method==='GET'?'?ref='+encodeURIComponent(cfg.branch||'main'):''),opts)
+      .then(function(r){if(!r.ok)throw new Error('GitHub '+r.status);return r.json()})}
+  $('#saveGh').onclick=function(){
+    if(!cfg.owner||!cfg.repo||!cfg.token){alert('צריך למלא הגדרות GitHub בלשונית הגדרות');return}
+    var btn=this; btn.disabled=true; btn.textContent='שומר...';
+    gh(cfg.path||'data.js',{method:'GET'}).then(function(cur){
+      return gh(cfg.path||'data.js',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Update data.js from admin',content:b64(payload()),sha:cur.sha,branch:cfg.branch||'main'})});
+    }).then(function(){btn.disabled=false;btn.textContent='שמירה';dirty=false;alert('נשמר. האתר יתעדכן תוך דקה.')})
+    .catch(function(e){btn.disabled=false;btn.textContent='שמירה';alert('השמירה נכשלה: '+e.message)});
+  };
+  $('#logout').onclick=function(){
+    fetch('/api/logout',{method:'POST'}).then(function(){location.href='/'}).catch(function(){location.href='/'});
+  };
+
+  /* ---------- shell ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){
+    b.onclick=function(){
+      Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(x){x.classList.remove('on')});
+      b.classList.add('on'); tab=b.getAttribute('data-tab'); render();
+    };
+  });
+  $('#fabAdd').onclick=function(){openProduct('')};
+  window.addEventListener('beforeunload',function(e){ if(dirty){e.preventDefault();e.returnValue=''}});
+  function render(){
+    if(tab==='products')productsView();
+    else if(tab==='stores')storesView();
+    else if(tab==='symbols')symbolsView();
+    else if(tab==='stats')statsView();
+    else settingsView();
+  }
+  render();
+})();
+</script>
 </body>
 </html>
