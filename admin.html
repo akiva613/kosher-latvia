@@ -65,6 +65,7 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
 <header>
   <div class="hrow">
     <h1>ניהול Kosher Latvia</h1>
+    <button class="btn" id="expXls">אקסל</button>
     <button class="btn" id="saveDl">הורדה</button>
     <button class="btn p" id="saveGh">שמירה</button>
     <button class="btn d" id="logout">יציאה</button>
@@ -74,6 +75,7 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
     <button data-tab="stores">חנויות</button>
     <button data-tab="symbols">כשרויות</button>
     <button data-tab="stats">סטטיסטיקה</button>
+    <button data-tab="versions">גרסאות</button>
     <button data-tab="settings">הגדרות</button>
   </div>
 </header>
@@ -105,7 +107,7 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
     if(F.nostore && (p.stores||[]).length) return false;
     var q=F.q.toLowerCase().trim();
     if(!q) return true;
-    var hay=[p.he&&p.he.name,p.en&&p.en.name,p.ru&&p.ru.name,p.brand,p.cat,(p.stores||[]).join(' '),(p.symbols||[]).join(' ')].join(' ').toLowerCase();
+    var hay=[p.id,p.cat,p.brand,(p.stores||[]).join(' '),(p.symbols||[]).join(' '),(p.searchKeywords||[]).join(' '),p.review,(p.link&&p.link.url)||'',(p.he&&(p.he.name+' '+p.he.details))||'',(p.en&&(p.en.name+' '+p.en.details))||'',(p.ru&&(p.ru.name+' '+p.ru.details))||''].join(' ').toLowerCase();
     return hay.indexOf(q)>=0;
   }
   function productsView(){
@@ -165,7 +167,7 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
       '</div><input type="text" id="img" placeholder="נתיב תמונה 1" value="'+esc(p.img||'')+'" style="margin-top:8px">'+
       '<input type="text" id="img2" placeholder="נתיב תמונה 2 (אופציונלי)" value="'+esc(p.img2||'')+'" style="margin-top:6px">'+
       '<input type="file" id="file" accept="image/*" style="display:none"></div>'+
-      '<div class="card"><label class="f">חנויות</label><div class="stlist">'+storeBox+'</div>'+
+      '<div class="card"><h3 style="font-size:15px;margin:0 0 8px">חיפוש ופופולריות</h3>'+'<label class="f">כל הוואריאציות של החיפוש שמובילות למוצר (שורה לכל אחת, או מופרד בפסיק)</label>'+'<textarea id="kw" placeholder="alpro, алпро, אלפרו, plant milk">'+esc((p.searchKeywords||[]).join('\n'))+'</textarea>'+'<label class="f">רמת ביקוש 1 עד 100</label><input type="range" id="pop" min="1" max="100" value="'+(p.popularity||50)+'" style="width:100%">'+'<div class="hint">ערך נוכחי: <b id="popv">'+(p.popularity||50)+'</b></div></div>'+'<div class="card"><h3 style="font-size:15px;margin:0 0 8px">שדות מתקדמים</h3>'+'<label class="f">הערה קצרה / review (מוצגת מתחת לתמונה)</label><textarea id="rev">'+esc(p.review||'')+'</textarea>'+'<label class="f">קישור חיצוני (PDF או עמוד)</label><input type="url" id="linku" value="'+esc((p.link&&p.link.url)||'')+'">'+'<label class="f">מקור התמונה (imgSrc)</label><input type="text" id="imgsrc" value="'+esc(p.imgSrc||'')+'">'+'<div class="chips" style="margin-top:10px">'+'<label><input type="checkbox" id="storepage"'+(p.storePage?' checked':'')+'> מוצר בעמוד החנות</label>'+'<label><input type="checkbox" id="illust"'+(p.imgIllustrative?' checked':'')+'> תמונה להמחשה</label>'+'<label><input type="checkbox" id="cond"'+(p.condApply?' checked':'')+'> חלים תנאים</label>'+'<label><input type="checkbox" id="sympop"'+(p.symPopupOnly?' checked':'')+'> סמל רק בפופ־אפ</label>'+'</div></div>'+'<div class="card"><label class="f">חנויות</label><div class="stlist">'+storeBox+'</div>'+
       '<label class="f">כשרויות</label><div class="stlist">'+symBox+'</div>'+
       '<div class="chips" style="margin-top:10px">'+
         '<label><input type="checkbox" id="oos"'+(p.outOfStock?' checked':'')+'> אזל מהמלאי</label>'+
@@ -174,6 +176,7 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
       '</div></div>';
     $('#sheet').classList.add('on');
     $('#closeSheet').onclick=closeSheet;
+    if($('#pop')) $('#pop').oninput=function(){ $('#popv').textContent=this.value };
     $('#applyP').onclick=function(){
       p.he=p.he||{};p.en=p.en||{};p.ru=p.ru||{};
       p.he.name=$('#he_name').value.trim(); p.en.name=$('#en_name').value.trim(); p.ru.name=$('#ru_name').value.trim();
@@ -183,6 +186,12 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
       p.stores=Array.prototype.filter.call(document.querySelectorAll('[data-store]'),function(e){return e.checked}).map(function(e){return e.getAttribute('data-store')});
       p.symbols=Array.prototype.filter.call(document.querySelectorAll('[data-sym]'),function(e){return e.checked}).map(function(e){return e.getAttribute('data-sym')});
       p.outOfStock=$('#oos').checked; p.notMehadrin=$('#nm').checked; p.natural=$('#nat').checked;
+      p.searchKeywords=($('#kw').value||'').split(/[\n,]+/).map(function(s){return s.trim()}).filter(Boolean);
+      p.popularity=Math.max(1,Math.min(100,parseInt($('#pop').value,10)||50));
+      p.review=$('#rev').value.trim(); p.imgSrc=$('#imgsrc').value.trim();
+      var lu=$('#linku').value.trim(); if(lu){p.link={url:lu}} else {delete p.link}
+      p.storePage=$('#storepage').checked; p.imgIllustrative=$('#illust').checked;
+      p.condApply=$('#cond').checked; p.symPopupOnly=$('#sympop').checked;
       dirty=true; closeSheet(); productsView();
     };
     $('#delP').onclick=function(){
@@ -272,7 +281,8 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
 
   /* ---------- settings ---------- */
   function settingsView(){
-    $('#view').innerHTML='<div class="card"><h2 style="font-size:16px;margin:0 0 10px">שמירה ל־GitHub</h2>'+
+    var ui=(D.ui&&D.ui.imgNote)||{};
+    $('#view').innerHTML='<div class="card"><h2 style="font-size:16px;margin:0 0 10px">הערה מתחת לתמונת המוצר</h2>'+'<p class="hint">הטקסט שמופיע מתחת לתמונה בחלון המוצר, בכל שפה.</p>'+'<label class="f">עברית</label><input type="text" id="n_he" value="'+esc(ui.he||'')+'">'+'<label class="f">אנגלית</label><input type="text" id="n_en" value="'+esc(ui.en||'')+'">'+'<label class="f">רוסית</label><input type="text" id="n_ru" value="'+esc(ui.ru||'')+'">'+'<button class="btn p" id="okNote" style="margin-top:12px">שמור הערה</button></div>'+'<div class="card"><h2 style="font-size:16px;margin:0 0 10px">שמירה ל־GitHub</h2>'+
       '<div class="warn">בלי הגדרות אלה אפשר עדיין לשמור בקובץ: כפתור "הורדה" מוריד data.js, ואתה מחליף אותו בריפו.</div>'+
       '<div class="grid2"><div><label class="f">בעלים</label><input type="text" id="o" value="'+esc(cfg.owner||'')+'"></div>'+
       '<div><label class="f">ריפו</label><input type="text" id="r" value="'+esc(cfg.repo||'')+'"></div></div>'+
@@ -281,6 +291,10 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
       '<label class="f">טוקן</label><input type="text" id="tk" value="'+esc(cfg.token||'')+'" placeholder="ghp_...">'+
       '<button class="btn p" id="okCfg" style="margin-top:12px">שמור הגדרות</button>'+
       '<p class="hint" style="margin-top:10px">ההגדרות נשמרות בדפדפן הזה בלבד.</p></div>';
+    $('#okNote').onclick=function(){
+      D.ui=D.ui||{}; D.ui.imgNote={he:$('#n_he').value.trim(),en:$('#n_en').value.trim(),ru:$('#n_ru').value.trim()};
+      dirty=true; alert('נשמר. לחץ שמירה למעלה כדי לדחוף לריפו.');
+    };
     $('#okCfg').onclick=function(){
       cfg={owner:$('#o').value.trim(),repo:$('#r').value.trim(),branch:$('#b').value.trim()||'main',path:$('#p').value.trim()||'data.js',token:$('#tk').value.trim()};
       localStorage.setItem('kl-admin-cfg',JSON.stringify(cfg)); alert('נשמר');
@@ -292,6 +306,7 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
   $('#saveDl').onclick=function(){
     var b=new Blob([payload()],{type:'text/javascript'}), a=document.createElement('a');
     a.href=URL.createObjectURL(b); a.download='data.js'; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+    saveSnap('הורדה לקובץ');
   };
   function b64(s){var by=new TextEncoder().encode(s),bin='';for(var i=0;i<by.length;i++)bin+=String.fromCharCode(by[i]);return btoa(bin)}
   function gh(path,opts){opts=opts||{};opts.headers=Object.assign({'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json'},opts.headers||{});
@@ -302,12 +317,116 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
     var btn=this; btn.disabled=true; btn.textContent='שומר...';
     gh(cfg.path||'data.js',{method:'GET'}).then(function(cur){
       return gh(cfg.path||'data.js',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Update data.js from admin',content:b64(payload()),sha:cur.sha,branch:cfg.branch||'main'})});
-    }).then(function(){btn.disabled=false;btn.textContent='שמירה';dirty=false;alert('נשמר. האתר יתעדכן תוך דקה.')})
+    }).then(function(){btn.disabled=false;btn.textContent='שמירה';saveSnap('שמירה ל-GitHub');dirty=false;alert('נשמר. האתר יתעדכן תוך דקה.')})
     .catch(function(e){btn.disabled=false;btn.textContent='שמירה';alert('השמירה נכשלה: '+e.message)});
   };
   $('#logout').onclick=function(){
     fetch('/api/logout',{method:'POST'}).then(function(){location.href='/'}).catch(function(){location.href='/'});
   };
+
+  /* ---------- versions ---------- */
+  function snapshots(){ try{ return JSON.parse(localStorage.getItem('kl-versions')||'[]') }catch(e){ return [] } }
+  function saveSnap(label){
+    try{
+      var arr=snapshots();
+      arr.unshift({t:Date.now(),label:label||'שמירה',data:payload()});
+      if(arr.length>10) arr.length=10;
+      localStorage.setItem('kl-versions',JSON.stringify(arr));
+    }catch(e){}
+  }
+  function loadPayload(txt){
+    try{
+      var json=txt.replace(/^\s*window\.KOSHER_DATA\s*=\s*/,'').replace(/;\s*$/,'');
+      var obj=JSON.parse(json);
+      if(!obj||!obj.products) throw new Error('bad');
+      D=obj; D.symDefs=D.symDefs||[]; D.stores=D.stores||[]; D.categories=D.categories||[]; D.products=D.products||[];
+      dirty=true; alert('הגרסה נטענה לזיכרון. לחץ שמירה כדי להעלות אותה לריפו.'); render();
+    }catch(e){ alert('לא הצלחתי לקרוא את הגרסה') }
+  }
+  function b64dec(b64){
+    var bin=atob(b64.replace(/\s/g,'')), bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function versionsView(){
+    var snaps=snapshots();
+    var local=snaps.length? snaps.map(function(s,i){
+      var d=new Date(s.t);
+      return '<div class="prow" style="cursor:default"><div class="t"><b>'+esc(s.label)+'</b><small>'+d.toLocaleString('he-IL')+'</small></div>'+
+        '<button class="btn" data-load="'+i+'">טען</button><button class="btn" data-save="'+i+'">הורד</button><button class="btn d" data-drop="'+i+'">מחק</button></div>';
+    }).join('') : '<p class="empty">אין גרסאות שמורות בדפדפן הזה עדיין</p>';
+    $('#view').innerHTML='<div class="card"><h2 style="font-size:16px;margin:0 0 10px">גרסאות בדפדפן (10 אחרונות)</h2>'+local+
+      '<p class="hint">נשמרות אוטומטית בכל שמירה או הורדה, בדפדפן הזה בלבד.</p></div>'+
+      '<div class="card"><h2 style="font-size:16px;margin:0 0 10px">היסטוריית קומיטים ב־GitHub</h2>'+
+      '<div id="ghList"><p class="hint">טוען...</p></div>'+
+      '<p class="hint">מציג את 20 הגרסאות האחרונות של data.js בריפו. שחזור טוען את הגרסה לזיכרון, ואז שמירה דוחפת אותה כקומיט חדש.</p></div>';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-load]'),function(b){b.onclick=function(){
+      var s=snapshots()[+b.getAttribute('data-load')]; if(s) loadPayload(s.data);
+    }});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-save]'),function(b){b.onclick=function(){
+      var s=snapshots()[+b.getAttribute('data-save')]; if(!s) return;
+      var bl=new Blob([s.data],{type:'text/javascript'}), a=document.createElement('a');
+      a.href=URL.createObjectURL(bl); a.download='data-'+new Date(s.t).toISOString().slice(0,16).replace(/[:T]/g,'-')+'.js'; a.click();
+    }});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-drop]'),function(b){b.onclick=function(){
+      var i=+b.getAttribute('data-drop'), arr=snapshots(); arr.splice(i,1);
+      localStorage.setItem('kl-versions',JSON.stringify(arr)); versionsView();
+    }});
+    if(!cfg.owner||!cfg.repo||!cfg.token){ $('#ghList').innerHTML='<p class="hint">כדי לראות גרסאות מ־GitHub צריך למלא הגדרות בלשונית הגדרות.</p>'; return; }
+    fetch('https://api.github.com/repos/'+cfg.owner+'/'+cfg.repo+'/commits?path='+encodeURIComponent(cfg.path||'data.js')+'&per_page=20',
+      {headers:{'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json'}})
+      .then(function(r){ if(!r.ok) throw new Error('GitHub '+r.status); return r.json() })
+      .then(function(list){
+        if(!list.length){ $('#ghList').innerHTML='<p class="hint">אין קומיטים עדיין</p>'; return; }
+        $('#ghList').innerHTML=list.map(function(c){
+          var d=new Date(c.commit.committer.date);
+          return '<div class="prow" style="cursor:default"><div class="t"><b>'+esc(c.commit.message.split('\n')[0].slice(0,60))+'</b><small>'+d.toLocaleString('he-IL')+' · '+esc(c.sha.slice(0,7))+'</small></div>'+
+            '<button class="btn" data-sha="'+esc(c.sha)+'">טען גרסה</button></div>';
+        }).join('');
+        Array.prototype.forEach.call(document.querySelectorAll('[data-sha]'),function(b){b.onclick=function(){
+          var sha=b.getAttribute('data-sha'); b.disabled=true; b.textContent='טוען...';
+          fetch('https://api.github.com/repos/'+cfg.owner+'/'+cfg.repo+'/contents/'+encodeURIComponent(cfg.path||'data.js')+'?ref='+sha,
+            {headers:{'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json'}})
+            .then(function(r){ if(!r.ok) throw new Error('GitHub '+r.status); return r.json() })
+            .then(function(j){ loadPayload(b64dec(j.content)) })
+            .catch(function(e){ alert('טעינה נכשלה: '+e.message) })
+            .then(function(){ b.disabled=false; b.textContent='טען גרסה' });
+        }});
+      })
+      .catch(function(e){ $('#ghList').innerHTML='<p class="hint">שגיאה בטעינת ההיסטוריה: '+esc(e.message)+'</p>' });
+  }
+
+  /* ---------- excel export ---------- */
+  function xe(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
+  function exportXls(){
+    var head=['מזהה','קטגוריה','מותג','שם עברית','שם אנגלית','שם רוסית','תיאור עברית','תיאור אנגלית','תיאור רוסית',
+      'כשרויות','חנויות','אזל מהמלאי','לא מהדרין','טבעי','ביקוש 1-100','מילות חיפוש','תמונה','תמונה 2','קישור','הערה','בעמוד החנות','תמונה להמחשה'];
+    var rows=D.products.map(function(p){ return [
+      p.id,catName(p.cat),p.brand||'',(p.he&&p.he.name)||'',(p.en&&p.en.name)||'',(p.ru&&p.ru.name)||'',
+      (p.he&&p.he.details)||'',(p.en&&p.en.details)||'',(p.ru&&p.ru.details)||'',
+      (p.symbols||[]).join('; '),(p.stores||[]).join('; '),
+      p.outOfStock?'כן':'',p.notMehadrin?'כן':'',p.natural?'כן':'',p.popularity||'',
+      (p.searchKeywords||[]).join('; '),p.img||'',p.img2||'',(p.link&&p.link.url)||'',p.review||'',
+      p.storePage?'כן':'',p.imgIllustrative?'כן':'' ]; });
+    var stores=['שם חנות','פרטים באנגלית','פרטים ברוסית','קישור'].map(xe);
+    var storeRows=D.stores.map(function(s){return [s.name||'',s.en||'',s.ru||'',s.url||'']});
+    var syms=['כשרות','לוגו'].map(xe);
+    var symRows=(D.symDefs||[]).map(function(s){return [s.key||'',s.logo||'']});
+    var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8">'+
+      '<style>td,th{font-family:Arial;font-size:12px;vertical-align:top}th{background:#e6f4f2}</style></head><body>'+
+      '<h3>מוצרים ('+D.products.length+')</h3><table border="1"><tr>'+head.map(xe).map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+
+      rows.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+xe(v)+'</td>'}).join('')+'</tr>'}).join('')+'</table>'+
+      '<br><h3>חנויות ('+D.stores.length+')</h3><table border="1"><tr>'+stores.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+
+      storeRows.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+xe(v)+'</td>'}).join('')+'</tr>'}).join('')+'</table>'+
+      '<br><h3>כשרויות ('+(D.symDefs||[]).length+')</h3><table border="1"><tr>'+syms.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+
+      symRows.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+xe(v)+'</td>'}).join('')+'</tr>'}).join('')+'</table>'+
+      '</body></html>';
+    var blob=new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel;charset=utf-8'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+    a.download='kosher-latvia-'+new Date().toISOString().slice(0,10)+'.xls'; a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},3000);
+  }
+  $('#expXls').onclick=exportXls;
 
   /* ---------- shell ---------- */
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){
@@ -323,6 +442,7 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
     else if(tab==='stores')storesView();
     else if(tab==='symbols')symbolsView();
     else if(tab==='stats')statsView();
+    else if(tab==='versions')versionsView();
     else settingsView();
   }
   render();

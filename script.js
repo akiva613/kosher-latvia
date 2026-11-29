@@ -460,7 +460,7 @@
     mCur = p; mLang = lang;
     var lb = $("m-lng"); if (lb) { var nx = M_NEXT[lang]; lb.textContent = M_CODE[nx]; lb.setAttribute("lang", nx); lb.setAttribute("aria-label", M_SHOW[nx]); lb.title = M_LNAME[nx]; }
   }
-  var IMG_NOTE = { he: "ייתכן הבדל בין המוצר לתמונה", en: "The product may differ from the photo", ru: "Товар может отличаться от фото" };
+  var IMG_NOTE = { he: "ייתכן הבדל בין המוצר לתמונה", en: "The product may differ from the photo", ru: "Товар может отличаться от фото" }; try{(function(){var u=(window.KOSHER_DATA&&window.KOSHER_DATA.ui&&window.KOSHER_DATA.ui.imgNote)||null;if(u){for(var k in u){if(u[k])IMG_NOTE[k]=u[k];}}})();}catch(e){}
 
   /* v73 (Akiva 2026-11-10 09:42/09:46): anonymous usage counts for the admin "Stats" page and the weekly popularity update. Nothing personal is sent or stored (no cookie, no id, no IP): only the page + language of a visit, the final search term, and which product popup was opened. Batched, sent with sendBeacon. */
   var TPG = PAST ? "/past" : STOREPG ? "/store" : "/", TQ = [], TT = null, TLAST = "", TS = null;
