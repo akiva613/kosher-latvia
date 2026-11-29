@@ -231,7 +231,7 @@
     var dd = new Date(), ds = ("0" + dd.getDate()).slice(-2) + "." + ("0" + (dd.getMonth() + 1)).slice(-2) + "." + dd.getFullYear();
     var um = D.updatedMonth && (D.updatedMonth[lang] || D.updatedMonth.en);
     var ft = el("div", "plp-foot"); var f1 = el("span", "", pv("plPrinted") + " " + ds + (um ? " · " + kr.t("updatedLabel") + um : "")); ft.appendChild(f1);
-    var f2 = el("span", "plp-org", "Kosher Latvia — Chabad Lubavitch Latvia · " + (location.hostname || "kosher-latvia.sites.tab.bot")); f2.setAttribute("dir", "ltr"); ft.appendChild(f2);
+    var f2 = el("span", "plp-org", "Kosher Latvia — Chabad Lubavitch Latvia · " + (location.hostname || "kosher-latvia.pages.dev")); f2.setAttribute("dir", "ltr"); ft.appendChild(f2);
     var fdisc = el("div", "plp-disc", (V95_DISC[lang] || V95_DISC.en)); fc.appendChild(fdisc); fc.appendChild(ft); fr.appendChild(fc); tf.appendChild(fr); tb.appendChild(tf);
     root.appendChild(tb); document.body.appendChild(root);
     return root;
