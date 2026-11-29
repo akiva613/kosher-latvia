@@ -6,27 +6,31 @@
 <meta name="robots" content="noindex,nofollow">
 <title>סטטיסטיקה – Kosher Latvia</title>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2024;--muted:#6b7280;--line:#e3e6ea;--brand:#0f766e}
+:root{--bg:#f5f6f8;--card:#fff;--ink:#1a1d21;--muted:#697586;--line:#e2e6eb;--brand:#0f766e}
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-h1{font-size:17px;margin:0}
-select,button{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
-main{padding:14px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-.card h2{font-size:15px;margin:0 0 10px;font-weight:700}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:10px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+h1{font-size:16px;margin:0;flex:1}
+select,button{font:inherit;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:#fff;cursor:pointer}
+main{padding:12px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));max-width:1200px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h2{font-size:15px;margin:0 0 10px}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;grid-column:1/-1}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
-.kpi b{display:block;font-size:26px}
-.kpi span{color:var(--muted);font-size:13px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.kpi b{display:block;font-size:26px}.kpi span{color:var(--muted);font-size:13px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:start;padding:5px 6px;border-bottom:1px solid #eef1f4}
 th{color:var(--muted);font-weight:600;font-size:12px}
 .bar{height:6px;background:#e6f4f2;border-radius:3px;overflow:hidden;margin-top:3px}
 .bar i{display:block;height:100%;background:var(--brand)}
-.chart{display:flex;align-items:flex-end;gap:2px;height:110px}
-.chart div{flex:1;background:var(--brand);border-radius:2px 2px 0 0;min-height:1px}
+.scroll{overflow-x:auto;padding-bottom:6px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:150px;min-width:max-content}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:26px;height:100%}
+.col .b{width:16px;background:var(--brand);border-radius:3px 3px 0 0;min-height:2px}
+.col .d{font-size:9px;color:var(--muted);margin-top:3px;white-space:nowrap}
+.col .w{font-size:10px;color:var(--ink);font-weight:600;margin-top:1px}
 .muted{color:var(--muted);font-size:13px}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:#eef1f4;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -34,40 +38,63 @@ th{color:var(--muted);font-weight:600;font-size:12px}
   <h1>סטטיסטיקה</h1>
   <select id="days">
     <option value="7">7 ימים</option>
-    <option value="30">30 ימים</option>
-    <option value="90" selected>90 ימים</option>
+    <option value="30" selected>30 ימים</option>
+    <option value="90">90 ימים</option>
     <option value="365">שנה</option>
   </select>
   <button id="reload">רענן</button>
-  <a href="admin-local.html" style="margin-inline-start:auto;color:var(--brand);text-decoration:none">חזרה לניהול מוצרים</a>
+  <a href="admin.html" style="color:var(--brand);text-decoration:none">חזרה לניהול</a>
 </header>
 <main id="out"><p class="muted">טוען נתונים...</p></main>
+
+<script src="data.js"></script>
 <script>
 (function(){
+  var WD=['א','ב','ג','ד','ה','ו','ש'];
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function pct(v,max){return Math.round((v/(max||1))*100)}
-  function table(rows,label,mapKey){
+  function pageName(p){
+    var k=String(p||'/').replace(/\.html$/,'');
+    if(k==='/'||k==='') return 'עמוד ראשי';
+    if(k==='/past') return 'ארכיון';
+    if(k==='/store') return 'החנות הכשרה';
+    return k;
+  }
+  var LANG={he:'עברית',en:'אנגלית',ru:'רוסית'};
+  function table(rows,label,map){
     if(!rows||!rows.length) return '<p class="muted">אין נתונים עדיין</p>';
     var max=rows[0].count;
-    return '<table><tr><th>'+label+'</th><th style="width:70px">פעמים</th></tr>'+
-      rows.map(function(r){
-        var name=mapKey?mapKey(r.key):r.key;
-        return '<tr><td>'+esc(name)+'<div class="bar"><i style="width:'+pct(r.count,max)+'%"></i></div></td><td>'+r.count+'</td></tr>';
-      }).join('')+'</table>';
+    return '<table><tr><th>'+label+'</th><th style="width:60px">פעמים</th></tr>'+rows.map(function(r){
+      var n=map?map(r.key):r.key;
+      return '<tr><td>'+esc(n)+'<div class="bar"><i style="width:'+Math.round(r.count/max*100)+'%"></i></div></td><td>'+r.count+'</td></tr>';
+    }).join('')+'</table>';
   }
   function chart(daily){
-    if(!daily||!daily.length) return '';
+    if(!daily||!daily.length) return '<p class="muted">אין צפיות בטווח הזה</p>';
     var max=Math.max.apply(null,daily.map(function(d){return d.views}))||1;
-    return '<div class="chart">'+daily.map(function(d){
-      var h=Math.max(1,Math.round((d.views/max)*100));
-      return '<div title="'+d.date+': '+d.views+' צפיות" style="height:'+h+'%"></div>';
-    }).join('')+'</div>';
+    return '<div class="scroll"><div class="chart">'+daily.map(function(d){
+      var dt=new Date(d.date+'T00:00:00Z');
+      var h=Math.max(2,Math.round(d.views/max*100));
+      return '<div class="col" title="'+d.date+': '+d.views+' צפיות"><div class="b" style="height:'+h+'%"></div>'+
+        '<div class="w">'+WD[dt.getUTCDay()]+'</div>'+
+        '<div class="d">'+dt.getUTCDate()+'.'+(dt.getUTCMonth()+1)+'</div></div>';
+    }).join('')+'</div></div>';
   }
-  var names={};
-  function productName(id){
-    var p=(window.KOSHER_DATA&&window.KOSHER_DATA.products||[]).filter(function(x){return x.id===id})[0];
-    if(!p) return id;
-    return (p.he&&p.he.name)||(p.en&&p.en.name)||id;
+  function prodName(id){
+    var P=(window.KOSHER_DATA&&window.KOSHER_DATA.products)||[];
+    var p=P.filter(function(x){return x.id===id})[0];
+    return p?((p.he&&p.he.name)||(p.en&&p.en.name)||id):id;
+  }
+  function popularityCard(){
+    var D=window.KOSHER_DATA||{products:[]};
+    var meta=D.popMeta||{};
+    var list=(D.products||[]).filter(function(p){return p.popularity}).sort(function(a,b){return b.popularity-a.popularity}).slice(0,25);
+    var head='<h2>פופולריות נוכחית</h2>'+
+      '<p class="muted">מתעדכן אוטומטית פעם ב־7 ימים: מוצר עם 5 פתיחות או יותר ב־90 הימים האחרונים מקבל 60% לפי השימוש באתר ו־40% ציון המחקר. מוצר בלי מספיק פתיחות שומר על ציון המחקר. ערך שהוקלד ידנית לא נדרס.</p>'+
+      (meta.updatedAt?'<p class="pill">עדכון אחרון: '+esc(meta.updatedAt)+(meta.changed?' ('+meta.changed+' מוצרים השתנו)':'')+'</p>':'<p class="pill">עוד לא רץ עדכון אוטומטי</p>');
+    if(!list.length) return head+'<p class="muted">אין ציוני פופולריות בנתונים</p>';
+    return head+'<table><tr><th>מוצר</th><th style="width:70px">ציון</th><th style="width:60px">ידני</th></tr>'+
+      list.map(function(p){return '<tr><td>'+esc((p.he&&p.he.name)||(p.en&&p.en.name)||p.id)+
+        '<div class="bar"><i style="width:'+p.popularity+'%"></i></div></td><td>'+p.popularity+'</td><td>'+(p.popManual?'✔':'')+'</td></tr>'}).join('')+'</table>';
   }
   function render(d){
     var out=document.getElementById('out');
@@ -79,22 +106,22 @@ th{color:var(--muted);font-weight:600;font-size:12px}
       '</div>'+
       '<section class="card" style="grid-column:1/-1"><h2>צפיות לפי יום</h2>'+chart(d.daily)+
         '<p class="muted">'+d.range.from+' עד '+d.range.to+'</p></section>'+
-      '<section class="card"><h2>עמודים</h2>'+table(d.pages,'עמוד')+'</section>'+
+      '<section class="card"><h2>עמודים</h2>'+table(d.pages,'עמוד',pageName)+'</section>'+
+      '<section class="card"><h2>שפות</h2>'+table(d.languages,'שפה',function(k){return LANG[k]||k})+'</section>'+
       '<section class="card"><h2>מאיפה הגיעו</h2>'+table(d.referrers,'מקור')+'</section>'+
-      '<section class="card"><h2>שפות</h2>'+table(d.languages,'שפה')+'</section>'+
       '<section class="card"><h2>30 החיפושים הנפוצים</h2>'+table(d.topSearches,'חיפוש')+'</section>'+
       '<section class="card"><h2>חיפושים בלי תוצאות</h2>'+table(d.zeroResultSearches,'חיפוש')+'</section>'+
-      '<section class="card"><h2>30 המוצרים שנפתחו הכי הרבה</h2>'+table(d.topProducts,'מוצר',productName)+'</section>';
+      '<section class="card"><h2>30 המוצרים שנפתחו הכי הרבה</h2>'+table(d.topProducts,'מוצר',prodName)+'</section>'+
+      '<section class="card" style="grid-column:1/-1">'+popularityCard()+'</section>';
   }
   function load(){
     var days=document.getElementById('days').value;
     document.getElementById('out').innerHTML='<p class="muted">טוען נתונים...</p>';
     fetch('/api/stats?days='+days,{credentials:'same-origin'}).then(function(r){
-      if(r.status===401){location.href='/admin.html';throw new Error('unauthorized')}
+      if(r.status===401){location.href='/admin';throw new Error('unauth')}
       return r.json();
-    }).then(render).catch(function(e){
-      document.getElementById('out').innerHTML='<p class="muted">לא הצלחתי לטעון סטטיסטיקה. '+
-        'הנתונים זמינים רק כשהאתר מתארח ב־Cloudflare Pages עם ה־API פעיל.</p>';
+    }).then(render).catch(function(){
+      document.getElementById('out').innerHTML='<p class="muted">לא הצלחתי לטעון סטטיסטיקה. הנתונים זמינים רק כשהאתר מתארח ב־Cloudflare עם ה־API פעיל.</p>';
     });
   }
   document.getElementById('days').onchange=load;
@@ -102,6 +129,5 @@ th{color:var(--muted);font-weight:600;font-size:12px}
   load();
 })();
 </script>
-<script src="data.js"></script>
 </body>
 </html>
