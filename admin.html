@@ -326,7 +326,7 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
   /* ---------- settings ---------- */
   function settingsView(){
     var ui=(D.ui&&D.ui.imgNote)||{};
-    $('#view').innerHTML='<div class="card"><h2 style="font-size:16px;margin:0 0 10px">הערה מתחת לתמונת המוצר</h2>'+'<p class="hint">הטקסט שמופיע מתחת לתמונה בחלון המוצר, בכל שפה.</p>'+'<label class="f">עברית</label><input type="text" id="n_he" value="'+esc(ui.he||'')+'">'+'<label class="f">אנגלית</label><input type="text" id="n_en" value="'+esc(ui.en||'')+'">'+'<label class="f">רוסית</label><input type="text" id="n_ru" value="'+esc(ui.ru||'')+'">'+'<button class="btn p" id="okNote" style="margin-top:12px">שמור הערה</button></div>'+'<div class="card"><h2 style="font-size:16px;margin:0 0 10px">שמירה ל־GitHub</h2>'+
+    $('#view').innerHTML='<div class="card"><h2 style="font-size:16px;margin:0 0 10px">הערה מתחת לתמונת המוצר</h2>'+'<p class="hint">הטקסט שמופיע מתחת לתמונה בחלון המוצר, בכל שפה.</p>'+'<label class="f">עברית</label><input type="text" id="n_he" value="'+esc(ui.he||'')+'">'+'<label class="f">אנגלית</label><input type="text" id="n_en" value="'+esc(ui.en||'')+'">'+'<label class="f">רוסית</label><input type="text" id="n_ru" value="'+esc(ui.ru||'')+'">'+'<button class="btn p" id="okNote" style="margin-top:12px">שמור הערה</button></div>'+'<div class="card"><h2 style="font-size:16px;margin:0 0 10px">עדכון פופולריות</h2>'+'<p class="hint">מוצר עם 5 פתיחות או יותר ב־90 הימים האחרונים מקבל 60% לפי השימוש באתר ו־40% ציון המחקר. מוצר עם ציון ידני לא נדרס.</p>'+'<button class="btn p" id="recalcPop">חשב פופולריות עכשיו</button><div id="popMsg" class="hint" style="margin-top:8px"></div></div>'+'<div class="card"><h2 style="font-size:16px;margin:0 0 10px">שמירה ל־GitHub</h2>'+
       '<div class="warn">בלי הגדרות אלה אפשר עדיין לשמור בקובץ: כפתור "הורדה" מוריד data.js, ואתה מחליף אותו בריפו.</div>'+
       '<div class="grid2"><div><label class="f">בעלים</label><input type="text" id="o" value="'+esc(cfg.owner||'')+'"></div>'+
       '<div><label class="f">ריפו</label><input type="text" id="r" value="'+esc(cfg.repo||'')+'"></div></div>'+
@@ -338,6 +338,25 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
     $('#okNote').onclick=function(){
       D.ui=D.ui||{}; D.ui.imgNote={he:$('#n_he').value.trim(),en:$('#n_en').value.trim(),ru:$('#n_ru').value.trim()};
       dirty=true; alert('נשמר. לחץ שמירה למעלה כדי לדחוף לריפו.');
+    };
+    $('#recalcPop').onclick=function(){
+      var btn=this; btn.disabled=true; btn.textContent='מחשב...';
+      fetch('/api/popularity').then(function(r){ return r.json() }).then(function(u){
+        if(!u.ok) throw new Error('אין נתוני שימוש');
+        var by={}; (u.products||[]).forEach(function(x){ by[x.id]=x });
+        var changed=0;
+        D.products.forEach(function(p){
+          if(p.popResearch==null) p.popResearch=p.popularity||50;
+          if(p.popManual) return;
+          var x=by[p.id];
+          var nv=(x && x.opens>=u.minOpens) ? Math.round(0.6*x.usagePct+0.4*p.popResearch) : p.popResearch;
+          nv=Math.max(1,Math.min(100,nv));
+          if(nv!==p.popularity){ p.popularity=nv; changed++ }
+        });
+        D.popMeta={updatedAt:u.range.to,changed:changed,rule:'60% usage + 40% research, min 5 opens in 90 days'};
+        dirty=true; btn.disabled=false; btn.textContent='חשב פופולריות עכשיו';
+        $('#popMsg').textContent='עודכנו '+changed+' מוצרים. לחץ שמירה כדי להעלות לריפו.';
+      }).catch(function(e){ btn.disabled=false; btn.textContent='חשב פופולריות עכשיו'; $('#popMsg').textContent='שגיאה: '+e.message });
     };
     $('#okCfg').onclick=function(){
       cfg={owner:$('#o').value.trim(),repo:$('#r').value.trim(),branch:$('#b').value.trim()||'main',path:$('#p').value.trim()||'data.js',token:$('#tk').value.trim()};
