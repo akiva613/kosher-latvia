@@ -75,6 +75,7 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
     <button data-tab="stores">חנויות</button>
     <button data-tab="symbols">כשרויות</button>
     <button data-tab="stats">סטטיסטיקה</button>
+    <button data-tab="archive">ארכיון</button>
     <button data-tab="versions">גרסאות</button>
     <button data-tab="settings">הגדרות</button>
   </div>
@@ -84,9 +85,11 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
 <div class="sheet" id="sheet"><div class="bar" id="sheetBar"></div><div id="sheetBody"></div></div>
 
 <script src="data.js"></script>
+<script src="past-data.js"></script>
 <script>
 (function(){
   var D=window.KOSHER_DATA||{products:[],categories:[],stores:[]};
+  var P=window.KOSHER_PAST||[];
   D.products=D.products||[]; D.stores=D.stores||[]; D.categories=D.categories||[]; D.symDefs=D.symDefs||[];
   var tab='products', sel=null, dirty=false;
   var F={q:'',cat:'',noimg:false,oos:false,nostore:false,nm:false};
@@ -211,7 +214,9 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
   /* ---------- stores ---------- */
   function storesView(){
     $('#view').innerHTML='<div class="card"><h2 style="font-size:16px;margin:0 0 10px">חנויות ('+D.stores.length+')</h2>'+
-      D.stores.map(function(s,i){return '<div class="prow" style="cursor:default"><div class="t"><b>'+esc(s.name)+'</b><small>'+esc(s.en||'')+'</small></div>'+
+      D.stores.map(function(s,i){return '<div class="prow" style="cursor:default">'+
+        (s.logo?'<img src="'+esc(s.logo)+'" alt="">':'<div class="ph">🏪</div>')+
+        '<div class="t"><b>'+esc(s.name)+'</b><small>'+esc(s.en||'')+'</small></div>'+
         '<button class="btn" data-edit="'+i+'">עריכה</button><button class="btn d" data-del="'+i+'">מחיקה</button></div>'}).join('')+
       '<button class="btn p" id="addStore" style="margin-top:10px">הוספת חנות</button></div>';
     $('#addStore').onclick=function(){ storeForm(-1) };
@@ -224,13 +229,16 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
   function storeForm(i){
     var s=i<0?{name:'',en:'',ru:'',url:'',urlKind:'site'}:D.stores[i];
     $('#sheetBar').innerHTML='<button class="btn" id="closeSheet">סגור</button><span style="flex:1"></span><button class="btn p" id="okStore">שמור</button>';
-    $('#sheetBody').innerHTML='<div class="card"><label class="f">שם החנות</label><input type="text" id="s_name" value="'+esc(s.name)+'">'+
+    $('#sheetBody').innerHTML='<div class="card"><label class="f">לוגו החנות</label><div class="thumbbox"><figure><img id="slogo" src="'+esc(s.logo||'')+'" alt=""><figcaption>לוגו</figcaption><button class="btn" data-pick="1" style="margin-top:6px">העלה</button></figure></div>'+
+      '<input type="text" id="s_logo" value="'+esc(s.logo||'')+'" placeholder="נתיב לוגו" style="margin-top:8px"><input type="file" id="sfile" accept="image/*" style="display:none">'+
+      '<label class="f">שם החנות</label><input type="text" id="s_name" value="'+esc(s.name)+'">'+
       '<label class="f">כתובת / פרטים (אנגלית)</label><input type="text" id="s_en" value="'+esc(s.en)+'">'+
       '<label class="f">כתובת / פרטים (רוסית)</label><input type="text" id="s_ru" value="'+esc(s.ru)+'">'+
       '<label class="f">קישור</label><input type="url" id="s_url" value="'+esc(s.url)+'"></div>';
     $('#sheet').classList.add('on'); $('#closeSheet').onclick=closeSheet;
+    $('[data-pick]').onclick=function(){ $('#sfile').onchange=function(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$('#s_logo').value=r.result;$('#slogo').src=r.result;mark()};r.readAsDataURL(f)}; $('#sfile').click(); };
     $('#okStore').onclick=function(){
-      var o={name:$('#s_name').value.trim(),en:$('#s_en').value.trim(),ru:$('#s_ru').value.trim(),url:$('#s_url').value.trim(),urlKind:s.urlKind||'site'};
+      var o={name:$('#s_name').value.trim(),en:$('#s_en').value.trim(),ru:$('#s_ru').value.trim(),url:$('#s_url').value.trim(),urlKind:s.urlKind||'site',logo:$('#s_logo').value.trim()};
       if(!o.name){alert('צריך שם לחנות');return}
       if(i<0) D.stores.push(o); else D.stores[i]=o;
       dirty=true; closeSheet(); storesView();
@@ -245,8 +253,15 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
         '<div class="t"><b>'+esc(s.key)+'</b><small>'+esc(s.logo||'בלי לוגו')+'</small></div>'+
         '<button class="btn" data-edit="'+i+'">עריכה</button><button class="btn d" data-del="'+i+'">מחיקה</button></div>'}).join(''):'<p class="empty">לא הוגדרו כשרויות</p>')+
       '<button class="btn p" id="addSym" style="margin-top:10px">הוספת כשרות</button>'+
+      '<h3 style="font-size:15px;margin:18px 0 8px">תמונות סמלים בעמוד ההסבר ('+((D.symbols||[]).length)+')</h3>'+
+      '<div class="thumbbox">'+((D.symbols||[]).map(function(src,i){return '<figure><img src="'+esc(src)+'" alt=""><figcaption><button class="btn d" data-sdel="'+i+'" style="padding:4px 8px;font-size:12px">הסר</button></figcaption></figure>'}).join('')||'<p class="hint">אין תמונות</p>')+'</div>'+
+      '<button class="btn" id="addSymImg" style="margin-top:8px">הוספת תמונת סמל</button><input type="file" id="symFile" accept="image/*" style="display:none">'+
       '<p class="hint" style="margin-top:10px">שם הכשרות הוא מה שמופיע אצל המוצרים. הלוגו מוצג ליד המוצר ולצידו הסבר.</p></div>';
     $('#addSym').onclick=function(){symForm(-1)};
+    Array.prototype.forEach.call(document.querySelectorAll('[data-sdel]'),function(b){b.onclick=function(){
+      var i=+b.getAttribute('data-sdel'); D.symbols=(D.symbols||[]); D.symbols.splice(i,1); dirty=true; symbolsView();
+    }});
+    $('#addSymImg').onclick=function(){ $('#symFile').onchange=function(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){D.symbols=D.symbols||[];D.symbols.push(r.result);dirty=true;symbolsView()};r.readAsDataURL(f)}; $('#symFile').click(); };
     Array.prototype.forEach.call(document.querySelectorAll('[data-edit]'),function(b){b.onclick=function(){symForm(+b.getAttribute('data-edit'))}});
     Array.prototype.forEach.call(document.querySelectorAll('[data-del]'),function(b){b.onclick=function(){
       var i=+b.getAttribute('data-del'); if(!confirm('למחוק את '+D.symDefs[i].key+'?')) return;
@@ -267,6 +282,31 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
       if(i<0) D.symDefs.push(o); else D.symDefs[i]=o;
       dirty=true; closeSheet(); symbolsView();
     };
+  }
+
+  /* ---------- archive ---------- */
+  function archiveView(){
+    var rows=P||[];
+    var html='<div class="card"><h2 style="font-size:16px;margin:0 0 10px">מוצרים בארכיון ('+rows.length+')</h2>'+
+      '<p class="hint" style="margin:0 0 10px">אלה מוצרים שהיו באתר ואינם מופיעים יותר. שחזור מחזיר אותם לרשימת הפעילים.</p>'+
+      (rows.length? rows.map(function(p,i){
+        var img=p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'<div class="ph">'+catIcon(p.cat)+'</div>';
+        return '<div class="prow" style="cursor:default">'+img+'<div class="t"><b>'+esc((p.he&&p.he.name)||p.brand||p.id)+'</b>'+
+          '<small>'+esc(p.brand||'')+' · '+esc(catName(p.cat))+' · '+esc((p.stores||[]).join(', ')||'בלי חנות')+'</small></div>'+
+          '<button class="btn" data-restore="'+i+'">שחזר</button><button class="btn d" data-adel="'+i+'">מחק</button></div>';
+      }).join('') : '<p class="empty">הארכיון ריק</p>')+'</div>';
+    $('#view').innerHTML=html;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-restore]'),function(b){b.onclick=function(){
+      var i=+b.getAttribute('data-restore'), item=P[i];
+      if(!item) return;
+      if(!confirm('להחזיר את '+(item.he&&item.he.name||item.id)+' לרשימת המוצרים?')) return;
+      D.products.unshift(item); P.splice(i,1); dirty=true; archiveView();
+    }});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-adel]'),function(b){b.onclick=function(){
+      var i=+b.getAttribute('data-adel');
+      if(!confirm('למחוק לצמיתות מהארכיון?')) return;
+      P.splice(i,1); dirty=true; archiveView();
+    }});
   }
 
   /* ---------- stats ---------- */
@@ -303,9 +343,12 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
 
   /* ---------- save / logout ---------- */
   function payload(){ D.updated=new Date().toISOString().slice(0,10); return 'window.KOSHER_DATA = '+JSON.stringify(D)+';'; }
+  function payloadPast(){ return 'window.KOSHER_PAST = '+JSON.stringify(P)+';'; }
+  function dl(name,text){ var b=new Blob([text],{type:'text/javascript'}), a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href)},2500); }
   $('#saveDl').onclick=function(){
     var b=new Blob([payload()],{type:'text/javascript'}), a=document.createElement('a');
     a.href=URL.createObjectURL(b); a.download='data.js'; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+    dl('past-data.js', payloadPast());
     saveSnap('הורדה לקובץ');
   };
   function b64(s){var by=new TextEncoder().encode(s),bin='';for(var i=0;i<by.length;i++)bin+=String.fromCharCode(by[i]);return btoa(bin)}
@@ -315,8 +358,13 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
   $('#saveGh').onclick=function(){
     if(!cfg.owner||!cfg.repo||!cfg.token){alert('צריך למלא הגדרות GitHub בלשונית הגדרות');return}
     var btn=this; btn.disabled=true; btn.textContent='שומר...';
-    gh(cfg.path||'data.js',{method:'GET'}).then(function(cur){
-      return gh(cfg.path||'data.js',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Update data.js from admin',content:b64(payload()),sha:cur.sha,branch:cfg.branch||'main'})});
+    var putFile=function(path,text,msg){
+      return gh(path,{method:'GET'}).then(function(cur){
+        return gh(path,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg,content:b64(text),sha:cur.sha,branch:cfg.branch||'main'})});
+      }).catch(function(){ /* file may not exist yet */ return null });
+    };
+    putFile(cfg.path||'data.js',payload(),'Update data.js from admin').then(function(){
+      return putFile('past-data.js',payloadPast(),'Update past-data.js from admin');
     }).then(function(){btn.disabled=false;btn.textContent='שמירה';saveSnap('שמירה ל-GitHub');dirty=false;alert('נשמר. האתר יתעדכן תוך דקה.')})
     .catch(function(e){btn.disabled=false;btn.textContent='שמירה';alert('השמירה נכשלה: '+e.message)});
   };
@@ -442,6 +490,7 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
     else if(tab==='stores')storesView();
     else if(tab==='symbols')symbolsView();
     else if(tab==='stats')statsView();
+    else if(tab==='archive')archiveView();
     else if(tab==='versions')versionsView();
     else settingsView();
   }
