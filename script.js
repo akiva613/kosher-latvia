@@ -146,9 +146,10 @@
     if (full) { var x = txt(p); if (x.lang !== state.lang) box.appendChild(el("span", "b b-lang", x.lang.toUpperCase() + " · " + t("inOther"))); }
     return box;
   }
+  var __tc = 0;
   function thumb(p, cls) {
     var w = el("div", cls);
-    if (p.img) { var im = new Image(); im.loading = "lazy"; im.decoding = "async"; im.src = p.img; im.alt = txt(p).name; w.appendChild(im); }
+    if (p.img) { var im = new Image(); var __i = __tc++; im.loading = __i < 8 ? "eager" : "lazy"; im.decoding = "async"; if (__i < 3) im.setAttribute("fetchpriority", "high"); im.src = p.img; im.alt = txt(p).name; w.appendChild(im); }
     else w.appendChild(el("div", "ph", catOf(p.cat).icon));
     return w;
   }
@@ -213,7 +214,7 @@
     list = sortList(list, typeof qw !== "undefined" ? qw : []); syncSort(); /* v68 */
     if (STOREPG) list = list.filter(function (p) { return !p.storePage; }).concat(list.filter(function (p) { return !!p.storePage; })); /* v80: Judaica & gifts after the food, under their own subheading */
     var v80food = foodN(list), v80sub = false;
-    var grid = $("grid"); grid.textContent = "";
+    var grid = $("grid"); grid.textContent = ""; __tc = 0;
     var frag = document.createDocumentFragment();
     list.slice(0, STOREPG ? list.length : state.shown).forEach(function (p) { /* v80: /store shows all its items at once, so Judaica & gifts are visible under their subheading */
       var x = txt(p);

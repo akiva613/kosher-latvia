@@ -1,0 +1,9 @@
+# Cloudflare Pages caching hints
+/img/*
+  Cache-Control: public, max-age=604800
+/u/*
+  Cache-Control: public, max-age=604800
+/*.css
+  Cache-Control: public, max-age=3600
+/*.js
+  Cache-Control: public, max-age=3600
