@@ -48,15 +48,13 @@
     if(img && img.getAttribute('src')!==lastSrc){ lastSrc=img.getAttribute('src'); setTimeout(applyReview,80); }
   },400);
 
-  // 4. drop the Kosher Store card from the pinned promo row
-  function stripStorePromo(){
-    var box=document.getElementById('promo-items');
-    if(!box) return;
-    Array.prototype.forEach.call(box.querySelectorAll('li'),function(li){
-      var tx=li.textContent||'';
-      if(/Kosher Store|החנות הכשרה|Dzirnavu/i.test(tx)) li.remove();
+  // 4. hide only the Kosher Store chip in the always-visible bottom bar
+  function hideStoreChip(){
+    Array.prototype.forEach.call(document.querySelectorAll('.promo-chip'),function(a){
+      var tx=a.textContent||'';
+      if(tx.indexOf('Kosher Store')>=0||tx.indexOf('\u05d4\u05d7\u05e0\u05d5\u05ea')>=0) a.style.display='none';
     });
   }
-  document.addEventListener('DOMContentLoaded', stripStorePromo);
-  setInterval(stripStorePromo, 900);
+  document.addEventListener('DOMContentLoaded', hideStoreChip);
+  setInterval(hideStoreChip, 900);
 })();
