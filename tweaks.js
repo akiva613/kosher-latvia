@@ -47,4 +47,16 @@
     var img=document.getElementById('m-img');
     if(img && img.getAttribute('src')!==lastSrc){ lastSrc=img.getAttribute('src'); setTimeout(applyReview,80); }
   },400);
+
+  // 4. drop the Kosher Store card from the pinned promo row
+  function stripStorePromo(){
+    var box=document.getElementById('promo-items');
+    if(!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll('li'),function(li){
+      var tx=li.textContent||'';
+      if(/Kosher Store|החנות הכשרה|Dzirnavu/i.test(tx)) li.remove();
+    });
+  }
+  document.addEventListener('DOMContentLoaded', stripStorePromo);
+  setInterval(stripStorePromo, 900);
 })();

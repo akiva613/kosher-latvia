@@ -524,39 +524,121 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
       .catch(function(e){ $('#ghList').innerHTML='<p class="hint">שגיאה בטעינת ההיסטוריה: '+esc(e.message)+'</p>' });
   }
 
+  /* ---------- xlsx writer (no libraries) ---------- */
+  function crc32(u8){
+    var t=crc32.t;
+    if(!t){ t=crc32.t=new Int32Array(256);
+      for(var n=0;n<256;n++){ var c=n; for(var k=0;k<8;k++) c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1); t[n]=c; } }
+    var crc=-1;
+    for(var i=0;i<u8.length;i++) crc=(crc>>>8)^t[(crc^u8[i])&0xFF];
+    return (crc^-1)>>>0;
+  }
+  function zipStore(files){
+    var enc=new TextEncoder(), parts=[], central=[], offset=0;
+    files.forEach(function(f){
+      var name=enc.encode(f.name);
+      var data=typeof f.data==='string'?enc.encode(f.data):f.data;
+      var crc=crc32(data);
+      var lh=new DataView(new ArrayBuffer(30));
+      lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true); lh.setUint16(6,0x0800,true);
+      lh.setUint16(8,0,true); lh.setUint16(10,0,true); lh.setUint16(12,0,true);
+      lh.setUint32(14,crc,true); lh.setUint32(18,data.length,true); lh.setUint32(22,data.length,true);
+      lh.setUint16(26,name.length,true); lh.setUint16(28,0,true);
+      parts.push(new Uint8Array(lh.buffer),name,data);
+      central.push({name:name,crc:crc,size:data.length,offset:offset});
+      offset += 30+name.length+data.length;
+    });
+    var start=offset, csize=0;
+    central.forEach(function(c){
+      var ch=new DataView(new ArrayBuffer(46));
+      ch.setUint32(0,0x02014b50,true); ch.setUint16(4,20,true); ch.setUint16(6,20,true);
+      ch.setUint16(8,0x0800,true); ch.setUint16(10,0,true); ch.setUint16(12,0,true); ch.setUint16(14,0,true);
+      ch.setUint32(16,c.crc,true); ch.setUint32(20,c.size,true); ch.setUint32(24,c.size,true);
+      ch.setUint16(28,c.name.length,true); ch.setUint16(30,0,true); ch.setUint16(32,0,true);
+      ch.setUint16(34,0,true); ch.setUint16(36,0,true); ch.setUint32(38,0,true); ch.setUint32(42,c.offset,true);
+      parts.push(new Uint8Array(ch.buffer),c.name); csize += 46+c.name.length;
+    });
+    var e=new DataView(new ArrayBuffer(22));
+    e.setUint32(0,0x06054b50,true); e.setUint16(4,0,true); e.setUint16(6,0,true);
+    e.setUint16(8,central.length,true); e.setUint16(10,central.length,true);
+    e.setUint32(12,csize,true); e.setUint32(16,start,true); e.setUint16(20,0,true);
+    parts.push(new Uint8Array(e.buffer));
+    var total=0; parts.forEach(function(x){ total+=x.length });
+    var out=new Uint8Array(total), pos=0;
+    parts.forEach(function(x){ out.set(x,pos); pos+=x.length });
+    return out;
+  }
+  function xesc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function colName(n){ var s=''; while(n>0){ var m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26) } return s; }
+  function sheetXml(rows){
+    var out='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>';
+    rows.forEach(function(row,ri){
+      out+='<row r="'+(ri+1)+'">';
+      row.forEach(function(v,ci){
+        var ref=colName(ci+1)+(ri+1);
+        if(typeof v==='number' && isFinite(v)) out+='<c r="'+ref+'"><v>'+v+'</v></c>';
+        else { var x=String(v==null?'':v); if(x==='') return; out+='<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+xesc(x)+'</t></is></c>'; }
+      });
+      out+='</row>';
+    });
+    return out+'</sheetData></worksheet>';
+  }
+  function buildXlsx(sheets){
+    var files=[];
+    var ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>';
+    var wbS='', wbR='';
+    sheets.forEach(function(s,i){
+      ct+='<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';
+      wbS+='<sheet name="'+xesc(String(s.name).slice(0,31))+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>';
+      wbR+='<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>';
+      files.push({name:'xl/worksheets/sheet'+(i+1)+'.xml',data:sheetXml(s.rows)});
+    });
+    ct+='</Types>';
+    files.push({name:'[Content_Types].xml',data:ct});
+    files.push({name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'});
+    files.push({name:'xl/workbook.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+wbS+'</sheets></workbook>'});
+    files.push({name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+wbR+'</Relationships>'});
+    return zipStore(files);
+  }
+
   /* ---------- excel export ---------- */
   function xe(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
   function exportXls(){
     var head=['מזהה','קטגוריה','מותג','שם עברית','שם אנגלית','שם רוסית','תיאור עברית','תיאור אנגלית','תיאור רוסית',
       'כשרויות','חנויות','אזל מהמלאי','לא מהדרין','טבעי','ביקוש 1-100','מילות חיפוש','תמונה','תמונה 2','קישור','הערה','בעמוד החנות','תמונה להמחשה'];
-    var rows=D.products.map(function(p){ return [
-      p.id,catName(p.cat),p.brand||'',(p.he&&p.he.name)||'',(p.en&&p.en.name)||'',(p.ru&&p.ru.name)||'',
-      (p.he&&p.he.details)||'',(p.en&&p.en.details)||'',(p.ru&&p.ru.details)||'',
-      (p.symbols||[]).join('; '),(p.stores||[]).join('; '),
-      p.outOfStock?'כן':'',p.notMehadrin?'כן':'',p.natural?'כן':'',p.popularity||'',
-      (p.searchKeywords||[]).join('; '),p.img||'',p.img2||'',(p.link&&p.link.url)||'',p.review||'',
-      p.storePage?'כן':'',p.imgIllustrative?'כן':'' ]; });
-    var stores=['שם חנות','פרטים באנגלית','פרטים ברוסית','קישור'].map(xe);
-    var storeRows=D.stores.map(function(s){return [s.name||'',s.en||'',s.ru||'',s.url||'']});
-    var syms=['כשרות','לוגו'].map(xe);
-    var symRows=(D.symDefs||[]).map(function(s){return [s.key||'',s.logo||'']});
-    var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8">'+
-      '<style>td,th{font-family:Arial;font-size:12px;vertical-align:top}th{background:#e6f4f2}</style></head><body>'+
-      '<h3>מוצרים ('+D.products.length+')</h3><table border="1"><tr>'+head.map(xe).map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+
-      rows.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+xe(v)+'</td>'}).join('')+'</tr>'}).join('')+'</table>'+
-      '<br><h3>חנויות ('+D.stores.length+')</h3><table border="1"><tr>'+stores.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+
-      storeRows.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+xe(v)+'</td>'}).join('')+'</tr>'}).join('')+'</table>'+
-      '<br><h3>ארכיון ('+(P||[]).length+')</h3><table border="1"><tr>'+head.map(xe).map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+
-      (P||[]).map(function(p){ return '<tr>'+[p.id,catName(p.cat),p.brand||'',(p.he&&p.he.name)||'',(p.en&&p.en.name)||'',(p.ru&&p.ru.name)||'',
-        (p.he&&p.he.details)||'',(p.en&&p.en.details)||'',(p.ru&&p.ru.details)||'',(p.symbols||[]).join('; '),(p.stores||[]).join('; '),
-        '','','',p.popularity||'',(p.searchKeywords||[]).join('; '),p.img||'',p.img2||'',(p.link&&p.link.url)||'','','',''].map(function(v){return '<td>'+xe(v)+'</td>'}).join('')+'</tr>' }).join('')+'</table>'+
-      '<br><h3>כשרויות ('+(D.symDefs||[]).length+')</h3><table border="1"><tr>'+syms.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+
-      symRows.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+xe(v)+'</td>'}).join('')+'</tr>'}).join('')+'</table>'+
-      '</body></html>';
-    var blob=new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel;charset=utf-8'});
-    var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
-    a.download='kosher-latvia-'+new Date().toISOString().slice(0,10)+'.xls'; a.click();
-    setTimeout(function(){URL.revokeObjectURL(a.href)},3000);
+    var rows=[head];
+    D.products.forEach(function(p){
+      rows.push([p.id,catName(p.cat),p.brand||'',(p.he&&p.he.name)||'',(p.en&&p.en.name)||'',(p.ru&&p.ru.name)||'',
+        (p.he&&p.he.details)||'',(p.en&&p.en.details)||'',(p.ru&&p.ru.details)||'',
+        (p.symbols||[]).join('; '),(p.stores||[]).join('; '),
+        p.outOfStock?'כן':'',p.notMehadrin?'כן':'',p.natural?'כן':'',
+        typeof p.popularity==='number'?p.popularity:'',
+        (p.searchKeywords||[]).join('; '),p.img||'',p.img2||'',(p.link&&p.link.url)||'',
+        typeof p.review==='object'?(p.review.he||p.review.en||p.review.ru||''):(p.review||''),
+        p.storePage?'כן':'',p.imgIllustrative?'כן':'']);
+    });
+    var arch=[['מזהה','קטגוריה','מותג','שם עברית','שם אנגלית','שם רוסית','כשרויות','חנויות','תמונה']];
+    (P||[]).forEach(function(p){
+      arch.push([p.id,catName(p.cat),p.brand||'',(p.he&&p.he.name)||'',(p.en&&p.en.name)||'',(p.ru&&p.ru.name)||'',
+        (p.symbols||[]).join('; '),(p.stores||[]).join('; '),p.img||'']);
+    });
+    var stores=[['שם חנות','פרטים באנגלית','פרטים ברוסית','קישור','לוגו']];
+    D.stores.forEach(function(s){ stores.push([s.name||'',s.en||'',s.ru||'',s.url||'',s.logo||'']) });
+    var syms=[['כשרות','לוגו']];
+    (D.symDefs||[]).forEach(function(s){ syms.push([s.key||'',s.logo||'']) });
+
+    var bytes=buildXlsx([
+      {name:'מוצרים',rows:rows},
+      {name:'ארכיון',rows:arch},
+      {name:'חנויות',rows:stores},
+      {name:'כשרויות',rows:syms}
+    ]);
+    var blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='kosher-latvia-'+new Date().toISOString().slice(0,10)+'.xlsx';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
   }
   $('#expXls').onclick=exportXls;
 
