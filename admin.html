@@ -90,6 +90,19 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
 (function(){
   var D=window.KOSHER_DATA||{products:[],categories:[],stores:[]};
   var P=window.KOSHER_PAST||[];
+  var LOGO_SYM={"ku": "img/logo/sy-ku.png", "k": "img/logo/sy-k.png", "ou": "img/logo/sy-ou.png", "klbd": "img/logo/sy-klbd.png", "ok": "img/logo/sy-ok.png", "stark": "img/logo/sy-star-k.png", "kf": "img/logo/sy-kf.png", "mk": "img/logo/sy-mk.png", "nwk": "img/logo/sy-nwk.png", "ksa": "img/logo/sy-ksa.png", "ביתיוסף": "img/logo/sy-beit-yosef.png", "בדץהעדההחרדית": "img/logo/sy-edah.png", "הרבלנדא": "img/logo/sy-landa.png", "stard": "img/logo/sy-star-d.png", "crc": "img/logo/sy-crc.png", "koshercheck": "img/logo/sy-kosher-check.png", "oud": "img/logo/sy-ou-d.png", "kכ": "img/logo/sy-k-kaf.png", "euk": "img/logo/sy-eu-k.png", "kosherberlin": "img/logo/sy-kosher-berlin.png?v=117", "agudatyisraelbelz": "img/logo/sy-agudat-yisrael-belz.png?v=119"};
+  var LOGO_ST={"kosherstore": "img/logo/st-kosher-store.png", "atudutyfree": "img/logo/st-atu-duty-free.png", "beta": "img/logo/st-beta.png", "biossekoveikals": "img/logo/st-bioss-ekoveikals.png", "candypop": "img/logo/st-candy-pop.png", "circlek": "img/logo/st-circle-k.png", "dabasstacija": "img/logo/st-dabas-stacija.png", "dzrienibezuzcenojuma": "img/logo/st-dz-rieni-bez-uzcenojuma.png", "depo": "img/logo/st-depo.png", "fixprice": "img/logo/st-fix-price.png", "gemoss": "img/logo/st-gemoss.png", "gourmetstudio": "img/logo/st-gourmet-studio.png", "kabinets": "img/logo/st-kabinets.png", "lavandas": "img/logo/st-lavandas.png", "lats": "img/logo/st-lats.png", "lidl": "img/logo/st-lidl.png", "maxima": "img/logo/st-maxima.png", "mego": "img/logo/st-mego.png", "miniso": "img/logo/st-miniso.png", "narvesen": "img/logo/st-narvesen.png", "noblewine": "img/logo/st-noble-wine.png", "orangecashcarry": "img/logo/st-orange-cash-carry.png", "promo": "img/logo/st-promo.png", "rimi": "img/logo/st-rimi.png", "skarbukrainianshopcentralmarket": "img/logo/st-skarb-ukrainian-shop-central-market.png", "spiritswine": "img/logo/st-spirits-wine.png", "stockmann": "img/logo/st-stockmann.png", "superselection": "img/logo/st-super-selection.png", "tabakasnams": "img/logo/st-tabakas-nams.png", "top": "img/logo/st-top.png", "turkishgourmet": "img/logo/st-turkish-gourmet.png", "vesko": "img/logo/st-vesko.png", "vynoteka": "img/logo/st-vynoteka.png", "promocashcarry": "img/logo/st-promo.png", "skarb": "img/logo/st-skarb-ukrainian-shop-central-market.png", "rimihyper": "img/logo/st-rimi.png", "abrands": "img/logo/st-abrands.png", "alkoutlet": "img/logo/st-alkoutlet.png", "ikea": "img/logo/st-ikea.png", "latvijasbalzams": "img/logo/st-latvijas-balzams.png?v=111", "premiumdzrieni": "img/logo/st-premium-dzerieni.png?v=111", "superalko": "img/logo/st-superalko.png?v=111", "drogas": "img/logo/st-drogas.png?v=111", "elvi": "img/logo/st-elvi.png?v=111", "euronics": "img/logo/st-euronics.png?v=111", "internetaptiekalv": "img/logo/st-internetaptieka-lv.png?v=111", "dbdaba": "img/logo/st-dbdaba.png?v=111", "citro": "img/logo/st-citro.png?v=116"};
+  function lk(x){ return String(x||"").toLowerCase().replace(/[^0-9a-z\u0590-\u05ff\u0400-\u04ff]+/g,"") }
+  (function seed(){
+    if(!D.symDefs || !D.symDefs.length){
+      var cnt={}, order=[];
+      D.products.forEach(function(p){ (p.symbols||[]).forEach(function(s){ if(cnt[s]==null){cnt[s]=0;order.push(s)} cnt[s]++ }) });
+      order.sort(function(a,b){ return cnt[b]-cnt[a] });
+      D.symDefs=order.map(function(k){ return {key:k, logo:LOGO_SYM[lk(k)]||""} });
+    }
+    D.stores.forEach(function(s){ if(!s.logo) s.logo=LOGO_ST[lk(s.name)]||"" });
+  })();
+
   D.products=D.products||[]; D.stores=D.stores||[]; D.categories=D.categories||[]; D.symDefs=D.symDefs||[];
   var tab='products', sel=null, dirty=false;
   var F={q:'',cat:'',noimg:false,oos:false,nostore:false,nm:false};
