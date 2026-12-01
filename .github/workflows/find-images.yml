@@ -4,9 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       max_images:
-        description: "Maximum images per run"
+        description: "Maximum images per run (use 0 to only clear wrong images)"
         required: false
         default: "10"
+      clear_ids:
+        description: "Product IDs to clear (e.g. p725 p727 p728)"
+        required: false
+        default: ""
   schedule:
     - cron: "0 2 * * *"
 
@@ -29,7 +33,9 @@ jobs:
       - name: Run image finder
         env:
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MAX_IMAGES: ${{ inputs.max_images || '10' }}
+          CLEAR_IDS: ${{ inputs.clear_ids || '' }}
         run: python scripts/find_images.py
 
       - name: Commit updated images and data
@@ -38,7 +44,7 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add data.js img/p/
           if ! git diff --cached --quiet; then
-            git commit -m "Images: auto-fetch missing product photos"
+            git commit -m "Images: verified kosher product photos"
             git push
           else
             echo "No changes to commit"
