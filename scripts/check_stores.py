@@ -53,26 +53,32 @@ def fetch_html(url: str) -> str:
 
 def normalize_tokens(text: str) -> list[str]:
     clean = re.sub(r"[^\w\s]", " ", text.lower())
-    return [t for t in clean.split() if len(t) >= 3]
+    return [t for t in clean.split() if len(t) >= 2]
 
 
-def check_store_http(store_name: str, url_tpl: str, brand: str, en_name: str):
+def brand_found_in_html(html: str, brand: str, en_name: str) -> bool:
+    if any(m in html for m in NO_RESULTS_MARKERS):
+        return False
+    brand_tokens = normalize_tokens(brand)
+    if brand_tokens:
+        pattern = r"\b" + r"\W+".join(re.escape(t) for t in brand_tokens) + r"\b"
+        matches = re.findall(pattern, html)
+        # אם המותג הוא מילה אחת, צריך שיופיע לפחות פעמיים (לא רק בתיבת החיפוש)
+        if len(brand_tokens) == 1:
+            return len(matches) >= 2
+        return len(matches) >= 1
+    name_tokens = normalize_tokens(en_name)
+    return bool(name_tokens) and all(t in html for t in name_tokens)
+
+
+def check_store_http(url_tpl: str, brand: str, en_name: str):
     query = f"{brand} {en_name}".strip() if brand else en_name
     url = url_tpl.format(q=urllib.parse.quote(query))
     try:
         html = fetch_html(url)
     except Exception:
-        return None  # שגיאת רשת / חסימה
-
-    if any(m in html for m in NO_RESULTS_MARKERS):
-        return False
-
-    tokens = normalize_tokens(brand or en_name)
-    if not tokens:
         return None
-    # בדיקה ששם המותג מופיע בתוצאות ולא רק בכותרת חיפוש ריקה
-    matched = sum(1 for t in tokens if html.count(t) >= 2)
-    return matched >= 1
+    return brand_found_in_html(html, brand, en_name)
 
 
 def check_promo_playwright(products_to_check: list[dict]) -> tuple[str, dict]:
@@ -120,9 +126,7 @@ def check_promo_playwright(products_to_check: list[dict]) -> tuple[str, dict]:
                 page.goto(f"https://epromo.lv/lv/search?q={urllib.parse.quote(q)}", timeout=20000)
                 page.wait_for_timeout(1500)
                 html = page.content().lower()
-                tokens = normalize_tokens(brand or en_name)
-                found = not any(m in html for m in NO_RESULTS_MARKERS) and any(html.count(t) >= 2 for t in tokens)
-                results[prod["id"]] = found
+                results[prod["id"]] = brand_found_in_html(html, brand, en_name)
 
             browser.close()
             return ("החיבור לפרומו הצליח ונבדק מלאי.", results)
@@ -172,7 +176,7 @@ def main() -> int:
 
         for store_name, url_tpl in stores_to_check.items():
             time.sleep(0.4)
-            res = check_store_http(store_name, url_tpl, brand, en_name)
+            res = check_store_http(url_tpl, brand, en_name)
             if res is True and store_name.lower() not in current_lower:
                 current_stores.append(store_name)
                 found_new.append(store_name)
