@@ -1,34 +1,11 @@
-/* Local overrides: flat graphic language, restrained palette, image skeleton, no emoji clutter */
-:root{
-  --kl-ink:#263C35;
-  --kl-bg:#F5F3ED;
-  --kl-soft:#E7E6DE;
-  --kl-mid:#8A948C;
-  --kl-gold:#C0A062;
-}
-html,body{background:var(--kl-bg)!important;color:var(--kl-ink)!important}
-body,button,input,select,textarea{font-family:"Heebo","Assistant","Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important}
-html[lang="en"] body,html[lang="ru"] body{font-family:"Inter","Roboto","Heebo",system-ui,Arial,sans-serif!important}
-
-/* no rounded corners anywhere */
-*,*::before,*::after{border-radius:0!important}
-/* no shadows, no gradients */
-*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+/* Local overrides: flat surfaces, no emoji clutter, image skeleton, search suggestions */
+*,*::before,*::after{border-radius:0!important;box-shadow:none!important;text-shadow:none!important}
 *{background-image:none!important}
 
-/* palette touch-ups on the main surfaces */
-.topbar,.pv-nav,.card,.promo,.promo-bar,footer{background-color:var(--kl-bg)!important;color:var(--kl-ink)!important}
-.pv-nav,footer{border-color:var(--kl-soft)!important}
-a{color:var(--kl-ink)}
-a:hover{color:var(--kl-gold)}
-button,[type="button"],.btn{background-color:transparent!important;color:var(--kl-ink)!important;border:1px solid var(--kl-soft)!important}
-button[aria-pressed="true"],.chip.on,.active{background-color:var(--kl-ink)!important;color:var(--kl-bg)!important}
-.kbadge,.mtag,.b{border:1px solid var(--kl-soft)!important;background:transparent!important;color:var(--kl-mid)!important}
-.promo-chip{border:1px solid var(--kl-soft)!important}
-.kl-gold,.gold{color:var(--kl-gold)!important}
-
 /* image skeleton + fade (container only, never on the image itself) */
-.thumb,.m-img{position:relative;background-color:var(--kl-soft)!important}
+.thumb,.m-img{position:relative}
+.thumb::before,.m-img::before{content:"";position:absolute;inset:0;background:#eef1f4}
+.thumb:has(img.ld)::before,.m-img:has(img.ld)::before{display:none}
 .thumb img,.m-img img{position:relative;z-index:1;opacity:0;transition:opacity .18s ease-out}
 .thumb img.ld,.m-img img.ld{opacity:1}
 @keyframes klShow{to{opacity:1}}
@@ -36,8 +13,7 @@ button[aria-pressed="true"],.chip.on,.active{background-color:var(--kl-ink)!impo
 label.pv-chip:has(#withphoto){display:none!important}
 
 /* search suggestions */
-.kl-sug{position:absolute;z-index:60;background:var(--kl-bg);border:1px solid var(--kl-soft);max-height:320px;overflow:auto;min-width:240px}
-.kl-sug div{padding:9px 12px;cursor:pointer;border-bottom:1px solid var(--kl-soft);display:flex;justify-content:space-between;gap:12px;font-size:14px}
-.kl-sug div:hover,.kl-sug div.on{background:var(--kl-soft)}
-.kl-sug small{color:var(--kl-mid);font-size:12px}
-.kl-sug mark{background:transparent;color:var(--kl-gold);font-weight:600}
+.kl-sug{position:absolute;z-index:60;background:#fff;border:1px solid #e2e6eb;max-height:320px;overflow:auto;min-width:240px}
+.kl-sug div{padding:9px 12px;cursor:pointer;border-bottom:1px solid #eef1f4;display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.kl-sug div:hover{background:#f2f5f4}
+.kl-sug small{color:#697586;font-size:12px}
