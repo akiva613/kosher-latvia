@@ -16,3 +16,6 @@ label.pv-chip:has(#withphoto) { display: none !important; }
 .kl-store-link:hover { opacity: 1 }
 
 .kl-review{margin-top:8px;font-size:13px;line-height:1.45;color:#697586;text-align:center}
+
+/* no rounded corners anywhere */
+*, *::before, *::after { border-radius: 0 !important; }
