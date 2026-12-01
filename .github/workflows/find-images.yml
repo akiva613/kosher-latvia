@@ -1,0 +1,45 @@
+name: Find Missing Product Images
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_images:
+        description: "Maximum images per run"
+        required: false
+        default: "10"
+  schedule:
+    - cron: "0 2 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  find-images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Pillow
+        run: pip install pillow
+
+      - name: Run image finder
+        env:
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          MAX_IMAGES: ${{ inputs.max_images || '10' }}
+        run: python scripts/find_images.py
+
+      - name: Commit updated images and data
+        run: |
+          git config user.name "Image Finder Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data.js img/p/
+          if ! git diff --cached --quiet; then
+            git commit -m "Images: auto-fetch missing product photos"
+            git push
+          else
+            echo "No changes to commit"
+          fi
