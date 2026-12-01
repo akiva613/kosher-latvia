@@ -68,6 +68,7 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
     <button class="btn" id="refresh">רענון</button>
     <button class="btn" id="expXls">אקסל</button>
     <button class="btn" id="saveDl">הורדה</button>
+    <button class="btn" id="backupRepo" title="מעלה את הגרסה החיה לקובץ שבריפו">גיבוי לריפו</button>
     <button class="btn p" id="saveDirect" title="שומר ישירות באתר, בלי GitHub ובלי טוקן">שמירה מיידית</button>
     <button class="btn" id="saveGh">שמירה</button>
     <button class="btn d" id="logout">יציאה</button>
@@ -488,6 +489,19 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
       alert('נשמר. השינויים שלך מוזגו עם מה שהיה באתר, בלי למחוק עדכונים אחרים. האתר יתעדכן תוך דקה.');
       render();
     }).catch(function(e){ btn.disabled=false; btn.textContent='שמירה'; alert('השמירה נכשלה: '+e.message) });
+  };
+  $('#backupRepo').onclick=function(){
+    var btn=this; btn.disabled=true; btn.textContent='מגבה...';
+    fetch('/api/backup',{method:'POST',credentials:'same-origin'})
+    .then(function(r){ return r.json().then(function(j){ j.status=r.status; return j }) })
+    .then(function(j){
+      btn.disabled=false; btn.textContent='גיבוי לריפו';
+      if(j.ok){ alert('הגרסה החיה נשמרה בריפו. Cloudflare יבנה מחדש בעוד דקה.'); return }
+      if(j.error==='missing GH_TOKEN'){ alert('כדי שהגיבוי יעבוד צריך להוסיף משתנה סביבה GH_TOKEN בהגדרות Cloudflare, עם טוקן שיש לו הרשאת Contents.'); return }
+      if(j.error==='unauthorized'){ alert('צריך להתחבר מחדש לניהול.'); return }
+      alert('הגיבוי לא הצליח: '+(j.error||j.status));
+    })
+    .catch(function(e){ btn.disabled=false; btn.textContent='גיבוי לריפו'; alert('שגיאה: '+e.message) });
   };
   $('#saveDirect').onclick=function(){
     var btn=this; btn.disabled=true; btn.textContent='שומר...';
