@@ -40,7 +40,7 @@ form{background:#fff;padding:24px;border-radius:14px;border:1px solid #e3e6ea;wi
 input{width:100%;padding:10px;border:1px solid #d7dbe0;border-radius:9px;font:inherit;margin:8px 0}
 button{width:100%;padding:10px;border:0;border-radius:9px;background:#0f766e;color:#fff;font:inherit;cursor:pointer}
 p{color:#b91c1c;font-size:14px;min-height:18px;margin:6px 0 0}</style></head>
-<body><form id="f"><div style="display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:12px"><img src="/img/brand/logo-he.svg" alt="כשר לטביה" style="height:30px"><img src="/img/chabad-riga-logo.png" alt="חב\"ד ריגה" style="height:38px"></div><h2 style="margin:0 0 4px;font-size:18px;text-align:center">כשר לטביה · Kosher Latvia</h2><p style="margin:0 0 12px;text-align:center;color:#697586;font-size:13px">מערכת ניהול · Chabad Lubavitch Latvia</p>
+<body><form id="f"><img src="/img/brand/quote.jpg" alt="ליקוטי שיחות" style="display:block;width:100%;max-width:420px;margin:0 auto 14px;border:1px solid #E7E6DE"><h2 style="margin:0 0 12px;font-size:17px;text-align:center;color:#263C35">כניסה למערכת הניהול</h2>
 <input id="pw" type="password" placeholder="סיסמה" autocomplete="current-password">
 <button type="submit">כניסה</button><p id="e"></p></form>
 <script>
