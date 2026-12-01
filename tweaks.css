@@ -1,21 +1,43 @@
-/* Local tweaks: soft skeleton behind images (never on the image itself), fade-in, hidden photo-only filter, store link */
-.thumb, .m-img { position: relative; }
-.thumb::before, .m-img::before {
-  content: ""; position: absolute; inset: 0; border-radius: inherit;
-  background: linear-gradient(110deg,#eef1f4 8%,#f7f9fa 18%,#eef1f4 33%);
-  background-size: 200% 100%; animation: klShimmer 1.1s linear infinite;
+/* Local overrides: flat graphic language, restrained palette, image skeleton, no emoji clutter */
+:root{
+  --kl-ink:#263C35;
+  --kl-bg:#F5F3ED;
+  --kl-soft:#E7E6DE;
+  --kl-mid:#8A948C;
+  --kl-gold:#C0A062;
 }
-.thumb:has(img.ld)::before, .m-img:has(img.ld)::before { display: none; }
-.thumb img, .m-img img { position: relative; z-index: 1; opacity: 0; transition: opacity .18s ease-out; }
-.thumb img.ld, .m-img img.ld { opacity: 1; }
-@keyframes klShow { to { opacity: 1 } }
-.thumb img, .m-img img { animation: klShow .01s linear 2.5s forwards; }
-@keyframes klShimmer { 0%{background-position:0 0} 100%{background-position:-200% 0} }
-label.pv-chip:has(#withphoto) { display: none !important; }
-.kl-store-link { display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:inherit;font-size:14px;padding:6px 10px;border-radius:99px;border:1px solid currentColor;opacity:.85 }
-.kl-store-link:hover { opacity: 1 }
-
-.kl-review{margin-top:8px;font-size:13px;line-height:1.45;color:#697586;text-align:center}
+html,body{background:var(--kl-bg)!important;color:var(--kl-ink)!important}
+body,button,input,select,textarea{font-family:"Heebo","Assistant","Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important}
+html[lang="en"] body,html[lang="ru"] body{font-family:"Inter","Roboto","Heebo",system-ui,Arial,sans-serif!important}
 
 /* no rounded corners anywhere */
-*, *::before, *::after { border-radius: 0 !important; }
+*,*::before,*::after{border-radius:0!important}
+/* no shadows, no gradients */
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+*{background-image:none!important}
+
+/* palette touch-ups on the main surfaces */
+.topbar,.pv-nav,.card,.promo,.promo-bar,footer{background-color:var(--kl-bg)!important;color:var(--kl-ink)!important}
+.pv-nav,footer{border-color:var(--kl-soft)!important}
+a{color:var(--kl-ink)}
+a:hover{color:var(--kl-gold)}
+button,[type="button"],.btn{background-color:transparent!important;color:var(--kl-ink)!important;border:1px solid var(--kl-soft)!important}
+button[aria-pressed="true"],.chip.on,.active{background-color:var(--kl-ink)!important;color:var(--kl-bg)!important}
+.kbadge,.mtag,.b{border:1px solid var(--kl-soft)!important;background:transparent!important;color:var(--kl-mid)!important}
+.promo-chip{border:1px solid var(--kl-soft)!important}
+.kl-gold,.gold{color:var(--kl-gold)!important}
+
+/* image skeleton + fade (container only, never on the image itself) */
+.thumb,.m-img{position:relative;background-color:var(--kl-soft)!important}
+.thumb img,.m-img img{position:relative;z-index:1;opacity:0;transition:opacity .18s ease-out}
+.thumb img.ld,.m-img img.ld{opacity:1}
+@keyframes klShow{to{opacity:1}}
+.thumb img,.m-img img{animation:klShow .01s linear 2.5s forwards}
+label.pv-chip:has(#withphoto){display:none!important}
+
+/* search suggestions */
+.kl-sug{position:absolute;z-index:60;background:var(--kl-bg);border:1px solid var(--kl-soft);max-height:320px;overflow:auto;min-width:240px}
+.kl-sug div{padding:9px 12px;cursor:pointer;border-bottom:1px solid var(--kl-soft);display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.kl-sug div:hover,.kl-sug div.on{background:var(--kl-soft)}
+.kl-sug small{color:var(--kl-mid);font-size:12px}
+.kl-sug mark{background:transparent;color:var(--kl-gold);font-weight:600}

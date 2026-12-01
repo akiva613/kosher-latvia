@@ -1,9 +1,8 @@
-# Cloudflare Pages caching hints
+# Always revalidate pages and code so a phone never shows an old version
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+# Images can stay cached
 /img/*
   Cache-Control: public, max-age=604800
 /u/*
   Cache-Control: public, max-age=604800
-/*.css
-  Cache-Control: public, max-age=3600
-/*.js
-  Cache-Control: public, max-age=3600

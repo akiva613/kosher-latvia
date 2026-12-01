@@ -50,11 +50,86 @@
 
   // 4. hide only the Kosher Store chip in the always-visible bottom bar
   function hideStoreChip(){
-    Array.prototype.forEach.call(document.querySelectorAll('.promo-chip'),function(a){
-      var tx=a.textContent||'';
-      if(tx.indexOf('Kosher Store')>=0||tx.indexOf('\u05d4\u05d7\u05e0\u05d5\u05ea')>=0) a.style.display='none';
+    var sel='.promo-chip,.promo-bar a,.promo-bar button,.pv-nav a,.pv-nav button';
+    Array.prototype.forEach.call(document.querySelectorAll(sel),function(a){
+      var tx=(a.textContent||'').toLowerCase();
+      if(tx.indexOf('kosher store')>=0||tx.indexOf('\u05d4\u05d7\u05e0\u05d5\u05ea')>=0||tx.indexOf('dzirnavu')>=0) a.style.display='none';
     });
   }
   document.addEventListener('DOMContentLoaded', hideStoreChip);
   setInterval(hideStoreChip, 900);
+
+  /* 5. strip emoji from every text node, so the graphic language stays uniform */
+  var EMOJI = /[\u{1F000}-\u{1FAFF}\u{1F1E6}-\u{1F1FF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{2190}-\u{21FF}\u{2B50}\u{2705}\u{274C}]/gu;
+  function stripEmoji(root){
+    if(!root) return;
+    var walker=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var n, changed=false;
+    while((n=walker.nextNode())){
+      if(EMOJI.test(n.nodeValue)){
+        n.nodeValue=n.nodeValue.replace(EMOJI,'').replace(/[ \t]{2,}/g,' ').trim();
+        changed=true;
+      }
+    }
+    if(changed){
+      Array.prototype.forEach.call(root.querySelectorAll('[aria-hidden="true"],.pv-h-ic'),function(el){
+        if(!el.textContent.trim() && !el.querySelector('svg,img')) el.style.display='none';
+      });
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function(){ stripEmoji(document.body); });
+  var mo=new MutationObserver(function(){ clearTimeout(mo._t); mo._t=setTimeout(function(){ stripEmoji(document.body) },120) });
+  document.addEventListener('DOMContentLoaded', function(){ mo.observe(document.body,{childList:true,subtree:true}) });
+
+  /* 6. suggestions while typing: product name plus the store it is sold in */
+  function suggestInit(){
+    var q=document.getElementById('q');
+    if(!q || q.dataset.klSug) return;
+    q.dataset.klSug='1';
+    var box=document.createElement('div'); box.className='kl-sug'; box.style.display='none';
+    document.body.appendChild(box);
+    function close(){ box.style.display='none' }
+    function place(){
+      var r=q.getBoundingClientRect();
+      box.style.left=(r.left+window.scrollX)+'px';
+      box.style.top=(r.bottom+window.scrollY+4)+'px';
+      box.style.width=Math.max(r.width,240)+'px';
+    }
+    function items(term){
+      var D=window.KOSHER_DATA||{products:[]};
+      var t=term.trim().toLowerCase();
+      if(t.length<2) return [];
+      var out=[];
+      (D.products||[]).forEach(function(p){
+        if(p.outOfStock) return;
+        var nm=(p.he&&p.he.name)||(p.en&&p.en.name)||'';
+        var en=(p.en&&p.en.name)||'';
+        var ru=(p.ru&&p.ru.name)||'';
+        var hay=(nm+' '+en+' '+ru+' '+(p.brand||'')).toLowerCase();
+        if(hay.indexOf(t)>=0) out.push({name:nm||en, store:(p.stores||[])[0]||'', id:p.id});
+      });
+      return out.slice(0,8);
+    }
+    function show(){
+      var list=items(q.value);
+      if(!list.length){ close(); return }
+      box.innerHTML=list.map(function(x){
+        return '<div data-v="'+String(x.name).replace(/"/g,'&quot;')+'"><span>'+x.name+'</span><small>'+(x.store||'')+'</small></div>';
+      }).join('');
+      Array.prototype.forEach.call(box.querySelectorAll('div'),function(d){
+        d.addEventListener('mousedown',function(e){
+          e.preventDefault();
+          q.value=d.getAttribute('data-v');
+          q.dispatchEvent(new Event('input',{bubbles:true}));
+          close();
+        });
+      });
+      place(); box.style.display='block';
+    }
+    q.addEventListener('input',show);
+    q.addEventListener('focus',show);
+    q.addEventListener('blur',function(){ setTimeout(close,150) });
+    window.addEventListener('resize',function(){ if(box.style.display==='block') place() });
+  }
+  document.addEventListener('DOMContentLoaded', function(){ setTimeout(suggestInit,400) });
 })();
