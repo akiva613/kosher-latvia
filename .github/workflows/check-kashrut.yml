@@ -1,0 +1,43 @@
+name: Quarterly Kashrut Agencies Check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 1 */3 *"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-kashrut:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          playwright install chromium
+
+      - name: Run kashrut checker
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/check_kashrut.py
+
+      - name: Open Kashrut Report Issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('kashrut_report.md', 'utf8');
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: 'דו"ח עדכוני כשרות - ' + new Date().toISOString().slice(0, 10),
+              body
+            });
