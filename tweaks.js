@@ -50,13 +50,17 @@
 
   // 4. hide only the Kosher Store chip in the always-visible bottom bar
   function hideStoreChip(){
-    var sel='.promo-chip,.promo-bar a,.promo-bar button,.pv-nav a,.pv-nav button';
-    Array.prototype.forEach.call(document.querySelectorAll(sel),function(a){
-      var tx=(a.textContent||'').toLowerCase();
-      if(tx.indexOf('kosher store')>=0||tx.indexOf('\u05d4\u05d7\u05e0\u05d5\u05ea')>=0||tx.indexOf('dzirnavu')>=0) a.style.display='none';
+    var labels=['kosher store','\u05d4\u05d7\u05e0\u05d5\u05ea \u05d4\u05db\u05e9\u05e8\u05d4','\u05d1\u05d7\u05e0\u05d5\u05ea \u05d4\u05db\u05e9\u05e8\u05d4','\u043a\u043e\u0448\u0435\u0440\u043d'];
+    var scope=document.querySelectorAll('.promo, .promo-bar, .pv-nav, #pv-nav');
+    Array.prototype.forEach.call(scope,function(box){
+      Array.prototype.forEach.call(box.querySelectorAll('.promo-show, .promo-chip, a, button'),function(a){
+        var tx=(a.textContent||'').toLowerCase();
+        var hit=false;
+        for(var k=0;k<labels.length;k++){ if(tx.indexOf(labels[k])>=0){ hit=true; break } }
+        if(hit) a.style.display='none';
+      });
     });
   }
-  document.addEventListener('DOMContentLoaded', hideStoreChip);
   setInterval(hideStoreChip, 900);
 
   /* 5. strip emoji from every text node, so the graphic language stays uniform */
