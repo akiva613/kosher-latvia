@@ -51,14 +51,12 @@
   // 4. hide only the Kosher Store chip in the always-visible bottom bar
   function hideStoreChip(){
     var labels=['kosher store','\u05d4\u05d7\u05e0\u05d5\u05ea \u05d4\u05db\u05e9\u05e8\u05d4','\u05d1\u05d7\u05e0\u05d5\u05ea \u05d4\u05db\u05e9\u05e8\u05d4','\u043a\u043e\u0448\u0435\u0440\u043d'];
-    var scope=document.querySelectorAll('.promo, .promo-bar, .pv-nav, #pv-nav');
-    Array.prototype.forEach.call(scope,function(box){
-      Array.prototype.forEach.call(box.querySelectorAll('.promo-show, .promo-chip, a, button'),function(a){
-        var tx=(a.textContent||'').toLowerCase();
-        var hit=false;
-        for(var k=0;k<labels.length;k++){ if(tx.indexOf(labels[k])>=0){ hit=true; break } }
-        if(hit) a.style.display='none';
-      });
+    // only the chip and its show-products button, never the card title
+    Array.prototype.forEach.call(document.querySelectorAll('.promo-chip, .promo-show'),function(a){
+      var tx=(a.textContent||'').toLowerCase();
+      var hit=false;
+      for(var k=0;k<labels.length;k++){ if(tx.indexOf(labels[k])>=0){ hit=true; break } }
+      if(hit) a.style.display='none';
     });
   }
   function chipsReady(){ document.body.classList.add('kl-chips'); }
@@ -154,4 +152,14 @@
   document.addEventListener('DOMContentLoaded', fixNavIcons);
   setTimeout(fixNavIcons, 800);
   setTimeout(fixNavIcons, 2000);
+
+  function fixStoreTitle(){
+    Array.prototype.forEach.call(document.querySelectorAll('.promo a, .promo h3, .promo b, .promo span'),function(el){
+      if(el.classList.contains('promo-chip')) return;
+      if(el.style && el.style.display==='none') el.style.display='';
+    });
+  }
+  document.addEventListener('DOMContentLoaded', fixStoreTitle);
+  setTimeout(fixStoreTitle, 900);
+  setTimeout(fixStoreTitle, 2200);
 })();
