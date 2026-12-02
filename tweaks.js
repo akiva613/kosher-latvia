@@ -75,6 +75,8 @@
     var walker=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
     var n, changed=false;
     while((n=walker.nextNode())){
+      var pe0=n.parentElement;
+      if(pe0 && pe0.closest && pe0.closest('#cats,.pv-tiles')) continue;
       if(EMOJI.test(n.nodeValue)){
         n.nodeValue=n.nodeValue.replace(EMOJI,'').replace(/[ \t]{2,}/g,' ').trim();
         changed=true;
@@ -82,6 +84,8 @@
     }
     if(changed){
       Array.prototype.forEach.call(root.querySelectorAll('[aria-hidden="true"],.pv-h-ic'),function(el){
+        var tag=(el.tagName||'').toLowerCase();
+        if(tag==='svg'||tag==='img'||tag==='path') return;
         if(!el.textContent.trim() && !el.querySelector('svg,img')) el.style.display='none';
       });
     }
@@ -141,4 +145,13 @@
     window.addEventListener('resize',function(){ if(box.style.display==='block') place() });
   }
   document.addEventListener('DOMContentLoaded', function(){ setTimeout(suggestInit,400) });
+
+  // keep the bottom-bar line icons visible
+  function fixNavIcons(){
+    Array.prototype.forEach.call(document.querySelectorAll('#pv-nav svg,.pv-nav svg'),function(s){ s.style.display='' });
+    Array.prototype.forEach.call(document.querySelectorAll('#cats svg,.pv-tiles svg'),function(s){ s.style.display='' });
+  }
+  document.addEventListener('DOMContentLoaded', fixNavIcons);
+  setTimeout(fixNavIcons, 800);
+  setTimeout(fixNavIcons, 2000);
 })();
