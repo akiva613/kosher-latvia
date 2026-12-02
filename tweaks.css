@@ -17,3 +17,7 @@ label.pv-chip:has(#withphoto){display:none!important}
 .kl-sug div{padding:9px 12px;cursor:pointer;border-bottom:1px solid #eef1f4;display:flex;justify-content:space-between;gap:12px;font-size:14px}
 .kl-sug div:hover{background:#f2f5f4}
 .kl-sug small{color:#697586;font-size:12px}
+
+/* no flash: promo chips appear only after the store chip is removed */
+.promo-chip{visibility:hidden}
+body.kl-chips .promo-chip{visibility:visible}

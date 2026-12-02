@@ -70,8 +70,6 @@
     var walker=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
     var n, changed=false;
     while((n=walker.nextNode())){
-      var pe=n.parentElement;
-      if(pe && pe.closest && pe.closest('.promo-chip,.promo-bar')) continue;
       if(EMOJI.test(n.nodeValue)){
         n.nodeValue=n.nodeValue.replace(EMOJI,'').replace(/[ \t]{2,}/g,' ').trim();
         changed=true;
