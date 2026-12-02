@@ -61,6 +61,11 @@
       });
     });
   }
+  function chipsReady(){ document.body.classList.add('kl-chips'); }
+  function chipPass(){ hideStoreChip(); chipsReady(); }
+  document.addEventListener('DOMContentLoaded', chipPass);
+  setTimeout(chipPass, 400);
+  setTimeout(chipPass, 1500);
   setInterval(hideStoreChip, 900);
 
   /* 5. strip emoji from every text node, so the graphic language stays uniform */
