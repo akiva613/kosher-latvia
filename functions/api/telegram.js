@@ -1,4 +1,21 @@
+export async function onRequestGet(context) {
+  const env = context.env || {};
+  const status = {
+    ok: true,
+    bot_active: true,
+    TELEGRAM_BOT_TOKEN: !!env.TELEGRAM_BOT_TOKEN,
+    TELEGRAM_CHAT_ID: !!env.TELEGRAM_CHAT_ID,
+    GEMINI_API_KEY: !!env.GEMINI_API_KEY,
+    GITHUB_TOKEN: !!env.GITHUB_TOKEN
+  };
+  return new Response(JSON.stringify(status, null, 2), {
+    status: 200,
+    headers: { "content-type": "application/json" }
+  });
+}
+
 export async function onRequestPost(context) {
+
   let update;
   try {
     update = await context.request.json();
