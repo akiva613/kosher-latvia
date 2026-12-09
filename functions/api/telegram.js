@@ -15,14 +15,19 @@ export async function onRequestGet(context) {
 }
 
 export async function onRequestPost(context) {
-
   let update;
   try {
     update = await context.request.json();
   } catch {
     return new Response("Bad Request", { status: 400 });
   }
-  context.waitUntil(handleUpdate(update, context.env));
+
+  try {
+    await handleUpdate(update, context.env);
+  } catch (err) {
+    console.error("Unhandled error in handleUpdate:", err);
+  }
+
   return new Response("OK", { status: 200 });
 }
 
@@ -90,12 +95,19 @@ async function ghPut(path, b64Content, message, ghToken, sha = null) {
 }
 
 async function handleUpdate(update, env) {
+  const botToken = String(env?.TELEGRAM_BOT_TOKEN || "").trim();
+  const allowedChatId = String(env?.TELEGRAM_CHAT_ID || "").trim();
+
   const msg = update?.message || update?.edited_message;
   if (!msg) return;
 
   const senderId = String(msg.from?.id || "");
-  const chatId = String(msg.chat?.id || "");
-  if (senderId !== String(env.TELEGRAM_CHAT_ID || "").trim()) return;
+  const chatId = String(msg.chat?.id || senderId);
+
+  if (senderId !== allowedChatId) {
+    await tgSend(botToken, chatId, "לא מורשה. המזהה שלך הוא: " + senderId);
+    return;
+  }
 
   const text = (msg.text || msg.caption || "").trim();
   const photos = msg.photo || [];
