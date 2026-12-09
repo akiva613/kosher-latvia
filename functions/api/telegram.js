@@ -1,5 +1,48 @@
 export async function onRequestGet(context) {
   const env = context.env || {};
+  const url = new URL(context.request.url);
+
+  if (url.searchParams.get("ping") === "1") {
+    const rawToken = String(env.TELEGRAM_BOT_TOKEN || "");
+    const token = rawToken.trim();
+    const chatId = String(env.TELEGRAM_CHAT_ID || "").trim();
+    const startsWithBot = token.toLowerCase().startsWith("bot");
+
+    let telegramResult = null;
+    let telegramError = null;
+    let httpStatus = 200;
+
+    try {
+      const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: chatId, text: "בדיקה מקלאודפלייר!" }),
+      });
+      httpStatus = res.status;
+      const textRes = await res.text();
+      try {
+        telegramResult = JSON.parse(textRes);
+      } catch {
+        telegramResult = textRes;
+      }
+    } catch (err) {
+      telegramError = err.message;
+    }
+
+    const payload = {
+      ping: true,
+      token_starts_with_bot: startsWithBot,
+      telegram_http_status: httpStatus,
+      telegram_response: telegramResult,
+      telegram_error: telegramError
+    };
+
+    return new Response(JSON.stringify(payload, null, 2), {
+      status: 200,
+      headers: { "content-type": "application/json" }
+    });
+  }
+
   const status = {
     ok: true,
     bot_active: true,
