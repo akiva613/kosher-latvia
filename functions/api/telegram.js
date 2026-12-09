@@ -157,9 +157,12 @@ async function handleUpdate(update, env) {
   if (!text && photos.length === 0) return;
 
   if (text.startsWith("/start")) {
-    await tgSend(env.TELEGRAM_BOT_TOKEN, chatId, "שלום! אני מחובר בזמן אמת לאתר הכשרות. שלח לי הוראה על מוצר (הוספה, עדכון, לא זמין או ארכיון) ואעדכן תוך שניות.");
+    await tgSend(botToken, chatId, "שלום! אני מחובר בזמן אמת לאתר הכשרות. שלח לי הוראה על מוצר (הוספה, עדכון, לא זמין או ארכיון) ואעדכן תוך שניות.");
     return;
   }
+
+  // מיד כשמתקבלת הודעה מ-TELEGRAM_CHAT_ID, עוד לפני הפנייה לגיטהאב או לג'מיני, שלח מיד עם await הודעה לטלגרם
+  await tgSend(botToken, chatId, "⏳ קיבלתי, מעבד את הבקשה...");
 
   try {
     const fileInfo = await ghGet("data.js", env.GITHUB_TOKEN);
