@@ -1,0 +1,33 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin-local.html
+Disallow: /admin-tab-original.html
+Disallow: /admin-stats.html
+Disallow: /api/
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://kosher-latvia.pages.dev/sitemap.xml
