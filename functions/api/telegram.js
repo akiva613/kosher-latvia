@@ -152,6 +152,44 @@ async function handleUpdate(update, env) {
     return;
   }
 
+  const photos = msg.photo || [];
+  const doc = msg.document;
+  const isImageDoc = doc && String(doc.mime_type || "").toLowerCase().startsWith("image/");
+  const hasImage = photos.length > 0 || isImageDoc;
+
+  if (!text && !hasImage) return;
+
+  if (text.startsWith("/start")) {
+    await tgSend(botToken, chatId, "שלום! אני מחובר בזמן אמת לאתר הכשרות. שלח לי הוראה על מוצר (הוספה, עדכון, לא זמין או ארכיון) ואעדכן תוך שניות.");
+    return;
+  }
+
+  let activeFileId = "";
+  if (photos.length > 0) {
+    activeFileId = photos[photos.length - 1].file_id;
+  } else if (isImageDoc) {
+    activeFileId = doc.file_id;
+  }
+
+  const isAdditionCommand = text.includes("הוסף") || text.includes("חדש") || text.includes("מוצר") || text.includes("עדכן") || text.includes("ארכיון");
+  if (hasImage && (!text || !isAdditionCommand)) {
+    if (env.KL_STATS && activeFileId) {
+      await env.KL_STATS.put("tg:last_photo", activeFileId, { expirationTtl: 300 });
+      await tgSend(botToken, chatId, "📸 התמונה נשמרה להודעה הבאה.");
+      return;
+    }
+  }
+
+  if (!hasImage && env.KL_STATS) {
+    try {
+      const storedLastPhoto = await env.KL_STATS.get("tg:last_photo");
+      if (storedLastPhoto) {
+        activeFileId = storedLastPhoto;
+        await env.KL_STATS.delete("tg:last_photo");
+      }
+    } catch (e) {}
+  }
+
   const text = (msg.text || msg.caption || "").trim();
   const photos = msg.photo || [];
   if (!text && photos.length === 0) return;
@@ -172,6 +210,17 @@ async function handleUpdate(update, env) {
     const products = data.products || [];
 
     let photoBuf = null;
+    let photoBuf = null;
+    let fid = activeFileId;
+    if (!fid && photos.length > 0) {
+      fid = photos[photos.length - 1].file_id;
+    }
+    if (fid) {
+      const fRes = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/getFile?file_id=${fid}`).then((r) => r.json());
+      if (fRes.result?.file_path) {
+        photoBuf = await fetch(`https://api.telegram.org/file/bot${env.TELEGRAM_BOT_TOKEN}/${fRes.result.file_path}`).then((r) => r.arrayBuffer());
+      }
+    }
     if (photos.length > 0) {
       const fid = photos[photos.length - 1].file_id;
       const fRes = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/getFile?file_id=${fid}`).then((r) => r.json());
@@ -231,7 +280,8 @@ ${existingList}
 1. אם המנהל ביקש להעביר לארכיון / להוריד מדף הבית מוצר קיים – השתמש ב-action="archive" וב-target_id המדויק מהרשימה.
 2. אם המנהל ביקש להעביר ל"לא זמין" או "זמין" או לעדכן שדה במוצר קיים – השתמש ב-action="update", ב-target_id המדויק, ובשדה patch עם השינויים.
 3. אם המנהל תיקן את עצמו באותה הודעה ("השאר את X והורד רק את Y") – בצע רק את הפעולה הסופית הנכונה.
-4. בהוספת מוצר חדש (action="add"), מלא את כל שדות product ב-3 שפות, ואם יש תנאי מדינה/חותמת שים condApply=true.`;
+4. בהוספת מוצר חדש (action="add"), מלא את כל שדות product ב-3 שפות, ואם יש תנאי מדינה/חותמת שים condApply=true.
+5. הבוט אינו יודע לערוך תמונות או להסיר רקע: אם המשתמש ביקש להשתמש בתמונה שצירף, שמור אותה כפי שהיא וציין זאת בתשובה בעברית.`;
 
     const parts = [{ text: prompt }];
     if (photoBuf) {
@@ -244,6 +294,42 @@ ${existingList}
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
         body: JSON.stringify({ contents: [{ parts }], generationConfig: { temperature: 0.1, maxOutputTokens: 2000 } }),
+    let parsed = null;
+    let lastGeminiError = "";
+    for (const model of ["gemini-3.5-flash-lite", "gemini-3.8-flash"]) {
+      const gRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+        body: JSON.stringify({
+          contents: [{ parts }],
+          generationConfig: {
+            temperature: 0.1,
+            maxOutputTokens: 2000,
+            responseMimeType: "application/json"
+          }
+        }),
+      });
+      if (!gRes.ok) {
+        const errText = await gRes.text();
+        lastGeminiError = `HTTP ${gRes.status}: ${errText.slice(0, 300)}`;
+        continue;
+      }
+      const gJson = await gRes.json();
+      let rawTxt = gJson.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      rawTxt = rawTxt.replace(/^```(?:json)?\s*|\s*```$/gm, "").trim();
+      try {
+        parsed = JSON.parse(rawTxt);
+        break;
+      } catch (parseErr) {
+        lastGeminiError = `JSON Parse Error: ${parseErr.message} | Raw: ${rawTxt.slice(0, 200)}`;
+      }
+    }
+
+    if (!parsed || !Array.isArray(parsed.operations) || parsed.operations.length === 0) {
+      const errMsg = lastGeminiError ? `שגיאה מג'מיני: ${lastGeminiError.slice(0, 300)}` : "לא הצלחתי להבין את הפעולה מההודעה. נסה לנסח שוב בצורה קצרה וברורה.";
+      await tgSend(env.TELEGRAM_BOT_TOKEN, chatId, errMsg);
+      return;
+    }
       });
       if (!gRes.ok) continue;
       const gJson = await gRes.json();
@@ -255,6 +341,11 @@ ${existingList}
       } catch {}
     }
 
+    if (!parsed || !Array.isArray(parsed.operations) || parsed.operations.length === 0) {
+      const errMsg = lastGeminiError ? `שגיאה מג'מיני: ${lastGeminiError.slice(0, 300)}` : "לא הצלחתי להבין את הפעולה מההודעה. נסה לנסח שוב בצורה קצרה וברורה.";
+      await tgSend(env.TELEGRAM_BOT_TOKEN, chatId, errMsg);
+      return;
+    }
     if (!parsed || !Array.isArray(parsed.operations) || parsed.operations.length === 0) {
       await tgSend(env.TELEGRAM_BOT_TOKEN, chatId, "לא הצלחתי להבין את הפעולה מההודעה. נסה לנסח שוב בצורה קצרה וברורה.");
       return;
