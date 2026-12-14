@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>ניהול – Kosher Latvia</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#1a1d21;--muted:#697586;--line:#e2e6eb;--brand:#0f766e;--danger:#b91c1c;--warn:#fff6e5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+button,input,select,textarea{font:inherit}
+header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:10px 12px}
+.hrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h1{font-size:16px;margin:0;font-weight:700;flex:1 1 auto;min-width:0}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:99px;cursor:pointer;font-size:15px}
+.tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:10px;cursor:pointer;font-size:15px}
+.btn.p{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn.d{color:var(--danger);border-color:#f0c9c9}
+.btn:disabled{opacity:.5}
+main{padding:12px;max-width:1100px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.filters .full{grid-column:1/-1}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chips label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:8px 12px;font-size:14px;background:#fff;cursor:pointer}
+.chips input{width:auto;margin:0}
+input[type=text],input[type=search],input[type=url],select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+textarea{min-height:80px;resize:vertical}
+label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.prow{display:flex;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff;cursor:pointer;align-items:center}
+.prow img,.prow .ph{width:46px;height:46px;border-radius:9px;object-fit:cover;background:#eef1f4;flex:0 0 auto;display:grid;place-items:center;font-size:20px}
+.prow .t{min-width:0;flex:1}
+.prow .t b{display:block;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow .t small{color:var(--muted);font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{font-size:11px;padding:2px 7px;border-radius:99px;background:#eef1f4;color:var(--muted);margin-inline-start:4px}
+.tag.o{background:#fdeaea;color:#a32727}
+.tag.n{background:#fff4d6;color:#7a5b12}
+.sheet{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding:12px;display:none}
+.sheet.on{display:block}
+.sheet .bar{position:sticky;top:0;background:var(--bg);padding:6px 0 10px;display:flex;gap:8px;z-index:2}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+.thumbbox{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.thumbbox figure{margin:0;text-align:center}
+.thumbbox img{width:92px;height:92px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#eef1f4}
+.thumbbox figcaption{font-size:12px;color:var(--muted)}
+.stlist{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px}
+.stlist label{display:flex;gap:8px;align-items:center;padding:7px 6px;font-size:15px}
+.stlist input{width:auto}
+.hint{font-size:13px;color:var(--muted)}
+.warn{background:var(--warn);border:1px solid #f0dcb0;border-radius:10px;padding:10px;font-size:14px;margin:10px 0}
+iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:12px;background:#fff}
+.empty{color:var(--muted);text-align:center;padding:20px}
+.fab{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;border:0;border-radius:99px;padding:14px 18px;background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(15,118,110,.35);font-size:15px;cursor:pointer}
+@media(min-width:641px){.fab{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <h1>ניהול Kosher Latvia</h1>
+    <button class="btn" id="refresh">רענון</button>
+    <button class="btn" id="expXls">אקסל</button>
+    <button class="btn" id="saveDl">הורדה</button>
+    <button class="btn" id="backupRepo" title="מעלה את הגרסה החיה לקובץ שבריפו">גיבוי לריפו</button>
+    <button class="btn p" id="saveDirect" title="שומר ישירות באתר, בלי GitHub ובלי טוקן">שמירה מיידית</button>
+    <button class="btn" id="saveGh">שמירה</button>
+    <button class="btn d" id="logout">יציאה</button>
+  </div>
+  <div class="tabs" id="tabs">
+    <button data-tab="products" class="on">מוצרים</button>
+    <button data-tab="stores">חנויות</button>
+    <button data-tab="symbols">כשרויות</button>
+    <button data-tab="stats">סטטיסטיקה</button>
+    <button data-tab="archive">ארכיון</button>
+    <button data-tab="versions">גרסאות</button>
+    <button data-tab="settings">הגדרות</button>
+  </div>
+</header>
+<main id="view"></main>
+<button class="fab" id="fabAdd">+ מוצר</button>
+<div class="sheet" id="sheet"><div class="bar" id="sheetBar"></div><div id="sheetBody"></div></div>
+
+<script src="/api/data"></script><script>if(!window.KOSHER_DATA){document.write('<script src="data.js"><\/script>')}</script>
+<script src="/api/past"></script><script>if(!window.KOSHER_PAST){document.write('<script src="past-data.js"><\/script>')}</script>
+<script>
+(function(){
+  var D=window.KOSHER_DATA||{products:[],categories:[],stores:[]};
+  var P=window.KOSHER_PAST||[];
+  var LOGO_SYM={"ku": "img/logo/sy-ku.png", "k": "img/logo/sy-k.png", "ou": "img/logo/sy-ou.png", "klbd": "img/logo/sy-klbd.png", "ok": "img/logo/sy-ok.png", "stark": "img/logo/sy-star-k.png", "kf": "img/logo/sy-kf.png", "mk": "img/logo/sy-mk.png", "nwk": "img/logo/sy-nwk.png", "ksa": "img/logo/sy-ksa.png", "ביתיוסף": "img/logo/sy-beit-yosef.png", "בדץהעדההחרדית": "img/logo/sy-edah.png", "הרבלנדא": "img/logo/sy-landa.png", "stard": "img/logo/sy-star-d.png", "crc": "img/logo/sy-crc.png", "koshercheck": "img/logo/sy-kosher-check.png", "oud": "img/logo/sy-ou-d.png", "kכ": "img/logo/sy-k-kaf.png", "euk": "img/logo/sy-eu-k.png", "kosherberlin": "img/logo/sy-kosher-berlin.png?v=117", "agudatyisraelbelz": "img/logo/sy-agudat-yisrael-belz.png?v=119"};
+  var LOGO_ST={"kosherstore": "img/logo/st-kosher-store.png", "atudutyfree": "img/logo/st-atu-duty-free.png", "beta": "img/logo/st-beta.png", "biossekoveikals": "img/logo/st-bioss-ekoveikals.png", "candypop": "img/logo/st-candy-pop.png", "circlek": "img/logo/st-circle-k.png", "dabasstacija": "img/logo/st-dabas-stacija.png", "dzrienibezuzcenojuma": "img/logo/st-dz-rieni-bez-uzcenojuma.png", "depo": "img/logo/st-depo.png", "fixprice": "img/logo/st-fix-price.png", "gemoss": "img/logo/st-gemoss.png", "gourmetstudio": "img/logo/st-gourmet-studio.png", "kabinets": "img/logo/st-kabinets.png", "lavandas": "img/logo/st-lavandas.png", "lats": "img/logo/st-lats.png", "lidl": "img/logo/st-lidl.png", "maxima": "img/logo/st-maxima.png", "mego": "img/logo/st-mego.png", "miniso": "img/logo/st-miniso.png", "narvesen": "img/logo/st-narvesen.png", "noblewine": "img/logo/st-noble-wine.png", "orangecashcarry": "img/logo/st-orange-cash-carry.png", "promo": "img/logo/st-promo.png", "rimi": "img/logo/st-rimi.png", "skarbukrainianshopcentralmarket": "img/logo/st-skarb-ukrainian-shop-central-market.png", "spiritswine": "img/logo/st-spirits-wine.png", "stockmann": "img/logo/st-stockmann.png", "superselection": "img/logo/st-super-selection.png", "tabakasnams": "img/logo/st-tabakas-nams.png", "top": "img/logo/st-top.png", "turkishgourmet": "img/logo/st-turkish-gourmet.png", "vesko": "img/logo/st-vesko.png", "vynoteka": "img/logo/st-vynoteka.png", "promocashcarry": "img/logo/st-promo.png", "skarb": "img/logo/st-skarb-ukrainian-shop-central-market.png", "rimihyper": "img/logo/st-rimi.png", "abrands": "img/logo/st-abrands.png", "alkoutlet": "img/logo/st-alkoutlet.png", "ikea": "img/logo/st-ikea.png", "latvijasbalzams": "img/logo/st-latvijas-balzams.png?v=111", "premiumdzrieni": "img/logo/st-premium-dzerieni.png?v=111", "superalko": "img/logo/st-superalko.png?v=111", "drogas": "img/logo/st-drogas.png?v=111", "elvi": "img/logo/st-elvi.png?v=111", "euronics": "img/logo/st-euronics.png?v=111", "internetaptiekalv": "img/logo/st-internetaptieka-lv.png?v=111", "dbdaba": "img/logo/st-dbdaba.png?v=111", "citro": "img/logo/st-citro.png?v=116"};
+  function lk(x){ return String(x||"").toLowerCase().replace(/[^0-9a-z\u0590-\u05ff\u0400-\u04ff]+/g,"") }
+  (function seed(){
+    if(!D.symDefs || !D.symDefs.length){
+      var cnt={}, order=[];
+      D.products.forEach(function(p){ (p.symbols||[]).forEach(function(s){ if(cnt[s]==null){cnt[s]=0;order.push(s)} cnt[s]++ }) });
+      order.sort(function(a,b){ return cnt[b]-cnt[a] });
+      D.symDefs=order.map(function(k){ return {key:k, logo:LOGO_SYM[lk(k)]||""} });
+    }
+    D.stores.forEach(function(s){ if(!s.logo) s.logo=LOGO_ST[lk(s.name)]||"" });
+  })();
+
+  D.products=D.products||[]; D.stores=D.stores||[]; D.categories=D.categories||[]; D.symDefs=D.symDefs||[];
+  var tab='products', sel=null, dirty=false;
+  var F={q:'',cat:'',noimg:false,oos:false,nostore:false,nm:false};
+  var cfg={}; try{cfg=JSON.parse(localStorage.getItem('kl-admin-cfg')||'{}')}catch(e){}
+
+  function $(s,r){return (r||document).querySelector(s)}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function catName(id){var c=D.categories.filter(function(x){return x.id===id})[0];return c?(c.he||c.en||id):id}
+  function catIcon(id){var c=D.categories.filter(function(x){return x.id===id})[0];return c&&c.icon?c.icon:'📦'}
+  function mark(){dirty=true}
+  var touched={ids:{},del:{},stores:false,symbols:false,archive:false,texts:false};
+  function resetTouched(){ touched={ids:{},del:{},stores:false,symbols:false,archive:false,texts:false} }
+  function mergeInto(remote){
+    var ids=Object.keys(touched.ids), del=Object.keys(touched.del);
+    var localById={}; D.products.forEach(function(p){ localById[p.id]=p });
+    var remoteIds={}; (remote.products||[]).forEach(function(p){ remoteIds[p.id]=1 });
+    var out=[];
+    (remote.products||[]).forEach(function(p){
+      if(del.indexOf(p.id)>=0) return;
+      out.push(ids.indexOf(p.id)>=0 && localById[p.id] ? localById[p.id] : p);
+    });
+    D.products.forEach(function(p){ if(!remoteIds[p.id] && touched.ids[p.id]) out.unshift(p) });
+    remote.products=out;
+    if(touched.stores) remote.stores=D.stores;
+    if(touched.symbols){ remote.symDefs=D.symDefs; remote.symbols=D.symbols; }
+    if(touched.texts){ remote.banner=D.banner; remote.contact=D.contact; remote.ui=D.ui; }
+    if(D.categories && D.categories.length) remote.categories=D.categories;
+    remote.updatedMonth=D.updatedMonth||remote.updatedMonth;
+    remote.updated=D.updated||remote.updated;
+    return remote;
+  }
+  window.__merge=mergeInto; window.__touched=function(){return touched};
+
+  /* ---------- products ---------- */
+  function matches(p){
+    if(F.cat && p.cat!==F.cat) return false;
+    if(F.noimg && p.img) return false;
+    if(F.oos && !p.outOfStock) return false;
+    if(F.nm && !p.notMehadrin) return false;
+    if(F.nostore && (p.stores||[]).length) return false;
+    var q=F.q.toLowerCase().trim();
+    if(!q) return true;
+    var hay=[p.id,p.cat,p.brand,(p.stores||[]).join(' '),(p.symbols||[]).join(' '),(p.searchKeywords||[]).join(' '),p.review,(p.link&&p.link.url)||'',(p.he&&(p.he.name+' '+p.he.details))||'',(p.en&&(p.en.name+' '+p.en.details))||'',(p.ru&&(p.ru.name+' '+p.ru.details))||''].join(' ').toLowerCase();
+    return hay.indexOf(q)>=0;
+  }
+  function productsView(){
+    var rows=D.products.filter(matches);
+    var opts=D.categories.map(function(c){return '<option value="'+esc(c.id)+'"'+(F.cat===c.id?' selected':'')+'>'+esc((c.icon?c.icon+' ':'')+(c.he||c.en||c.id))+'</option>'}).join('');
+    var html='<div class="card"><div class="filters">'+
+      '<div class="full"><input type="search" id="fq" placeholder="חיפוש מוצר, מותג, חנות" value="'+esc(F.q)+'"></div>'+
+      '<div><select id="fcat"><option value="">כל הקטגוריות</option>'+opts+'</select></div>'+
+      '<div><button class="btn" id="fclear">נקה סינון</button></div></div>'+
+      '<div class="chips">'+
+        '<label><input type="checkbox" id="fnoimg"'+(F.noimg?' checked':'')+'> בלי תמונה</label>'+
+        '<label><input type="checkbox" id="foos"'+(F.oos?' checked':'')+'> אזל מהמלאי</label>'+
+        '<label><input type="checkbox" id="fnm"'+(F.nm?' checked':'')+'> לא מהדרין</label>'+
+        '<label><input type="checkbox" id="fnostore"'+(F.nostore?' checked':'')+'> בלי חנות</label>'+
+      '</div><p class="hint" style="margin:10px 0 0">'+rows.length+' מתוך '+D.products.length+' מוצרים</p></div>'+
+      '<div id="plist">'+ (rows.length? rows.map(function(p){
+        var img=p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'<div class="ph">'+catIcon(p.cat)+'</div>';
+        return '<div class="prow" data-id="'+esc(p.id)+'">'+img+'<div class="t"><b>'+(esc(p.he&&p.he.name)||esc(p.brand)||p.id)+
+          (p.outOfStock?'<span class="tag o">אזל</span>':'')+(p.notMehadrin?'<span class="tag n">✻</span>':'')+
+          (!p.img?'<span class="tag">בלי תמונה</span>':'')+'</b><small>'+esc(p.brand||'')+' · '+esc(catName(p.cat))+' · '+esc((p.stores||[]).join(', ')||'בלי חנות')+'</small></div></div>';
+      }).join('') : '<p class="empty">אין תוצאות</p>')+'</div>';
+    $('#view').innerHTML=html;
+    $('#fq').oninput=function(){F.q=this.value;var s=this.selectionStart;productsView();var q=$('#fq');q.focus();q.setSelectionRange(s,s)};
+    $('#fcat').onchange=function(){F.cat=this.value;productsView()};
+    $('#fnoimg').onchange=function(){F.noimg=this.checked;productsView()};
+    $('#foos').onchange=function(){F.oos=this.checked;productsView()};
+    $('#fnm').onchange=function(){F.nm=this.checked;productsView()};
+    $('#fnostore').onchange=function(){F.nostore=this.checked;productsView()};
+    $('#fclear').onclick=function(){F={q:'',cat:'',noimg:false,oos:false,nostore:false,nm:false};productsView()};
+    Array.prototype.forEach.call(document.querySelectorAll('.prow'),function(el){el.onclick=function(){openProduct(el.getAttribute('data-id'))}});
+  }
+
+  function openProduct(id){
+    var p=D.products.filter(function(x){return x.id===id})[0];
+    if(!p){p={id:'p'+Date.now().toString(36),cat:(D.categories[0]||{}).id||'',brand:'',symbols:[],notMehadrin:false,outOfStock:false,natural:false,stores:[],img:'',img2:'',he:{name:'',details:''},en:{name:'',details:''},ru:{name:'',details:''},review:''};D.products.unshift(p);mark()}
+    sel=id;
+    var catOpts=D.categories.map(function(c){return '<option value="'+esc(c.id)+'"'+(p.cat===c.id?' selected':'')+'>'+esc((c.icon?c.icon+' ':'')+(c.he||c.en||c.id))+'</option>'}).join('');
+    var storeBox=D.stores.map(function(s){return '<label><input type="checkbox" data-store="'+esc(s.name)+'"'+((p.stores||[]).indexOf(s.name)>=0?' checked':'')+'> '+esc(s.name)+'</label>'}).join('')||'<p class="hint">אין חנויות עדיין</p>';
+    var symNames={};(D.symDefs||[]).forEach(function(s){if(s.key)symNames[s.key]=s.logo});
+    (p.symbols||[]).forEach(function(s){if(!symNames[s])symNames[s]=''});
+    var symBox=Object.keys(symNames).map(function(k){return '<label><input type="checkbox" data-sym="'+esc(k)+'"'+((p.symbols||[]).indexOf(k)>=0?' checked':'')+'> '+esc(k)+'</label>'}).join('')||'<p class="hint">לא הוגדרו כשרויות</p>';
+    $('#sheetBar').innerHTML='<button class="btn" id="closeSheet">סגור</button><span style="flex:1"></span><button class="btn d" id="delP">מחק</button><button class="btn p" id="applyP">שמור מוצר</button>';
+    $('#sheetBody').innerHTML=
+      '<div class="card">'+
+      '<label class="f">שם בעברית</label><input type="text" id="he_name" value="'+esc(p.he&&p.he.name)+'">'+
+      '<div class="grid3"><div><label class="f">אנגלית</label><input type="text" id="en_name" value="'+esc(p.en&&p.en.name)+'"></div>'+
+      '<div><label class="f">רוסית</label><input type="text" id="ru_name" value="'+esc(p.ru&&p.ru.name)+'"></div>'+
+      '<div><label class="f">מותג</label><input type="text" id="brand" value="'+esc(p.brand)+'"></div></div>'+
+      '<label class="f">קטגוריה</label><select id="cat">'+catOpts+'</select>'+
+      '<label class="f">תיאור עברית</label><textarea id="he_det">'+esc(p.he&&p.he.details)+'</textarea>'+
+      '<label class="f">תיאור אנגלית</label><textarea id="en_det">'+esc(p.en&&p.en.details)+'</textarea>'+
+      '<label class="f">תיאור רוסית</label><textarea id="ru_det">'+esc(p.ru&&p.ru.details)+'</textarea>'+
+      '</div>'+
+      '<div class="card"><label class="f">תמונות</label><div class="thumbbox">'+
+        '<figure><img id="t1" src="'+esc(p.img||'')+'" alt=""><figcaption>תמונה 1</figcaption><button class="btn" data-pick="img" style="margin-top:6px">החלף</button></figure>'+
+        '<figure><img id="t2" src="'+esc(p.img2||'')+'" alt=""><figcaption>תמונה 2</figcaption><button class="btn" data-pick="img2" style="margin-top:6px">החלף</button></figure>'+
+      '</div><input type="text" id="img" placeholder="נתיב תמונה 1" value="'+esc(p.img||'')+'" style="margin-top:8px">'+
+      '<input type="text" id="img2" placeholder="נתיב תמונה 2 (אופציונלי)" value="'+esc(p.img2||'')+'" style="margin-top:6px">'+
+      '<input type="file" id="file" accept="image/*" style="display:none"></div>'+
+      '<div class="card"><h3 style="font-size:15px;margin:0 0 8px">חיפוש ופופולריות</h3>'+'<label class="f">כל הוואריאציות של החיפוש שמובילות למוצר (שורה לכל אחת, או מופרד בפסיק)</label>'+'<textarea id="kw" placeholder="alpro, алпро, אלפרו, plant milk">'+esc((p.searchKeywords||[]).join('\n'))+'</textarea>'+'<label class="f">רמת ביקוש 1 עד 100</label><input type="range" id="pop" min="1" max="100" value="'+(p.popularity||50)+'" style="width:100%">'+
+       '<label class="chk" style="margin-top:6px"><input type="checkbox" id="poplock"'+(p.popManual?' checked':'')+'> ציון ידני, לא יידרס בעדכון האוטומטי</label>'+'<div class="hint">ערך נוכחי: <b id="popv">'+(p.popularity||50)+'</b></div></div>'+'<div class="card"><h3 style="font-size:15px;margin:0 0 8px">שדות מתקדמים</h3>'+'<label class="f">הערה קצרה מתחת לתמונה, עברית</label><textarea id="rev_he">'+esc(typeof p.review==='object'?(p.review.he||''):(p.review||''))+'</textarea>'+
+      '<label class="f">אנגלית</label><textarea id="rev_en">'+esc(typeof p.review==='object'?(p.review.en||''):'')+'</textarea>'+
+      '<label class="f">רוסית</label><textarea id="rev_ru">'+esc(typeof p.review==='object'?(p.review.ru||''):'')+'</textarea>'+'<label class="f">קישור חיצוני (PDF או עמוד)</label><input type="url" id="linku" value="'+esc((p.link&&p.link.url)||'')+'">'+'<label class="f">מקור התמונה (imgSrc)</label><input type="text" id="imgsrc" value="'+esc(p.imgSrc||'')+'">'+'<div class="chips" style="margin-top:10px">'+'<label><input type="checkbox" id="storepage"'+(p.storePage?' checked':'')+'> מוצר בעמוד החנות</label>'+'<label><input type="checkbox" id="illust"'+(p.imgIllustrative?' checked':'')+'> תמונה להמחשה</label>'+'<label><input type="checkbox" id="cond"'+(p.condApply?' checked':'')+'> חלים תנאים</label>'+'<label><input type="checkbox" id="sympop"'+(p.symPopupOnly?' checked':'')+'> סמל הכשרות רק בפרטי המוצר</label>'+'</div></div>'+'<div class="card"><label class="f">חנויות</label><div class="stlist">'+storeBox+'</div>'+
+      '<label class="f">כשרויות</label><div class="stlist" id="symList">'+symBox+'</div>'+
+      '<button class="btn" id="addSymHere" style="margin-top:6px">+ הוספת כשרות לרשימה</button>'+
+      '<div class="chips" style="margin-top:10px">'+
+        '<label><input type="checkbox" id="oos"'+(p.outOfStock?' checked':'')+'> אזל מהמלאי</label>'+
+        '<label><input type="checkbox" id="nm"'+(p.notMehadrin?' checked':'')+'> לא מהדרין</label>'+
+        '<label><input type="checkbox" id="nat"'+(p.natural?' checked':'')+'> מוצר טבעי</label>'+
+      '</div></div>';
+    $('#sheet').classList.add('on');
+    $('#closeSheet').onclick=closeSheet;
+    if($('#pop')) $('#pop').oninput=function(){ $('#popv').textContent=this.value };
+    $('#applyP').onclick=function(){
+      p.he=p.he||{};p.en=p.en||{};p.ru=p.ru||{};
+      p.he.name=$('#he_name').value.trim(); p.en.name=$('#en_name').value.trim(); p.ru.name=$('#ru_name').value.trim();
+      p.brand=$('#brand').value.trim(); p.cat=$('#cat').value;
+      p.he.details=$('#he_det').value; p.en.details=$('#en_det').value; p.ru.details=$('#ru_det').value;
+      p.img=$('#img').value.trim(); p.img2=$('#img2').value.trim();
+      p.stores=Array.prototype.filter.call(document.querySelectorAll('[data-store]'),function(e){return e.checked}).map(function(e){return e.getAttribute('data-store')});
+      p.symbols=Array.prototype.filter.call(document.querySelectorAll('[data-sym]'),function(e){return e.checked}).map(function(e){return e.getAttribute('data-sym')});
+      p.outOfStock=$('#oos').checked; p.notMehadrin=$('#nm').checked; p.natural=$('#nat').checked;
+      p.searchKeywords=($('#kw').value||'').split(/[\n,]+/).map(function(s){return s.trim()}).filter(Boolean);
+      var newPop=Math.max(1,Math.min(100,parseInt($('#pop').value,10)||50));
+      if(newPop!==p.popularity) p.popManual=true;
+      p.popularity=newPop;
+      if($('#poplock')) p.popManual=$('#poplock').checked||p.popManual;
+      var rv={he:$('#rev_he').value.trim(),en:$('#rev_en').value.trim(),ru:$('#rev_ru').value.trim()};
+      p.review=(rv.he||rv.en||rv.ru)?rv:''; p.imgSrc=$('#imgsrc').value.trim();
+      var lu=$('#linku').value.trim(); if(lu){p.link={url:lu}} else {delete p.link}
+      p.storePage=$('#storepage').checked; p.imgIllustrative=$('#illust').checked;
+      p.condApply=$('#cond').checked; p.symPopupOnly=$('#sympop').checked;
+      touched.ids[p.id]=1; dirty=true; closeSheet(); productsView();
+    };
+    $('#delP').onclick=function(){
+      if(!confirm('למחוק את המוצר?')) return;
+      D.products=D.products.filter(function(x){return x.id!==p.id}); touched.del[p.id]=1; delete touched.ids[p.id]; dirty=true; closeSheet(); productsView();
+    };
+    if($('#addSymHere')) $('#addSymHere').onclick=function(){
+      var nm=prompt('שם הכשרות החדשה (למשל OU, Star-K, הרב לנדא)');
+      if(!nm) return; nm=nm.trim(); if(!nm) return;
+      if(!D.symDefs.some(function(s){return s.key===nm})) D.symDefs.push({key:nm,logo:''});
+      var l=$('#symList');
+      var lab=document.createElement('label');
+      lab.innerHTML='<input type="checkbox" data-sym="'+nm.replace(/"/g,'&quot;')+'" checked> '+nm.replace(/</g,'&lt;');
+      l.appendChild(lab);
+    };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pick]'),function(b){
+      b.onclick=function(){ var which=b.getAttribute('data-pick'); $('#file').onchange=function(ev){
+        var f=ev.target.files[0]; if(!f) return; var r=new FileReader();
+        r.onload=function(){ $('#img') && (which==='img'? $('#img').value=r.result : $('#img2').value=r.result); $('#'+(which==='img'?'t1':'t2')).src=r.result; mark(); };
+        r.readAsDataURL(f);
+      }; $('#file').click(); };
+    });
+  }
+  function closeSheet(){ $('#sheet').classList.remove('on'); }
+
+  /* ---------- stores ---------- */
+  function storesView(){
+    $('#view').innerHTML='<div class="card"><h2 style="font-size:16px;margin:0 0 10px">חנויות ('+D.stores.length+')</h2>'+
+      D.stores.map(function(s,i){return '<div class="prow" style="cursor:default">'+
+        (s.logo?'<img src="'+esc(s.logo)+'" alt="">':'<div class="ph">🏪</div>')+
+        '<div class="t"><b>'+esc(s.name)+'</b><small>'+esc(s.en||'')+'</small></div>'+
+        '<button class="btn" data-edit="'+i+'">עריכה</button><button class="btn d" data-del="'+i+'">מחיקה</button></div>'}).join('')+
+      '<button class="btn p" id="addStore" style="margin-top:10px">הוספת חנות</button></div>';
+    $('#addStore').onclick=function(){ storeForm(-1) };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-edit]'),function(b){b.onclick=function(){storeForm(+b.getAttribute('data-edit'))}});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-del]'),function(b){b.onclick=function(){
+      var i=+b.getAttribute('data-del'); if(!confirm('למחוק את '+D.stores[i].name+'?')) return;
+      D.stores.splice(i,1); touched.stores=true; dirty=true; storesView();
+    }});
+  }
+  function storeForm(i){
+    var s=i<0?{name:'',en:'',ru:'',url:'',urlKind:'site'}:D.stores[i];
+    $('#sheetBar').innerHTML='<button class="btn" id="closeSheet">סגור</button><span style="flex:1"></span><button class="btn p" id="okStore">שמור</button>';
+    $('#sheetBody').innerHTML='<div class="card"><label class="f">לוגו החנות</label><div class="thumbbox"><figure><img id="slogo" src="'+esc(s.logo||'')+'" alt=""><figcaption>לוגו</figcaption><button class="btn" data-pick="1" style="margin-top:6px">העלה</button></figure></div>'+
+      '<input type="text" id="s_logo" value="'+esc(s.logo||'')+'" placeholder="נתיב לוגו" style="margin-top:8px"><input type="file" id="sfile" accept="image/*" style="display:none">'+
+      '<label class="f">שם החנות</label><input type="text" id="s_name" value="'+esc(s.name)+'">'+
+      '<label class="f">כתובת / פרטים (אנגלית)</label><input type="text" id="s_en" value="'+esc(s.en)+'">'+
+      '<label class="f">כתובת / פרטים (רוסית)</label><input type="text" id="s_ru" value="'+esc(s.ru)+'">'+
+      '<label class="f">קישור</label><input type="url" id="s_url" value="'+esc(s.url)+'"></div>';
+    $('#sheet').classList.add('on'); $('#closeSheet').onclick=closeSheet;
+    $('[data-pick]').onclick=function(){ $('#sfile').onchange=function(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$('#s_logo').value=r.result;$('#slogo').src=r.result;mark()};r.readAsDataURL(f)}; $('#sfile').click(); };
+    $('#okStore').onclick=function(){
+      var o={name:$('#s_name').value.trim(),en:$('#s_en').value.trim(),ru:$('#s_ru').value.trim(),url:$('#s_url').value.trim(),urlKind:s.urlKind||'site',logo:$('#s_logo').value.trim()};
+      if(!o.name){alert('צריך שם לחנות');return}
+      if(i<0) D.stores.push(o); else D.stores[i]=o; touched.stores=true;
+      dirty=true; closeSheet(); storesView();
+    };
+  }
+
+  /* ---------- symbols (hechsherim) ---------- */
+  function symbolsView(){
+    $('#view').innerHTML='<div class="card"><h2 style="font-size:16px;margin:0 0 10px">כשרויות ('+D.symDefs.length+')</h2>'+
+      (D.symDefs.length?D.symDefs.map(function(s,i){return '<div class="prow" style="cursor:default">'+
+        (s.logo?'<img src="'+esc(s.logo)+'" alt="">':'<div class="ph">✡</div>')+
+        '<div class="t"><b>'+esc(s.key)+'</b><small>'+esc(s.logo||'בלי לוגו')+'</small></div>'+
+        '<button class="btn" data-edit="'+i+'">עריכה</button><button class="btn d" data-del="'+i+'">מחיקה</button></div>'}).join(''):'<p class="empty">לא הוגדרו כשרויות</p>')+
+      '<button class="btn p" id="addSym" style="margin-top:10px">הוספת כשרות</button>'+
+      '<h3 style="font-size:15px;margin:18px 0 8px">תמונות סמלים בעמוד ההסבר ('+((D.symbols||[]).length)+')</h3>'+
+      '<div class="thumbbox">'+((D.symbols||[]).map(function(src,i){return '<figure><img src="'+esc(src)+'" alt=""><figcaption><button class="btn d" data-sdel="'+i+'" style="padding:4px 8px;font-size:12px">הסר</button></figcaption></figure>'}).join('')||'<p class="hint">אין תמונות</p>')+'</div>'+
+      '<button class="btn" id="addSymImg" style="margin-top:8px">הוספת תמונת סמל</button><input type="file" id="symFile" accept="image/*" style="display:none">'+
+      '<p class="hint" style="margin-top:10px">שם הכשרות הוא מה שמופיע אצל המוצרים. הלוגו מוצג ליד המוצר ולצידו הסבר.</p></div>';
+    $('#addSym').onclick=function(){symForm(-1)};
+    Array.prototype.forEach.call(document.querySelectorAll('[data-sdel]'),function(b){b.onclick=function(){
+      var i=+b.getAttribute('data-sdel'); D.symbols=(D.symbols||[]); D.symbols.splice(i,1); touched.symbols=true; dirty=true; symbolsView();
+    }});
+    $('#addSymImg').onclick=function(){ $('#symFile').onchange=function(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){D.symbols=D.symbols||[];D.symbols.push(r.result);touched.symbols=true;dirty=true;symbolsView()};r.readAsDataURL(f)}; $('#symFile').click(); };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-edit]'),function(b){b.onclick=function(){symForm(+b.getAttribute('data-edit'))}});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-del]'),function(b){b.onclick=function(){
+      var i=+b.getAttribute('data-del'); if(!confirm('למחוק את '+D.symDefs[i].key+'?')) return;
+      D.symDefs.splice(i,1); touched.symbols=true; dirty=true; symbolsView();
+    }});
+  }
+  function symForm(i){
+    var s=i<0?{key:'',logo:''}:D.symDefs[i];
+    $('#sheetBar').innerHTML='<button class="btn" id="closeSheet">סגור</button><span style="flex:1"></span><button class="btn p" id="okSym">שמור</button>';
+    $('#sheetBody').innerHTML='<div class="card"><label class="f">שם הכשרות</label><input type="text" id="y_key" value="'+esc(s.key)+'" placeholder="למשל: OU, Star-K, הרב לנדא">'+
+      '<label class="f">לוגו</label><div class="thumbbox"><figure><img id="ylogo" src="'+esc(s.logo||'')+'" alt=""><figcaption>לוגו</figcaption><button class="btn" data-pick="1" style="margin-top:6px">העלה</button></figure></div>'+
+      '<input type="text" id="y_logo" value="'+esc(s.logo||'')+'" placeholder="נתיב או תמונה" style="margin-top:8px"><input type="file" id="yfile" accept="image/*" style="display:none"></div>';
+    $('#sheet').classList.add('on'); $('#closeSheet').onclick=closeSheet;
+    $('[data-pick]').onclick=function(){ $('#yfile').onchange=function(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$('#y_logo').value=r.result;$('#ylogo').src=r.result;mark()};r.readAsDataURL(f)}; $('#yfile').click(); };
+    $('#okSym').onclick=function(){
+      var o={key:$('#y_key').value.trim(),logo:$('#y_logo').value.trim()};
+      if(!o.key){alert('צריך שם לכשרות');return}
+      if(i<0) D.symDefs.push(o); else D.symDefs[i]=o; touched.symbols=true;
+      dirty=true; closeSheet(); symbolsView();
+    };
+  }
+
+  /* ---------- archive ---------- */
+  function archiveView(){
+    var qa=(window.__aq||'').toLowerCase().trim();
+    var rows=(P||[]).filter(function(p){
+      if(!qa) return true;
+      var hay=[p.id,p.brand,p.cat,(p.stores||[]).join(' '),(p.symbols||[]).join(' '),
+        (p.he&&(p.he.name+' '+p.he.details))||'',(p.en&&(p.en.name+' '+p.en.details))||'',(p.ru&&(p.ru.name+' '+p.ru.details))||''].join(' ').toLowerCase();
+      return hay.indexOf(qa)>=0;
+    });
+    var html='<div class="card"><h2 style="font-size:16px;margin:0 0 10px">מוצרים בארכיון ('+rows.length+' מתוך '+(P||[]).length+')</h2>'+
+      '<input type="search" id="aq" placeholder="חיפוש בארכיון" value="'+esc(window.__aq||'')+'" style="margin-bottom:10px">'+
+      '<p class="hint" style="margin:0 0 10px">אלה מוצרים שהיו באתר ואינם מופיעים יותר. שחזור מחזיר אותם לרשימת הפעילים.</p>'+
+      (rows.length? rows.map(function(p,i){
+        var img=p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'<div class="ph">'+catIcon(p.cat)+'</div>';
+        return '<div class="prow" style="cursor:default">'+img+'<div class="t"><b>'+esc((p.he&&p.he.name)||p.brand||p.id)+'</b>'+
+          '<small>'+esc(p.brand||'')+' · '+esc(catName(p.cat))+' · '+esc((p.stores||[]).join(', ')||'בלי חנות')+'</small></div>'+
+          '<button class="btn" data-restore="'+i+'">שחזר</button><button class="btn d" data-adel="'+i+'">מחק</button></div>';
+      }).join('') : '<p class="empty">הארכיון ריק</p>')+'</div>';
+    $('#view').innerHTML=html;
+    var aq=$('#aq');
+    if(aq){ aq.oninput=function(){ window.__aq=this.value; var pos=this.selectionStart; archiveView(); var n=$('#aq'); if(n){ n.focus(); n.setSelectionRange(pos,pos) } }; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-restore]'),function(b){b.onclick=function(){
+      var i=+b.getAttribute('data-restore'), item=P[i];
+      if(!item) return;
+      if(!confirm('להחזיר את '+(item.he&&item.he.name||item.id)+' לרשימת המוצרים?')) return;
+      D.products.unshift(item); touched.ids[item.id]=1; P.splice(i,1); touched.archive=true; dirty=true; archiveView();
+    }});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-adel]'),function(b){b.onclick=function(){
+      var i=+b.getAttribute('data-adel');
+      if(!confirm('למחוק לצמיתות מהארכיון?')) return;
+      P.splice(i,1); touched.archive=true; dirty=true; archiveView();
+    }});
+  }
+
+  /* ---------- stats ---------- */
+  function statsView(){
+    $('#view').innerHTML='<div class="card"><h2 style="font-size:16px;margin:0 0 10px">סטטיסטיקה</h2>'+
+      '<div class="chips" style="margin-bottom:10px"><label><input type="radio" name="d" value="7">7 ימים</label>'+
+      '<label><input type="radio" name="d" value="30">30</label><label><input type="radio" name="d" value="90" checked>90</label></div>'+
+      '<iframe class="stats" id="sf" src="admin-stats.html?days=90" title="סטטיסטיקה"></iframe>'+
+      '<p class="hint" style="margin-top:8px">הנתונים נאספים מרגע שהאתר עלה ל־Cloudflare. אם מופיע 0, עוד לא נרשמו ביקורים.</p></div>';
+    Array.prototype.forEach.call(document.querySelectorAll('input[name=d]'),function(r){r.onchange=function(){ $('#sf').src='admin-stats.html?days='+this.value; }});
+  }
+
+  /* ---------- settings ---------- */
+  function settingsView(){
+    var ui=(D.ui&&D.ui.imgNote)||{};
+    $('#view').innerHTML='<div class="card"><h2 style="font-size:16px;margin:0 0 10px">הערה מתחת לתמונת המוצר</h2>'+'<p class="hint">הטקסט שמופיע מתחת לתמונה בחלון המוצר, בכל שפה.</p>'+'<label class="f">עברית</label><input type="text" id="n_he" value="'+esc(ui.he||'')+'">'+'<label class="f">אנגלית</label><input type="text" id="n_en" value="'+esc(ui.en||'')+'">'+'<label class="f">רוסית</label><input type="text" id="n_ru" value="'+esc(ui.ru||'')+'">'+'<button class="btn p" id="okNote" style="margin-top:12px">שמור הערה</button></div>'+'<div class="card"><h2 style="font-size:16px;margin:0 0 10px">טקסטים בעמוד הבית</h2>'+
+      '<div class="grid2"><div><label class="f">טלפון</label><input type="text" id="c_phone" value="'+esc((D.contact||{}).phone||'')+'"></div>'+
+      '<div><label class="f">וואטסאפ (קישור)</label><input type="text" id="c_wa" value="'+esc((D.contact||{}).whatsapp||'')+'"></div></div>'+
+      '<div class="grid2"><div><label class="f">טלפון באנגלית ורוסית</label><input type="text" id="c_phone2" value="'+esc((D.contact||{}).phoneEnRu||'')+'"></div>'+
+      '<div><label class="f">וואטסאפ באנגלית ורוסית</label><input type="text" id="c_wa2" value="'+esc((D.contact||{}).whatsappEnRu||'')+'"></div></div>'+
+      '<label class="f">כותרת הבאנר בעברית</label><input type="text" id="b_he" value="'+esc((D.banner&&D.banner.he&&D.banner.he.title)||'')+'">'+
+      '<label class="f">כותרת הבאנר באנגלית</label><input type="text" id="b_en" value="'+esc((D.banner&&D.banner.en&&D.banner.en.title)||'')+'">'+
+      '<label class="f">כותרת הבאנר ברוסית</label><input type="text" id="b_ru" value="'+esc((D.banner&&D.banner.ru&&D.banner.ru.title)||'')+'">'+
+      '<button class="btn p" id="okHome" style="margin-top:12px">שמור טקסטים</button></div>'+
+      '<div class="card"><h2 style="font-size:16px;margin:0 0 10px">עדכון פופולריות</h2>'+'<p class="hint">מוצר עם 5 פתיחות או יותר ב־90 הימים האחרונים מקבל 60% לפי השימוש באתר ו־40% ציון המחקר. מוצר עם ציון ידני לא נדרס.</p>'+'<button class="btn p" id="recalcPop">חשב פופולריות עכשיו</button><div id="popMsg" class="hint" style="margin-top:8px"></div></div>'+'<div class="card"><h2 style="font-size:16px;margin:0 0 10px">שמירה ל־GitHub</h2>'+
+      '<div class="warn">בלי הגדרות אלה אפשר עדיין לשמור בקובץ: כפתור "הורדה" מוריד data.js, ואתה מחליף אותו בריפו.</div>'+
+      '<div class="grid2"><div><label class="f">בעלים</label><input type="text" id="o" value="'+esc(cfg.owner||'')+'"></div>'+
+      '<div><label class="f">ריפו</label><input type="text" id="r" value="'+esc(cfg.repo||'')+'"></div></div>'+
+      '<div class="grid2"><div><label class="f">ענף</label><input type="text" id="b" value="'+esc(cfg.branch||'main')+'"></div>'+
+      '<div><label class="f">נתיב</label><input type="text" id="p" value="'+esc(cfg.path||'data.js')+'"></div></div>'+
+      '<label class="f">טוקן</label><input type="text" id="tk" value="'+esc(cfg.token||'')+'" placeholder="ghp_...">'+
+      '<button class="btn p" id="okCfg" style="margin-top:12px">שמור הגדרות</button>'+
+      '<p class="hint" style="margin-top:10px">ההגדרות נשמרות בדפדפן הזה בלבד.</p></div>';
+    $('#okNote').onclick=function(){
+      D.ui=D.ui||{}; D.ui.imgNote={he:$('#n_he').value.trim(),en:$('#n_en').value.trim(),ru:$('#n_ru').value.trim()};
+      dirty=true; alert('נשמר. לחץ שמירה למעלה כדי לדחוף לריפו.');
+    };
+    $('#okHome').onclick=function(){
+      D.contact=D.contact||{}; D.banner=D.banner||{enabled:true,he:{},en:{},ru:{}};
+      D.contact.phone=$('#c_phone').value.trim(); D.contact.whatsapp=$('#c_wa').value.trim();
+      D.contact.phoneEnRu=$('#c_phone2').value.trim(); D.contact.whatsappEnRu=$('#c_wa2').value.trim();
+      D.banner.he=D.banner.he||{}; D.banner.en=D.banner.en||{}; D.banner.ru=D.banner.ru||{};
+      D.banner.he.title=$('#b_he').value.trim(); D.banner.en.title=$('#b_en').value.trim(); D.banner.ru.title=$('#b_ru').value.trim();
+      touched.texts=true; dirty=true; alert('נשמר. לחץ שמירה למעלה כדי להעלות.');
+    };
+    $('#recalcPop').onclick=function(){
+      var btn=this; btn.disabled=true; btn.textContent='מחשב...';
+      fetch('/api/popularity').then(function(r){ return r.json() }).then(function(u){
+        if(!u.ok) throw new Error('אין נתוני שימוש');
+        var by={}; (u.products||[]).forEach(function(x){ by[x.id]=x });
+        var changed=0;
+        D.products.forEach(function(p){
+          if(p.popResearch==null) p.popResearch=p.popularity||50;
+          if(p.popManual) return;
+          var x=by[p.id];
+          var nv=(x && x.opens>=u.minOpens) ? Math.round(0.6*x.usagePct+0.4*p.popResearch) : p.popResearch;
+          nv=Math.max(1,Math.min(100,nv));
+          if(nv!==p.popularity){ p.popularity=nv; changed++ }
+        });
+        D.popMeta={updatedAt:u.range.to,changed:changed,rule:'60% usage + 40% research, min 5 opens in 90 days'};
+        dirty=true; btn.disabled=false; btn.textContent='חשב פופולריות עכשיו';
+        $('#popMsg').textContent='עודכנו '+changed+' מוצרים. לחץ שמירה כדי להעלות לריפו.';
+      }).catch(function(e){ btn.disabled=false; btn.textContent='חשב פופולריות עכשיו'; $('#popMsg').textContent='שגיאה: '+e.message });
+    };
+    $('#okCfg').onclick=function(){
+      cfg={owner:$('#o').value.trim(),repo:$('#r').value.trim(),branch:$('#b').value.trim()||'main',path:$('#p').value.trim()||'data.js',token:$('#tk').value.trim()};
+      localStorage.setItem('kl-admin-cfg',JSON.stringify(cfg)); alert('נשמר');
+    };
+  }
+
+  /* ---------- save / logout ---------- */
+  function payload(){ var now=new Date(); D.updated=now.toISOString().slice(0,10);
+    var MHE=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+    var MEN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var MRU=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+    D.updatedMonth={he:MHE[now.getMonth()]+' '+now.getFullYear(),en:MEN[now.getMonth()]+' '+now.getFullYear(),ru:MRU[now.getMonth()]+' '+now.getFullYear()};
+    return 'window.KOSHER_DATA = '+JSON.stringify(D)+';'; }
+  function payloadPast(){ return 'window.KOSHER_PAST = '+JSON.stringify(P)+';'; }
+  function dl(name,text){ var b=new Blob([text],{type:'text/javascript'}), a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href)},2500); }
+  $('#saveDl').onclick=function(){
+    var b=new Blob([payload()],{type:'text/javascript'}), a=document.createElement('a');
+    a.href=URL.createObjectURL(b); a.download='data.js'; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+    dl('past-data.js', payloadPast());
+    saveSnap('הורדה לקובץ');
+  };
+  function b64(s){var by=new TextEncoder().encode(s),bin='';for(var i=0;i<by.length;i++)bin+=String.fromCharCode(by[i]);return btoa(bin)}
+  function gh(path,opts){opts=opts||{};opts.headers=Object.assign({'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json'},opts.headers||{});
+    return fetch('https://api.github.com/repos/'+cfg.owner+'/'+cfg.repo+'/contents/'+path+(opts.method==='GET'?'?ref='+encodeURIComponent(cfg.branch||'main'):''),opts)
+      .then(function(r){if(!r.ok)throw new Error('GitHub '+r.status);return r.json()})}
+  $('#saveGh').onclick=function(){
+    if(!cfg.owner||!cfg.repo||!cfg.token){alert('צריך למלא הגדרות GitHub בלשונית הגדרות');return}
+    var btn=this; btn.disabled=true; btn.textContent='שומר...';
+    var path=cfg.path||'data.js';
+    gh(path,{method:'GET'}).then(function(cur){
+      var remote;
+      try{
+        var txt=b64dec(cur.content).replace(/^\s*window\.KOSHER_DATA\s*=\s*/,'').replace(/;\s*$/,'');
+        remote=JSON.parse(txt);
+      }catch(e){ throw new Error('לא הצלחתי לקרוא את הגרסה שבאתר') }
+      var merged=mergeInto(remote);
+      return gh(path,{method:'PUT',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({message:'Update from admin',content:b64('window.KOSHER_DATA = '+JSON.stringify(merged)+';'),sha:cur.sha,branch:cfg.branch||'main'})})
+        .then(function(){ return merged });
+    }).then(function(merged){
+      if(touched.archive){
+        return gh('past-data.js',{method:'GET'}).then(function(cur2){
+          return gh('past-data.js',{method:'PUT',headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({message:'Update archive from admin',content:b64(payloadPast()),sha:cur2.sha,branch:cfg.branch||'main'})});
+        }).catch(function(){ return null }).then(function(){ return merged });
+      }
+      return merged;
+    }).then(function(merged){
+      D=merged; D.symDefs=D.symDefs||[]; D.stores=D.stores||[]; D.categories=D.categories||[]; D.products=D.products||[];
+      btn.disabled=false; btn.textContent='שמירה';
+      saveSnap('שמירה ל-GitHub'); resetTouched(); dirty=false;
+      alert('נשמר. השינויים שלך מוזגו עם מה שהיה באתר, בלי למחוק עדכונים אחרים. האתר יתעדכן תוך דקה.');
+      render();
+    }).catch(function(e){ btn.disabled=false; btn.textContent='שמירה'; alert('השמירה נכשלה: '+e.message) });
+  };
+  $('#backupRepo').onclick=function(){
+    var btn=this; btn.disabled=true; btn.textContent='מגבה...';
+    fetch('/api/backup',{method:'POST',credentials:'same-origin'})
+    .then(function(r){ return r.json().then(function(j){ j.status=r.status; return j }) })
+    .then(function(j){
+      btn.disabled=false; btn.textContent='גיבוי לריפו';
+      if(j.ok){ alert('הגרסה החיה נשמרה בריפו. Cloudflare יבנה מחדש בעוד דקה.'); return }
+      if(j.error==='missing GH_TOKEN'){ alert('כדי שהגיבוי יעבוד צריך להוסיף משתנה סביבה GH_TOKEN בהגדרות Cloudflare, עם טוקן שיש לו הרשאת Contents.'); return }
+      if(j.error==='unauthorized'){ alert('צריך להתחבר מחדש לניהול.'); return }
+      alert('הגיבוי לא הצליח: '+(j.error||j.status));
+    })
+    .catch(function(e){ btn.disabled=false; btn.textContent='גיבוי לריפו'; alert('שגיאה: '+e.message) });
+  };
+  $('#saveDirect').onclick=function(){
+    var btn=this; btn.disabled=true; btn.textContent='שומר...';
+    fetch('/api/save',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({data:payload(),past:payloadPast()})})
+    .then(function(r){ return r.json() })
+    .then(function(j){
+      btn.disabled=false; btn.textContent='שמירה מיידית';
+      if(!j.ok) throw new Error(j.error||'שמירה נכשלה');
+      saveSnap('שמירה ישירה'); resetTouched(); dirty=false;
+      alert('נשמר באתר. השינוי מופיע מיד, בלי GitHub ובלי טוקן.');
+    })
+    .catch(function(e){ btn.disabled=false; btn.textContent='שמירה מיידית'; alert('לא הצלחתי לשמור: '+e.message) });
+  };
+  $('#refresh').onclick=function(){ location.href='admin.html?t='+Date.now() };
+  $('#logout').onclick=function(){
+    fetch('/api/logout',{method:'POST'}).then(function(){location.href='/'}).catch(function(){location.href='/'});
+  };
+
+  /* ---------- versions ---------- */
+  function snapshots(){ try{ return JSON.parse(localStorage.getItem('kl-versions')||'[]') }catch(e){ return [] } }
+  function saveSnap(label){
+    try{
+      var arr=snapshots();
+      arr.unshift({t:Date.now(),label:label||'שמירה',data:payload()});
+      if(arr.length>10) arr.length=10;
+      localStorage.setItem('kl-versions',JSON.stringify(arr));
+    }catch(e){}
+  }
+  function loadPayload(txt){
+    try{
+      var json=txt.replace(/^\s*window\.KOSHER_DATA\s*=\s*/,'').replace(/;\s*$/,'');
+      var obj=JSON.parse(json);
+      if(!obj||!obj.products) throw new Error('bad');
+      D=obj; D.symDefs=D.symDefs||[]; D.stores=D.stores||[]; D.categories=D.categories||[]; D.products=D.products||[];
+      dirty=true; alert('הגרסה נטענה לזיכרון. לחץ שמירה כדי להעלות אותה לריפו.'); render();
+    }catch(e){ alert('לא הצלחתי לקרוא את הגרסה') }
+  }
+  function b64dec(b64){
+    var bin=atob(b64.replace(/\s/g,'')), bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function versionsView(){
+    var snaps=snapshots();
+    var local=snaps.length? snaps.map(function(s,i){
+      var d=new Date(s.t);
+      return '<div class="prow" style="cursor:default"><div class="t"><b>'+esc(s.label)+'</b><small>'+d.toLocaleString('he-IL')+'</small></div>'+
+        '<button class="btn" data-load="'+i+'">טען</button><button class="btn" data-save="'+i+'">הורד</button><button class="btn d" data-drop="'+i+'">מחק</button></div>';
+    }).join('') : '<p class="empty">אין גרסאות שמורות בדפדפן הזה עדיין</p>';
+    $('#view').innerHTML='<div class="card"><h2 style="font-size:16px;margin:0 0 10px">גרסאות בדפדפן (10 אחרונות)</h2>'+local+
+      '<p class="hint">נשמרות אוטומטית בכל שמירה או הורדה, בדפדפן הזה בלבד.</p></div>'+
+      '<div class="card"><h2 style="font-size:16px;margin:0 0 10px">היסטוריית קומיטים ב־GitHub</h2>'+
+      '<div id="ghList"><p class="hint">טוען...</p></div>'+
+      '<p class="hint">מציג את 20 הגרסאות האחרונות של data.js בריפו. שחזור טוען את הגרסה לזיכרון, ואז שמירה דוחפת אותה כקומיט חדש.</p></div>';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-load]'),function(b){b.onclick=function(){
+      var s=snapshots()[+b.getAttribute('data-load')]; if(s) loadPayload(s.data);
+    }});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-save]'),function(b){b.onclick=function(){
+      var s=snapshots()[+b.getAttribute('data-save')]; if(!s) return;
+      var bl=new Blob([s.data],{type:'text/javascript'}), a=document.createElement('a');
+      a.href=URL.createObjectURL(bl); a.download='data-'+new Date(s.t).toISOString().slice(0,16).replace(/[:T]/g,'-')+'.js'; a.click();
+    }});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-drop]'),function(b){b.onclick=function(){
+      var i=+b.getAttribute('data-drop'), arr=snapshots(); arr.splice(i,1);
+      localStorage.setItem('kl-versions',JSON.stringify(arr)); versionsView();
+    }});
+    if(!cfg.owner||!cfg.repo||!cfg.token){ $('#ghList').innerHTML='<p class="hint">כדי לראות גרסאות מ־GitHub צריך למלא הגדרות בלשונית הגדרות.</p>'; return; }
+    fetch('https://api.github.com/repos/'+cfg.owner+'/'+cfg.repo+'/commits?path='+encodeURIComponent(cfg.path||'data.js')+'&per_page=20',
+      {headers:{'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json'}})
+      .then(function(r){ if(!r.ok) throw new Error('GitHub '+r.status); return r.json() })
+      .then(function(list){
+        if(!list.length){ $('#ghList').innerHTML='<p class="hint">אין קומיטים עדיין</p>'; return; }
+        $('#ghList').innerHTML=list.map(function(c){
+          var d=new Date(c.commit.committer.date);
+          return '<div class="prow" style="cursor:default"><div class="t"><b>'+esc(c.commit.message.split('\n')[0].slice(0,60))+'</b><small>'+d.toLocaleString('he-IL')+' · '+esc(c.sha.slice(0,7))+'</small></div>'+
+            '<button class="btn" data-sha="'+esc(c.sha)+'">טען גרסה</button></div>';
+        }).join('');
+        Array.prototype.forEach.call(document.querySelectorAll('[data-sha]'),function(b){b.onclick=function(){
+          var sha=b.getAttribute('data-sha'); b.disabled=true; b.textContent='טוען...';
+          fetch('https://api.github.com/repos/'+cfg.owner+'/'+cfg.repo+'/contents/'+encodeURIComponent(cfg.path||'data.js')+'?ref='+sha,
+            {headers:{'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json'}})
+            .then(function(r){ if(!r.ok) throw new Error('GitHub '+r.status); return r.json() })
+            .then(function(j){ loadPayload(b64dec(j.content)) })
+            .catch(function(e){ alert('טעינה נכשלה: '+e.message) })
+            .then(function(){ b.disabled=false; b.textContent='טען גרסה' });
+        }});
+      })
+      .catch(function(e){ $('#ghList').innerHTML='<p class="hint">שגיאה בטעינת ההיסטוריה: '+esc(e.message)+'</p>' });
+  }
+
+  /* ---------- xlsx writer (no libraries) ---------- */
+  function crc32(u8){
+    var t=crc32.t;
+    if(!t){ t=crc32.t=new Int32Array(256);
+      for(var n=0;n<256;n++){ var c=n; for(var k=0;k<8;k++) c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1); t[n]=c; } }
+    var crc=-1;
+    for(var i=0;i<u8.length;i++) crc=(crc>>>8)^t[(crc^u8[i])&0xFF];
+    return (crc^-1)>>>0;
+  }
+  function zipStore(files){
+    var enc=new TextEncoder(), parts=[], central=[], offset=0;
+    files.forEach(function(f){
+      var name=enc.encode(f.name);
+      var data=typeof f.data==='string'?enc.encode(f.data):f.data;
+      var crc=crc32(data);
+      var lh=new DataView(new ArrayBuffer(30));
+      lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true); lh.setUint16(6,0x0800,true);
+      lh.setUint16(8,0,true); lh.setUint16(10,0,true); lh.setUint16(12,0,true);
+      lh.setUint32(14,crc,true); lh.setUint32(18,data.length,true); lh.setUint32(22,data.length,true);
+      lh.setUint16(26,name.length,true); lh.setUint16(28,0,true);
+      parts.push(new Uint8Array(lh.buffer),name,data);
+      central.push({name:name,crc:crc,size:data.length,offset:offset});
+      offset += 30+name.length+data.length;
+    });
+    var start=offset, csize=0;
+    central.forEach(function(c){
+      var ch=new DataView(new ArrayBuffer(46));
+      ch.setUint32(0,0x02014b50,true); ch.setUint16(4,20,true); ch.setUint16(6,20,true);
+      ch.setUint16(8,0x0800,true); ch.setUint16(10,0,true); ch.setUint16(12,0,true); ch.setUint16(14,0,true);
+      ch.setUint32(16,c.crc,true); ch.setUint32(20,c.size,true); ch.setUint32(24,c.size,true);
+      ch.setUint16(28,c.name.length,true); ch.setUint16(30,0,true); ch.setUint16(32,0,true);
+      ch.setUint16(34,0,true); ch.setUint16(36,0,true); ch.setUint32(38,0,true); ch.setUint32(42,c.offset,true);
+      parts.push(new Uint8Array(ch.buffer),c.name); csize += 46+c.name.length;
+    });
+    var e=new DataView(new ArrayBuffer(22));
+    e.setUint32(0,0x06054b50,true); e.setUint16(4,0,true); e.setUint16(6,0,true);
+    e.setUint16(8,central.length,true); e.setUint16(10,central.length,true);
+    e.setUint32(12,csize,true); e.setUint32(16,start,true); e.setUint16(20,0,true);
+    parts.push(new Uint8Array(e.buffer));
+    var total=0; parts.forEach(function(x){ total+=x.length });
+    var out=new Uint8Array(total), pos=0;
+    parts.forEach(function(x){ out.set(x,pos); pos+=x.length });
+    return out;
+  }
+  function xesc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function colName(n){ var s=''; while(n>0){ var m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26) } return s; }
+  function sheetXml(rows){
+    var out='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>';
+    rows.forEach(function(row,ri){
+      out+='<row r="'+(ri+1)+'">';
+      row.forEach(function(v,ci){
+        var ref=colName(ci+1)+(ri+1);
+        if(typeof v==='number' && isFinite(v)) out+='<c r="'+ref+'"><v>'+v+'</v></c>';
+        else { var x=String(v==null?'':v); if(x==='') return; out+='<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+xesc(x)+'</t></is></c>'; }
+      });
+      out+='</row>';
+    });
+    return out+'</sheetData></worksheet>';
+  }
+  function buildXlsx(sheets){
+    var files=[];
+    var ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>';
+    var wbS='', wbR='';
+    sheets.forEach(function(s,i){
+      ct+='<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';
+      wbS+='<sheet name="'+xesc(String(s.name).slice(0,31))+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>';
+      wbR+='<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>';
+      files.push({name:'xl/worksheets/sheet'+(i+1)+'.xml',data:sheetXml(s.rows)});
+    });
+    ct+='</Types>';
+    files.push({name:'[Content_Types].xml',data:ct});
+    files.push({name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'});
+    files.push({name:'xl/workbook.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+wbS+'</sheets></workbook>'});
+    files.push({name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+wbR+'</Relationships>'});
+    return zipStore(files);
+  }
+
+  /* ---------- excel export ---------- */
+  function xe(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
+  function exportXls(){
+    var head=['מזהה','קטגוריה','מותג','שם עברית','שם אנגלית','שם רוסית','תיאור עברית','תיאור אנגלית','תיאור רוסית',
+      'כשרויות','חנויות','אזל מהמלאי','לא מהדרין','טבעי','ביקוש 1-100','מילות חיפוש','תמונה','תמונה 2','קישור','הערה','בעמוד החנות','תמונה להמחשה'];
+    var rows=[head];
+    D.products.forEach(function(p){
+      rows.push([p.id,catName(p.cat),p.brand||'',(p.he&&p.he.name)||'',(p.en&&p.en.name)||'',(p.ru&&p.ru.name)||'',
+        (p.he&&p.he.details)||'',(p.en&&p.en.details)||'',(p.ru&&p.ru.details)||'',
+        (p.symbols||[]).join('; '),(p.stores||[]).join('; '),
+        p.outOfStock?'כן':'',p.notMehadrin?'כן':'',p.natural?'כן':'',
+        typeof p.popularity==='number'?p.popularity:'',
+        (p.searchKeywords||[]).join('; '),p.img||'',p.img2||'',(p.link&&p.link.url)||'',
+        typeof p.review==='object'?(p.review.he||p.review.en||p.review.ru||''):(p.review||''),
+        p.storePage?'כן':'',p.imgIllustrative?'כן':'']);
+    });
+    var arch=[['מזהה','קטגוריה','מותג','שם עברית','שם אנגלית','שם רוסית','כשרויות','חנויות','תמונה']];
+    (P||[]).forEach(function(p){
+      arch.push([p.id,catName(p.cat),p.brand||'',(p.he&&p.he.name)||'',(p.en&&p.en.name)||'',(p.ru&&p.ru.name)||'',
+        (p.symbols||[]).join('; '),(p.stores||[]).join('; '),p.img||'']);
+    });
+    var stores=[['שם חנות','פרטים באנגלית','פרטים ברוסית','קישור','לוגו']];
+    D.stores.forEach(function(s){ stores.push([s.name||'',s.en||'',s.ru||'',s.url||'',s.logo||'']) });
+    var syms=[['כשרות','לוגו']];
+    (D.symDefs||[]).forEach(function(s){ syms.push([s.key||'',s.logo||'']) });
+
+    var bytes=buildXlsx([
+      {name:'מוצרים',rows:rows},
+      {name:'ארכיון',rows:arch},
+      {name:'חנויות',rows:stores},
+      {name:'כשרויות',rows:syms}
+    ]);
+    var blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='kosher-latvia-'+new Date().toISOString().slice(0,10)+'.xlsx';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  }
+  $('#expXls').onclick=exportXls;
+
+  /* ---------- shell ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){
+    b.onclick=function(){
+      Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(x){x.classList.remove('on')});
+      b.classList.add('on'); tab=b.getAttribute('data-tab'); render();
+    };
+  });
+  $('#fabAdd').onclick=function(){openProduct('')};
+  window.addEventListener('beforeunload',function(e){ if(dirty){e.preventDefault();e.returnValue=''}});
+  function render(){
+    if(tab==='products')productsView();
+    else if(tab==='stores')storesView();
+    else if(tab==='symbols')symbolsView();
+    else if(tab==='stats')statsView();
+    else if(tab==='archive')archiveView();
+    else if(tab==='versions')versionsView();
+    else settingsView();
+  }
+  render();
+})();
+</script>
+</body>
+</html>

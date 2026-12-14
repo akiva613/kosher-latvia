@@ -1,0 +1,23 @@
+/* Local overrides: flat surfaces, no emoji clutter, image skeleton, search suggestions */
+*,*::before,*::after{border-radius:0!important;box-shadow:none!important;text-shadow:none!important}
+*{background-image:none!important}
+
+/* image skeleton + fade (container only, never on the image itself) */
+.thumb,.m-img{position:relative}
+.thumb::before,.m-img::before{content:"";position:absolute;inset:0;background:#eef1f4}
+.thumb:has(img.ld)::before,.m-img:has(img.ld)::before{display:none}
+.thumb img,.m-img img{position:relative;z-index:1;opacity:0;transition:opacity .18s ease-out}
+.thumb img.ld,.m-img img.ld{opacity:1}
+@keyframes klShow{to{opacity:1}}
+.thumb img,.m-img img{animation:klShow .01s linear 2.5s forwards}
+label.pv-chip:has(#withphoto){display:none!important}
+
+/* search suggestions */
+.kl-sug{position:absolute;z-index:60;background:#fff;border:1px solid #e2e6eb;max-height:320px;overflow:auto;min-width:240px}
+.kl-sug div{padding:9px 12px;cursor:pointer;border-bottom:1px solid #eef1f4;display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.kl-sug div:hover{background:#f2f5f4}
+.kl-sug small{color:#697586;font-size:12px}
+
+/* no flash: promo chips appear only after the store chip is removed */
+.promo-chip{visibility:hidden}
+body.kl-chips .promo-chip{visibility:visible}

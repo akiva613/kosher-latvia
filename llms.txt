@@ -1,0 +1,424 @@
+# Kosher Latvia / Chabad Riga Kosher Guide
+
+> Official Kosher food guide for Riga and Latvia, published by Chabad Lubavitch Latvia (Chabad Riga).
+
+## About
+This site provides a comprehensive, searchable list of kosher food products available in supermarkets across Riga and Latvia, as well as products sold at the physical Kosher Store.
+Languages supported: Hebrew (he), English (en), Russian (ru).
+
+## Locations & Contact
+- **Chabad Lubavitch Latvia / Chabad Riga**: Riga, Latvia.
+- **The Kosher Store**: Dzirnavu iela 29, Rīga, LV-1010, Latvia (specialized kosher food, religious items, gifts, and household goods).
+
+## Categories
+- natural: מוצרים טבעיים
+- bread: לחם ומאפים
+- dairy: חלב, ביצים ודגים
+- pantry: בישול, אפייה, שמן ותבלינים
+- sauces: רטבים, ממרחים וריבות
+- grains: פסטות, אורז ושימורים
+- breakfast: דגני בוקר
+- sweets: ממתקים ושוקולד
+- snacks: חטיפים
+- drinks: משקאות
+- alcohol: שתיה חריפה
+- health: תוסף תזונה והיגיינה
+- kosherstore: בחנות הכשרה
+
+## Main Stores
+- **Kosher Store** (HE: None, RU: )
+- **Abrands** (HE: None, RU: Cash & Carry: Piedrujas 22, Mellužu 19, Hipokrāta 28, Рига; www.abrands.lv)
+- **Alkoutlet** (HE: None, RU: Список магазинов)
+- **ATU Duty Free** (HE: None, RU: RIX airport)
+- **Beta** (HE: None, RU: )
+- **Bioss Ekoveikals** (HE: None, RU: Dzirnavu iela 70, Rīga; www.bioss.lv)
+- **Candy POP** (HE: None, RU: Список магазинов)
+- **Circle K** (HE: None, RU: Список магазинов)
+- **CITRO** (HE: None, RU: Список магазинов)
+- **Dabas Stacija** (HE: None, RU: Lāčplēša 17, Riga; www.dabasstacija.lv)
+- **Depo** (HE: None, RU: Список магазинов)
+- **Dzērieni bez uzcenojuma** (HE: None, RU: )
+- **Fix Price** (HE: None, RU: Список магазинов)
+- **Gemoss** (HE: None, RU: Mūkusalas iela 73, Ropažu iela 63, Brīvības iela 111, Рига)
+- **Gourmet Studio** (HE: None, RU: Список магазинов)
+- **IKEA** (HE: None, RU: Biķeru iela 2, Dreiliņi (Рига))
+- **LaTS** (HE: None, RU: Список магазинов)
+- **Lavandas** (HE: None, RU: Elizabetes iela 25, Rīga; www.lavandas.lv)
+- **Lidl** (HE: None, RU: Список магазинов)
+- **Maxima** (HE: None, RU: Список магазинов)
+- **Mego** (HE: None, RU: Список магазинов)
+- **Miniso** (HE: None, RU: )
+- **Narvesen** (HE: None, RU: Список магазинов)
+- **Noble Wine** (HE: None, RU: www.noblewine.lv)
+- **Orange Cash&Carry** (HE: None, RU: Kārļa Ulmaņa gatve 140, Rīga; Tel: +371 66051844)
+- **Promo** (HE: None, RU: Mūkusalas iela 95, Tīraines iela 3B, Juglas iela 103, Ieriķu iela 7D, Рига)
+- **Rimi** (HE: None, RU: Список магазинов)
+- **Skarb (Ukrainian shop, Central Market)** (HE: None, RU: (на Рижском центральном рынке, третье здание); Tel: +371 26236847)
+- **Spirits & Wine** (HE: None, RU: Список магазинов)
+- **Stockmann** (HE: None, RU: 13. janvāra iela 8, Rīga; Tel: +371 67071222)
+- **Super Selection** (HE: None, RU: Список магазинов)
+- **Tabakas Nams** (HE: None, RU: Список магазинов)
+- **Top!** (HE: None, RU: Список магазинов)
+- **Turkish Gourmet** (HE: None, RU: Dzirnavu iela 121, Rīga)
+- **Vesko** (HE: אותם מוצרים כמו ב-Mego, RU: Те же товары, что и в Mego)
+- **Vynoteka** (HE: None, RU: Список магазинов)
+
+## Active Products
+- [p764] **** | יין רימונים | Pomegranate Wine | Гранатовое вино | Stores:  | Symbols:  | Supervised
+- [p700] **Achva** | עוגיות מעמול | Ma'amoul cookies | Печенье маамуль | Stores: Kosher Store | Symbols:  | Supervised
+- [p701] **Osem** | פתי בר | Petit beurre | Пти-бёр | Stores: Kosher Store | Symbols:  | Supervised
+- [p702] **Lotus** | עוגיות ביסקוף | Biscoff biscuits | Печенье Бискофф | Stores: Kosher Store | Symbols:  | Supervised
+- [p703] **Berman** | ביסקוויט מרובע | Square biscuits | Квадратное печенье | Stores: Kosher Store | Symbols:  | Supervised
+- [p704] **Berman** | עוגיות סנדוויץ' | Sandwich cookies | Печенье-сэндвич | Stores: Kosher Store | Symbols:  | Supervised
+- [p705] **Osem** | קרקרים | Crackers | Крекеры | Stores: Kosher Store | Symbols:  | Supervised
+- [p706] **Osem** | קרקר פיטנס | Fitness crackers | Крекеры Фитнес | Stores: Kosher Store | Symbols:  | Supervised
+- [p707] **Schmerling** | שוקולד | Chocolate | Шоколад | Stores: Kosher Store | Symbols:  | Supervised
+- [p708] **Schmerling** | חטיף מינור | Minor bar | Батончик Минор | Stores: Kosher Store | Symbols:  | Supervised
+- [p709] **Schmerling** | שוקולד קוברטור | Couverture chocolate | Шоколад кувертюр | Stores: Kosher Store | Symbols:  | Supervised
+- [p710] **Meule** | ופלים מצופים | Coated wafers | Вафли в глазури | Stores: Kosher Store | Symbols:  | Supervised
+- [p711] **Osem** | ופלים שוקולד | Chocolate wafers | Вафли шоколадные | Stores: Kosher Store | Symbols:  | Supervised
+- [p712] **Alma** | ופלים קרנצ'י | Crunchy wafers | Вафли Кранчи | Stores: Kosher Store | Symbols:  | Supervised
+- [p713] **Carmit** | מטבעות שוקולד | Chocolate coins | Шоколадные монетки | Stores: Kosher Store | Symbols:  | Supervised
+- [p714] **Klik** | חטיפי קליק | Klik snacks | Снеки Клик | Stores: Kosher Store | Symbols:  | Supervised
+- [p715] **Paskesz** | חמצוצים תות | Sour belts | Кислые полоски | Stores: Kosher Store | Symbols:  | Supervised
+- [p716] **World Food** | מארז צ'יפס | Chip multipack | Набор чипсов | Stores: Kosher Store | Symbols:  | Supervised
+- [p717] **Osem** | בייגלה ללא גלוטן | GF pretzels | Брецели без глютена | Stores: Kosher Store | Symbols:  | Supervised
+- [p718] **Osem** | ביסלי | Bissli | Биссли | Stores: Kosher Store | Symbols:  | Supervised
+- [p719] **Osem** | במבה | Bamba | Бамба | Stores: Kosher Store | Symbols:  | Supervised
+- [p720] **Osem** | בייגלה טבעות | Pretzel rings | Колечки-брецели | Stores: Kosher Store | Symbols:  | Supervised
+- [p721] **Osem** | במבה נוגט | Bamba nougat | Бамба нуга | Stores: Kosher Store | Symbols:  | Supervised
+- [p722] **Har Bracha** | חלווה פיסטוק | Pistachio halva | Халва фисташковая | Stores: Kosher Store | Symbols:  | Supervised
+- [p723] **Achva** | חלווה | Halva | Халва | Stores: Kosher Store | Symbols:  | Supervised
+- [p724] **Achva** | חטיפי חלווה | Halva snacks | Батончики халвы | Stores: Kosher Store | Symbols:  | Supervised
+- [p725] **Makabi** | גבינה משולשים | Cheese triangles | Сыр треугольники | Stores: Kosher Store | Symbols:  | Supervised
+- [p726] **Rishon** | מיץ ענבים | Grape juice | Виноградный сок | Stores: Kosher Store | Symbols:  | Supervised
+- [p727] **Villa Ora** | יין ריזרב | Reserve wine | Вино Резерв | Stores: Kosher Store | Symbols:  | Supervised
+- [p728] **Rimon** | כיפות | Kippot | Кипы | Stores: Kosher Store | Symbols:  | Supervised
+- [p729] **Rimon** | כיפות | Kippot | Кипы | Stores: Kosher Store | Symbols:  | Supervised
+- [p730] **Dag Eden** | גפילטע פיש | Gefilte fish | Гефилте фиш | Stores: Kosher Store | Symbols:  | Supervised
+- [p731] **Bluefin** | טונה בלופין | Bluefin tuna | Тунец блюфин | Stores: Kosher Store | Symbols:  | Supervised
+- [p732] **Fatina** | סרדינים | Sardines | Сардины | Stores: Kosher Store | Symbols:  | Supervised
+- [p733] **Kvuzat Yavne** | רכז עגבניות | Tomato paste | Томатная паста | Stores: Kosher Store | Symbols:  | Supervised
+- [p734] **Bnei Darom** | מלפפונים חמוצים | Pickles | Солёные огурцы | Stores: Kosher Store | Symbols:  | Supervised
+- [p735] **Pri Chen** | פלפלים פפרוני | Peperoni peppers | Перец пеперони | Stores: Kosher Store | Symbols:  | Supervised
+- [p736] **Bnei Darom** | זיתים מגולענים | Pitted olives | Оливки без косточек | Stores: Kosher Store | Symbols:  | Supervised
+- [p737] **Bnei Darom** | חצילים קלויים | Roasted eggplant | Баклажаны жареные | Stores: Kosher Store | Symbols:  | Supervised
+- [p738] **Martin's** | תירס גמדי | Baby corn | Мини-кукуруза | Stores: Kosher Store | Symbols:  | Supervised
+- [p739] **Bnei Darom** | כרוב כבוש | Sauerkraut | Квашеная капуста | Stores: Kosher Store | Symbols:  | Supervised
+- [p740] **Will Food** | עלי גפן | Grape leaves | Виноградные листья | Stores: Kosher Store | Symbols:  | Supervised
+- [p741] **Mizrach & Maarav** | רוטב תאילנדי | Thai dressing | Тайская заправка | Stores: Kosher Store | Symbols:  | Supervised
+- [p742] **Mizrach & Maarav** | רוטב טריאקי | Teriyaki sauce | Соус терияки | Stores: Kosher Store | Symbols:  | Supervised
+- [p743] **Achva** | טחינה גולמית | Raw tahini | Тахини сырая | Stores: Kosher Store | Symbols:  | Supervised
+- [p744] **Osem** | קוסקוס ישראלי | Israeli couscous | Кускус израильский | Stores: Kosher Store | Symbols:  | Supervised
+- [p745] **Melis** | פירורי לחם | Breadcrumbs | Панировочные сухари | Stores: Kosher Store | Symbols:  | Supervised
+- [p746] **Osem** | אבקת מרק עוף | Chicken soup powder | Бульон куриный | Stores: Kosher Store | Symbols:  | Supervised
+- [p747] **Osem** | שקדי מרק | Soup mandel | Суповые мандел | Stores: Kosher Store | Symbols:  | Supervised
+- [p748] **Ayeka** | אטריות אינסטנט | Instant noodles | Лапша быстрая | Stores: Kosher Store | Symbols:  | Supervised
+- [p749] **Avi** | אטריות ראמן | Ramen noodles | Лапша рамен | Stores: Kosher Store | Symbols:  | Supervised
+- [p750] **Maya** | סוכר וניל | Vanilla sugar | Ванильный сахар | Stores: Kosher Store | Symbols:  | Supervised
+- [p751] **** | מלח שולחן | Table salt | Поваренная соль | Stores: Kosher Store | Symbols:  | Supervised
+- [p752] **Maya** | זעתר | Za'atar | Заатар | Stores: Kosher Store | Symbols:  | Supervised
+- [p753] **Osem** | פודינג וניל | Vanilla pudding | Ванильный пудинг | Stores: Kosher Store | Symbols:  | Supervised
+- [p754] **Hadar Kinneret** | סילאן | Silan | Силан | Stores: Kosher Store | Symbols:  | Supervised
+- [p755] **Maya** | ריבת חלב | Dulce de leche | Дульсе де лече | Stores: Kosher Store | Symbols:  | Supervised
+- [p756] **Taamei Hagalil** | ממרח תמרים | Date spread | Финиковая паста | Stores: Kosher Store | Symbols:  | Supervised
+- [p757] **Elite** | קפה טורקי | Turkish coffee | Турецкий кофе | Stores: Kosher Store | Symbols:  | Supervised
+- [p758] **Achva** | עוגיות שוקולד צ'יפס | Choc chip cookies | Печенье с шоколадом | Stores: Kosher Store | Symbols:  | Supervised
+- [p759] **Achva** | עוגות | Cakes | Кексы | Stores: Kosher Store | Symbols:  | Supervised
+- [p760] **Achva** | מאפינים | Muffins | Маффины | Stores: Kosher Store | Symbols:  | Supervised
+- [p761] **Achva** | רוגלך | Rugelach | Рогалики | Stores: Kosher Store | Symbols:  | Supervised
+- [p762] **** | טונה | Tuna | Тунец | Stores: Kosher Store | Symbols:  | Supervised
+- [p527] **Tropical Gourmet** | צ'יפס בננות | Plantain Chips | Чипсы из банана | Stores: Marbona | Symbols: Aleph Kosher | Supervised
+- [p526] **Alpro** | קינוח סויה | Soya Dessert | Соевый десерт | Stores: LaTS | Symbols:  | Supervised
+- [p525] **ALPRO** | קרם סויה | Soya Cuisine | Соевые сливки | Stores: Rimi, Mēness Aptieka | Symbols:  | Supervised
+- [p524] **None** | מוצר חדש |  |  | Stores:  | Symbols:  | Supervised
+- [p523] **Alpro** | סויה שוקולד | Chocolate Soya | Шоколадный соевый | Stores: Rimi | Symbols:  | Supervised
+- [p522] **Alpro** | סויה וניל | Vanilla Soya | Ванильный соевый | Stores: Rimi, maxima, LaTS, Stockmann, Depo, Mego, Vesko, Top!, Dabas Stacija | Symbols:  | Supervised
+- [p520] **Alpro** | משקה בריסטה | Barista Drink | Напиток Бариста | Stores: Rimi, Narvesen, MAXIMA, LaTS, Depo, Promo, Mego, Vesko, Top!, Dabas Stacija, Augļu Serviss | Symbols:  | Supervised
+- [p519] **Alpro** | משקה קוקוס | Coconut Drink | Кокосовый напиток | Stores: maxima | Symbols:  | Supervised
+- [p518] **Alpro** | משקה שקדים | Almond Drink | Миндальный напиток | Stores: Rimi, Stockmann, maxima, LaTS, Depo, Mego, Vesko, Top!, Dabas Stacija | Symbols:  | Supervised
+- [p517] **Alpro** | משקה שיבולת שועל | Oat Drink | Овсяный напиток | Stores: Rimi, Stockmann, maxima, LaTS, Depo, Mego, Vesko, Top!, Dabas Stacija | Symbols:  | Supervised
+- [p516] **Kellogg’s** | חיטה תפוחה | Puffed Wheat | Воздушная пшеница | Stores: PROMO | Symbols: MK | Supervised
+- [p515] **Kellogg’s** | פתיתים מסוכרים | Frosted Flakes | Глазированные хлопья | Stores: Maxima, Citro, LaTS | Symbols: MK | Supervised
+- [p514] **Kellogg’s** | גרנולה קלאסית | Classic Granola | Классическая гранола | Stores: Maxima, Promo | Symbols: MK | Supervised
+- [p513] **Kellogg’s** | פתיתים בוטנים | Crunchy Nut | Хлопья с арахисом | Stores: LaTS, RIMI, MAXIMA | Symbols: MK | Supervised
+- [p512] **Kellogg’s** | פצפוצי שוקולד | Chocolate Rice | Шоколадные хлопья | Stores: Depo, Maxima, Mego, Vesko, Promo, Rimi, Stockmann, Top!, Abrands, CITRO | Symbols: MK | Supervised
+- [p511] ** Paulaner** | בירה לבנה | Lager Beer | Светлое пиво | Stores: maxima, Alkoutlet | Symbols:  | Supervised
+- [p510] **Paulaner** | בירת חיטה | Wheat Beer | Пшеничное пиво | Stores: MAXIMA, RIMI | Symbols:  | Supervised
+- [p509] **Coors** | בירה לבנה | Lager Beer | Светлое пиво | Stores: rimi | Symbols:  | Supervised
+- [p508] **Chouffe** | בירה בלונד | Blonde Beer | Светлое пиво | Stores: Spirits & Wine | Symbols:  | Supervised
+- [p507] **Oettinger** | בירת חיטה | Wheat Beer | Пшеничное пиво | Stores: Rimi | Symbols:  | Supervised
+- [p506] **Oettinger** | בירה פילזנר | Pilsner Beer |  Светлое пиво | Stores: Rimi | Symbols:  | Supervised
+- [p505] **Oettinger** | בירה לבנה |  Lager Beer | Светлое пиво | Stores: Rimi | Symbols:  | Supervised
+- [p504] **Stella Artois** | בירה לבנה | Lager Beer | Светлое пиво | Stores: Rimi, SuperAlko | Symbols:  | Supervised
+- [p502] **Corona** | בירה קלאסית | Classic Beer | Классическое пиво | Stores: rimi | Symbols:  | Supervised
+- [p499] **Heineken** | בירה לבנה | Lager Beer | Светлое пиво | Stores: rimi, maxima, Mego, Elvi, Top!, Spirits & Wine, AlkOutlet, SuperAlko | Symbols:  | Supervised
+- [p497] **Berliner ** | בירה לבנה | Pilsner Beer | Светлое пиво | Stores: promo | Symbols:  | Supervised
+- [p495] **Guinness ** | בירה כהה | Draught Beer | Тёмное пиво | Stores: rimi, vynoteka | Symbols:  | Supervised
+- [p494] **Nutella** | ממרח בוטנים | Nutella Peanut  | Арахисовая паста | Stores: Maxima | Symbols: OU | Supervised
+- [p493] **Kellogg’s ** | דגני בוקר | Cereal | Хлопья  | Stores: maxima | Symbols: MK | Supervised
+- [p492] **Kellogg’s ** | דגני בוקר  | Cereal | Сухие завтраки | Stores: Rimi, Maxima | Symbols: NWK | Supervised
+- [p491] **Ouzo 12** | אוזו 12 | Greek anise | Узо 12 | Stores: promo | Symbols:  | Supervised
+- [p490] **Glenlivet Reserve** | ויסקי גלנליווט רזרב | Scotch Whisky | Гленливет Резерв | Stores: Premium Dzērieni | Symbols:  | Supervised
+- [p489] **Dolci Preziosi** | דגני דבש | Honey Rings | Медовые колечки | Stores: rimi | Symbols: MK | Supervised
+- [p488] **Belcolade** | שוקולד צ'יפס | Chocolate Chips | Шоколадные капли | Stores: Gemoss | Symbols:  | Supervised
+- [p487] **Dough licious** | חטיפי ג'לאטו | Gelato Bites | Шарики джелато | Stores: maxima | Symbols: klbd | Supervised
+- [p2] **None** | פירות יבשים | Dried Fruit | Сухофрукты | Stores:  | Symbols:  | Natural
+- [p3] **None** | קקאו | Baking Cocoa | Какао | Stores: Gemoss, Promo, Augļu Serviss | Symbols:  | Natural
+- [p4] **None** | סודה לשתיה | Baking Soda | Сода- пищевая | Stores:  | Symbols:  | Natural
+- [p6] **None** | קטניות יבשות | Legumes- Dry | Бобовые- сухие | Stores:  | Symbols:  | Natural
+- [p11] **None** | קוקוס טחון | Coconut Flakes | Кокос | Stores:  | Symbols:  | Natural
+- [p12] **None** | קפה | Coffee | Кофе | Stores:  | Symbols:  | Natural
+- [p460] **Lavazza** | קפה | Coffee | Кофе | Stores: Rimi, Maxima, LaTS, Mego, Top!, CITRO | Symbols:  | Supervised
+- [p461] **Jacobs** | קפה | Coffee | Кофе | Stores: Rimi, Maxima, LaTS, Mego, Top!, CITRO | Symbols:  | Supervised
+- [p13] **None** | אבקת סוכר | Confectionary Sugar | Сахарная пудра | Stores:  | Symbols:  | Natural
+- [p14] **None** | קורנפלור | Corn Starch | Крахмал- кукурузный | Stores:  | Symbols:  | Natural
+- [p15] **None** | תמרים | Dates | Финики | Stores:  | Symbols:  | Natural
+- [p16] **None** | ביצים | Eggs | Яйца | Stores:  | Symbols:  | Natural
+- [p17] **None** | דגים טריים | Fish- Fresh | Рыба- свежая | Stores:  | Symbols:  | Natural
+- [p18] **None** | קמח | Flour | Мука | Stores:  | Symbols:  | Natural
+- [p19] **None** | מיץ סחוט | Fruit Juices | Сок- фруктовый | Stores:  | Symbols:  | Natural
+- [p21] **None** | דבש טהור | Pure Honey | Натуральный мёд | Stores:  | Symbols:  | Natural
+- [p23] **None** | אגוזים ושקדים | Nuts | Орехи | Stores:  | Symbols:  | Natural
+- [p25] **None** | שמן זית | Oil- Olive | Масло- оливковое | Stores:  | Symbols:  | Natural
+- [p26] **None** | שמן קנולה/ חמניות | Oil- Canola/Sunflower | Масло- рапсовое/подсолнечное | Stores:  | Symbols:  | Natural
+- [p27] **None** | פסטה | Pasta | Макароны | Stores:  | Symbols:  | Natural
+- [p28] **None** | בוטנים | Peanuts | Арахис | Stores:  | Symbols:  | Natural
+- [p31] **None** | שזיף מיובש | Prune | Чернослив | Stores:  | Symbols:  | Natural
+- [p32] **None** | קינואה | Quinoa | Киноа | Stores:  | Symbols:  | Natural
+- [p33] **None** | צימוקים | Raisins | Изюм | Stores:  | Symbols:  | Natural
+- [p34] **None** | אורז | Rice | Рис | Stores:  | Symbols:  | Natural
+- [p35] **None** | פריכיות אורז | Rice Cake | Галеты- рисовые | Stores:  | Symbols:  | Natural
+- [p36] **None** | מלח | Salt | Соль | Stores:  | Symbols:  | Natural
+- [p39] **None** | תבלינים | Spices | Специи | Stores:  | Symbols:  | Natural
+- [p40] **None** | סוכר | Sugar | Сахар | Stores:  | Symbols:  | Natural
+- [p42] **None** | תה | Tea | Чай | Stores:  | Symbols:  | Natural
+- [p43] **None** | וניל טבעי | Vanilla sticks | Ваниль- палочки | Stores: rimi, maxima, Gemoss, Augļu Serviss, Daba Daba | Symbols:  | Natural
+- [p44] **None** | פרי או ירק קפוא | Fruit or Vegetables- Frozen | Фрукты или овощи- замороженные | Stores:  | Symbols:  | Natural
+- [p46] **None** | חומץ סינטטי | Vinegar-Synthetic | Уксус- синтетический | Stores:  | Symbols:  | Natural
+- [p48] **None** | מים או סודה | Water or Soda Water | Вода или газированная вода | Stores:  | Symbols:  | Natural
+- [p49] **None** | שמרים טריים | Yeast, fresh | Дрожжи, свежие | Stores:  | Symbols:  | Natural
+- [p51] **Aloja Starkelsen** | אבקת אפייה | Baking Powder | Порошок для выпечки | Stores: Gemoss, CITRO | Symbols:  | Supervised
+- [p54] **Heinz** | רוטב BBQ | BBQ Sauce | Соус- барбекю | Stores: Rimi, Maxima, Top!, LaTS, Depo, Lidl | Symbols: MK | Supervised
+- [p55] **Mississippi** | רוטב BBQ | BBQ Sauce | Соус- барбекю | Stores: Depo, CITRO | Symbols: OU | Supervised
+- [p60] **Hanzas Maiznīcas A/S** | לחם שיפון | Bread- Rye | Хлеб ржаной | Stores: Rimi, Maxima, CITRO | Symbols: K על הסוגר | Supervised
+- [p62] **Marmarabirlik** | צנצנת זיתים | Jarred Olives | Оливки в банке | Stores: Turkish Gourmet | Symbols: OU | Supervised
+- [p63] **Greene Conserve** | פלפלים קלויים | Roasted Peppers (jar) | Перец жареный (в банке) | Stores: Top! | Symbols: Star-K | Supervised
+- [p65] **Lemberg** | איקרה/ קוויאר | Caviar- canned | Икра- в консервах | Stores: Rimi, Maxima, Stockmann, CITRO | Symbols: Kosher Berlin | Supervised
+- [p66] **General Mills** | דגני בוקר Minis | Cereal | Хлопья | Stores: Candy POP | Symbols: OU | Supervised
+- [p68] **Kellogg’s** | דגני בוקר | Cereal | Хлопья | Stores: Depo, LaTS, Maxima, Mego, Vesko, Promo, Rimi, Stockmann, Top!, Abrands, CITRO | Symbols: MK | Supervised
+- [p468] **Kellogg’s ** | דגני בוקר Pokemon Choco | Cereal- Pokémon Choco | Хлопья Pokémon Choco | Stores: Maxima, Rimi | Symbols: MK | Supervised
+- [p73] **Kellogg’s ** | גרנולה | Cereal- Granola | Хлопья- гранола | Stores: Maxima | Symbols: NWK | Supervised
+- [p74] **Lizi's** | גרנולה | Cereal- Granola | Хлопья- гранола | Stores: Stockmann | Symbols: KLBD | Supervised
+- [p80] **Clearspring** | צנצנת חומוס | Chickpeas | Нут | Stores: Stockmann | Symbols: OU | Supervised
+- [p84] **Pellini** | קפה | Coffee | Кофе | Stores: Maxima, Promo | Symbols: OU | Supervised
+- [p85] **Folgers** | קפה נמס | Coffee- Instant | Кофе- растворимый | Stores: Stockmann | Symbols: OU | Supervised
+- [p90] **Aroma Gold** | קפה קפסולה | Coffee Capsules | Кофе- капсулы | Stores: Maxima | Symbols:  | Supervised
+- [p92] **Bacchini** | קוסקוס | Couscous | Кускус | Stores: Promo | Symbols: K | Supervised
+- [p97] **Naveh Pharma** | Anti-Leg Cramps | Dietary Supplement- Anti-Leg Cramps | БАД Anti-Leg Cramps | Stores: internetaptieka.lv | Symbols: בד"ץ העדה החרדית | Supervised
+- [p99] **Farm Frites** | צ'יפס לטיגון | Fries | Картофель фри | Stores: Rimi, Maxima, Promo, Elvi, Mego, Vesko, LaTS, CITRO, Augļu Serviss | Symbols:  | Supervised
+- [p106] **Mackays** | ריבה (מרמלדה) | Jam | Варенье | Stores:  | Symbols: KLBD | Supervised
+- [p107] **Heinz** | קטשופ | Ketchup | Кетчуп | Stores: Rimi, Maxima, Promo, Depo, Lidl, Mego, Vesko, Abrands, CITRO | Symbols: MK | Supervised
+- [p108] **Olis Lagydny** | קטשופ לגידניי | Ketchup Lagidny | Кетчуп | Stores: Skarb (Ukrainian shop, Central Market) | Symbols:  | Supervised
+- [p109] **Limmi** | מיץ לימון סחוט | Lemon Juice | Лимонный сок | Stores: Maxima, Spirits & Wine | Symbols: OK | Supervised
+- [p110] **Great Northern** | סירופ מייפל | Maple Syrup | Сироп- кленовый | Stores: Maxima, Rimi, Stockmann | Symbols: OU | Supervised
+- [p112] **The Maple Treat** | סירופ מייפל | Maple Syrup | Сироп- кленовый | Stores: Stockmann | Symbols: OU | Supervised
+- [p113] **Vertmont** | סירופ מייפל | Maple Syrup | Сироп- кленовый | Stores: Dabas Stacija, Stockmann | Symbols: KLBD | Supervised
+- [p117] **Махеевъ** | מיונז, קטשופ, חרדל | Mayonnaise, Ketchup, Mustard | Майонез, кетчуп, горчица | Stores: LaTS, Kosher Store | Symbols:  | Supervised
+- [p119] **None** | בשרי | Meat products | Мясные продукты | Stores: Kosher Store | Symbols:  | Supervised
+- [p122] **Махеевъ** | מרינדה לעוף | Chicken marinade | Маринад для курицы | Stores: Kosher Store | Symbols:  | Supervised
+- [p120] **Beyond Meat** | תחליף בשר | Meat, plant-based | Мясо, вегетарианское | Stores: Promo | Symbols: OK | Supervised
+- [p121] **Vinnytsia** | חרדל | Mustard | Горчица | Stores: Skarb (Ukrainian shop, Central Market) | Symbols:  | Supervised
+- [p124] **None** | דגנים | Grains | Злаки | Stores:  | Symbols:  | Natural
+- [p125] **Basso** | מבחר סוגי שמן | Assorted oils | Ассортимент масел | Stores: Maxima | Symbols: OU | Supervised
+- [p126] **Borges** | מבחר סוגי שמן | Assorted oils | Ассортимент масел | Stores: Stockmann, Maxima, Rimi, Depo, Top!, Abrands, CITRO | Symbols: OU | Supervised
+- [p127] **Goccia D'oro** | מבחר סוגי שמן | Assorted oils | Ассортимент масел | Stores: Mego, Vesko, Top!, Depo, LaTS, Rimi, Promo, Maxima, CITRO | Symbols: K | Supervised
+- [p128] **Golden Kings of Ukraine** | מבחר סוגי שמן | Assorted oils | Ассортимент масел | Stores: LaTS, Mego | Symbols: Agudat Yisrael – Belz | Supervised
+- [p129] **La Espanola** | מבחר סוגי שמן | Assorted oils | Ассортимент масел | Stores: Promo, Maxima, Mego, Vesko | Symbols: OU | Supervised
+- [p130] **Monini** | מבחר סוגי שמן | Assorted oils | Ассортимент масел | Stores: Depo | Symbols: OU | Supervised
+- [p131] **Olitalia** | מבחר סוגי שמן | Assorted oils | Ассортимент масел | Stores: Stockmann, Promo, Depo | Symbols: OU | Supervised
+- [p134] **Elore** | שמן קנולה | Oil- Canola | Масло- рапсовое | Stores: Lidl, Gemoss | Symbols:  | Supervised
+- [p136] **Amphora** | שמן קנולה/חמניות | Oil- Canola/Sunflower | Масло- рапсовое/подсолнечное | Stores: Top!, Promo, Mego, Vesko, Depo | Symbols:  | Supervised
+- [p141] **Costa D'oro** | שמן זית | Oil- Olive | Масло- оливковое | Stores: Rimi, Stockmann, LaTS, Top!, CITRO | Symbols: OU | Supervised
+- [p142] **Colavita** | שמן זית/ קנולה | Oil- Olive/Canola | Масло- оливковое/рапсовое | Stores: Stockmann | Symbols: OU | Supervised
+- [p143] **Divo** | שמן זית | Oil- Olive | Масло- оливковое | Stores: Mego, Vesko | Symbols: OU | Supervised
+- [p147] **Mas Portell** | שמן זית | Oil- Olive | Масло- оливковое | Stores: Promo | Symbols: OU | Supervised
+- [p149] **Luglio** | שמן זית | Oil- Olive | Масло- оливковое | Stores: Maxima | Symbols: EU-K | Supervised
+- [p150] **Pons** | שמן זית | Oil- Olive | Масло- оливковое | Stores: Rimi | Symbols: OU | Supervised
+- [p152] **Terra Ceta** | שמן זית | Oil- Olive | Масло- оливковое | Stores: Stockmann | Symbols: OU | Supervised
+- [p155] **Brolio** | שמן חמניות | Oil- Sunflower | Масло- подсолнечное | Stores: Mego, Vesko, Depo | Symbols:  | Supervised
+- [p156] **Floriol** | שמן חמניות | Oil- Sunflower | Масло- подсолнечное | Stores: Mego, Vesko, Rimi, Top!, Promo | Symbols:  | Supervised
+- [p160] **Золота** | שמן חמניות | Oil- Sunflower | Масло- подсолнечное | Stores: Mego, Vesko, Promo | Symbols:  | Supervised
+- [p162] **Sam Mills** | פסטה ללא גלוטן | Pasta- Gluten Free | Макароны- без глютена | Stores: Bioss Ekoveikals | Symbols: OK | Supervised
+- [p166] **Felicia Bio** | פסטה ללא גלוטן | Pasta- Gluten Free | Макароны- без глютена | Stores: Bioss Ekoveikals | Symbols: OU | Supervised
+- [p167] **Alb Gold** | פסטה ונודלס | Pasta and Noodles | Макароны и лапша | Stores: Stockmann, Gemoss, Dabas Stacija, Depo | Symbols: OK | Supervised
+- [p169] **Barilla** | פסטה מאיטליה | Pasta- from Italy | Макароны- из Италии | Stores: Rimi, LaTS, Depo, Promo, Stockmann, Abrands, CITRO, Augļu Serviss | Symbols:  | Supervised
+- [p170] **Colavita** | פסטה רגילה | Pasta- Wheat | Макароны- пшеничные | Stores: LaTS, Abrands | Symbols: OU | Supervised
+- [p172] **Dalla Costa** | פסטה במבחר סוגים | Pasta- Wheat | Макароны- пшеничные | Stores: Stockmann, Top!, Promo | Symbols: OK | Supervised
+- [p173] **De Cecco** | פסטה מאיטליה | Pasta- from Italy | Макароны- из Италии | Stores: Stockmann, Maxima | Symbols:  | Supervised
+- [p174] **Dobele** | פסטה | Pasta- Wheat | Макароны- пшеничные | Stores: Rimi, Maxima, Promo, Mego, Vesko, Top!, Depo, LaTS, CITRO | Symbols:  | Supervised
+- [p176] **Divella** | פסטה | Pasta- Wheat | Макароны- пшеничные | Stores: Maxima | Symbols:  | Supervised
+- [p178] **Garofalo** | פסטה | Pasta- Wheat | Макароны- пшеничные | Stores: Promo | Symbols: OU | Supervised
+- [p180] **Italpasta** | פסטה | Pasta- Wheat | Макароны- пшеничные | Stores: Rimi, Maxima, Mego, Vesko, Top!, Depo, Promo, LaTS, Abrands, CITRO | Symbols:  | Supervised
+- [p181] **La Molisana** | פסטה רגילה | Pasta- Wheat | Макароны- пшеничные | Stores: Maxima, Mego, Vesko, Rimi | Symbols: OU | Supervised
+- [p182] **PastaZARA** | פסטה/לזניה | Pasta/Lasagna | Макароны/лазанья | Stores: LaTS, Top!, Promo, Mego, Vesko, Stockmann, Abrands, CITRO | Symbols:  | Supervised
+- [p183] **Presto** | פסטה | Pasta- Wheat | Макароны- пшеничные | Stores: LaTS, Mego, Vesko, Top!, Depo | Symbols:  | Supervised
+- [p185] **Rummo** | פסטה רגילה | Pasta- Wheat | Макароны- пшеничные | Stores: Stockmann | Symbols: KF | Supervised
+- [p188] **Skippy** | חמאת בוטנים | Peanut Butter | Арахисовое масло | Stores: Stockmann | Symbols: OU | Supervised
+- [p193] **Van Holten's** | חטיף מלפפון חמוץ | Pickle Snack | Снек из солёного огурца | Stores: Candy POP | Symbols: OU | Supervised
+- [p194] **Nina** | פיתה קטנה | Pita | Пита | Stores: Promo | Symbols: הרב לנדא | Supervised
+- [p195] **Alojas** | עמילן תפו"א | Potato Starch | Крахмал- картофельный | Stores: Rimi, Maxima, LaTS, Mego, Vesko, Gemoss, Depo, Promo, CITRO | Symbols:  | Supervised
+- [p200] **Queen Harbour** | סלמון מעושן | Salmon, smoked | Лосось, копченый | Stores: Rimi, Promo, Stockmann, Maxima | Symbols: OU | Supervised
+- [p201] **Maldon** | מלח פתיתים/מעושן | Salt | Соль | Stores: Promo | Symbols: MK | Supervised
+- [p202] **Himalayan Chef** | מלח הימלאיה | Salt | Соль | Stores: Maxima, Promo, Stockmann, Depo | Symbols: OU | Supervised
+- [p206] **Öncü** | רוטב פלפל חריף | Sauce | Соус- перечный | Stores: Turkish Gourmet | Symbols: Star-K | Supervised
+- [p207] **Öncü** | רוטב רימון | Sauce | Соус- гранатовый | Stores: Turkish Gourmet | Symbols: Star-K | Supervised
+- [p208] **Tabasco** | רוטב פלפל חריף | Hot Pepper Sauce | Соус- острый перечный | Stores: Rimi, Maxima, Promo, Stockmann, Top!, Mego, Vesko, Gemoss, Depo, LaTS, CITRO | Symbols: K | Supervised
+- [p210] **Clearspring** | רוטב סויה | Soy Sauce | Соевый соус | Stores: Stockmann | Symbols: OU | Supervised
+- [p211] **Kikkoman** | רוטב סויה | Soy Sauce | Соевый соус | Stores: Rimi, Maxima, Stockmann, LaTS, Promo, Gemoss, Top!, Abrands, CITRO, Augļu Serviss | Symbols:  | Supervised
+- [p212] **None** | תבלינים מיוחדים | Spices | Специи | Stores: Kosher Store | Symbols:  | Supervised
+- [p213] **Kotanyi** | תבלינים | Spices | Специи | Stores: Maxima, Rimi | Symbols:  | Supervised
+- [p215] **Kaija** | שפרוטים | Sprats | Шпроты | Stores: Rimi, Mego, Vesko, Top!, Fix Price, Depo, Lidl, LaTS, Abrands | Symbols:  | Supervised
+- [p217] **None** | ממרח חלבה | Spread- Halva | Паста- из халвы | Stores: Kosher Store | Symbols:  | Supervised
+- [p218] **Nutella** | ממרח אגוז ושוקולד | Spread- Nut and Chocolate | Паста- орехово-шоколадная | Stores: Rimi, LaTS | Symbols:  | Supervised
+- [p222] **Tate & Lyle** | סוכר /סוגים | Sugar- types | Сахар- разные виды | Stores: Gemoss | Symbols: KLBD | Supervised
+- [p225] **Monin** | סירופ בטעמים | Syrups- flavoured | Сиропы- со вкусами | Stores: Rimi, Gemoss, Stockmann, Depo, Maxima, Alkoutlet, Spirits & Wine, Augļu Serviss | Symbols: KLBD | Supervised
+- [p231] **Tuna's** | טחינה | Tahini- sesame spread | Тхина (паста из кунжута) | Stores: Turkish Gourmet | Symbols: OU | Supervised
+- [p232] **Ahmad** | תה | Tea | Чай | Stores: Mego, Vesko | Symbols:  | Supervised
+- [p233] **Celestial Seasonings** | תה | Tea | Чай | Stores: Stockmann | Symbols: KLBD | Supervised
+- [p235] **English Tea Shop** | תה | Tea | Чай | Stores: Dabas Stacija | Symbols: OU | Supervised
+- [p238] **Pukka** | תה | Tea | Чай | Stores: Bioss Ekoveikals, Lavandas | Symbols: OU | Supervised
+- [p239] **Tess** | תה | Tea | Чай | Stores: Mego, Vesko | Symbols:  | Supervised
+- [p240] **Greenfield** | תה | Tea | Чай | Stores: Mego, Vesko, LaTS, CITRO | Symbols:  | Supervised
+- [p241] **Mori-nu Morinaga** | גבינה טופו | Tofu | Тофу | Stores: Rimi, Gemoss | Symbols: KSA | Supervised
+- [p246] **Mutti** | שימורי עגבניות | Tomatoes | Помидоры- в консервах | Stores: Promo | Symbols:  | Supervised
+- [p247] **Aquafresh** | משחת שיניים | Toothpaste | Зубная паста | Stores: Rimi, Maxima | Symbols:  | Supervised
+- [p248] **Sensodyne** | משחת שיניים | Toothpaste | Зубная паста | Stores: Rimi, Maxima, LaTS | Symbols:  | Supervised
+- [p251] **None** | חומץ | Vinegar | Уксус | Stores: Kosher Store | Symbols:  | Supervised
+- [p254] **Rigas Raugs by Lanordija SIA** | שמרים חיים | Yeast- Fresh | Дрожжи- свежие | Stores: Rimi, Maxima | Symbols:  | Supervised
+- [p256] **Instaferm** | שמרים אינסטנט | Yeast- Instant | Дрожжи- сухие | Stores: Promo | Symbols: OK | Supervised
+- [p258] **Koska** | חלווה | Halva | Халва | Stores: Turkish Gourmet | Symbols: OK | Supervised
+- [p259] **Nakd** | חטיף פירות Nakd | Fruit Bar | Фруктовый батончик | Stores: Maxima, Dabas Stacija, Depo | Symbols: KLBD | Supervised
+- [p265] **Roshen** | ביסקווט | Biscuits | Бисквиты | Stores: Beta, Skarb (Ukrainian shop, Central Market) | Symbols:  | Supervised
+- [p270] **None** | טופי | Candy | Конфеты | Stores: Kosher Store | Symbols:  | Supervised
+- [p271] **Airheads** | חטיף טופי | Candy | Конфеты- ириски (тоффи) | Stores: Candy POP, Depo | Symbols: OU | Supervised
+- [p272] **Crystal Wands** | סוכריה מקל קריסטל | Candy | Конфеты | Stores: Candy POP | Symbols: OU | Supervised
+- [p273] **Fisherman's Friend** | סוכריות מנתול | Candy | Конфеты | Stores: Depo, Gemoss | Symbols:  | Supervised
+- [p276] **Roses Brands** | קריסטלי/גבישי סוכר | Candy | Конфеты | Stores: Candy POP | Symbols: OU | Supervised
+- [p278] **Yumearth** | סוכריות על מקל | Candy | Конфеты | Stores: Lavandas, Bioss Ekoveikals | Symbols: Kכ | Supervised
+- [p279] **Jelly Belly** | סוכריות | Candy | Конфеты | Stores: Promo | Symbols: OU | Supervised
+- [p466] **Roshen** | סוכריות Jelly | Candy- Jelly | Конфеты желейные | Stores: Rimi, Maxima, Abrands, CITRO | Symbols:  | Supervised
+- [p282] **Mike and Ike** | סוכריות ג'לי | Candy | Конфеты | Stores: Candy POP, Stockmann, Depo | Symbols: OU | Supervised
+- [p284] **Balconi** | עוגת ספוג | Cake | Торт- бисквитный | Stores: Stockmann, Mego, Vesko | Symbols: OU | Supervised
+- [p285] **Eat Real** | צ'יפס | Chips | Чипсы | Stores: Narvesen, Gemoss | Symbols: KLBD | Supervised
+- [p286] **Herr's** | צ'יפס | Chips | Чипсы | Stores: Candy POP | Symbols: OU | Supervised
+- [p287] **Herr's** | צ'יפס חלבי | Chips- Dairy | Чипсы- молочные | Stores: Candy POP | Symbols: OU | Supervised
+- [p288] **Rice Up** | פריכיות תירס BBQ | Corn Cakes- BBQ | Хлебцы кукурузные- BBQ | Stores: LaTS | Symbols:  | Supervised
+- [p290] **Ilit, Klik and more** | שוקולד | Chocolate | Шоколад | Stores: Kosher Store | Symbols:  | Supervised
+- [p291] **Benjamissimo** | שוקולד פרווה | Chocolate- Pareve | Шоколад- парве | Stores: Dbdaba, Dabigi produkti | Symbols: KLBD | Supervised
+- [p292] **Vanini** | שוקולד מריר | Chocolate- Dark | Шоколад- горький | Stores: Stockmann | Symbols: OK | Supervised
+- [p304] **Walkers** | עוגיות | Cookies | Печенье | Stores: Stockmann | Symbols: OU-D | Supervised
+- [p296] **Guylian** | שוקולד צדפים | Chocolate- Seashells | Шоколад- ракушки | Stores: ATU Duty Free | Symbols: OK | Supervised
+- [p300] **None** | עוגיות -סוגים | Cookies | Печенье | Stores: Kosher Store | Symbols:  | Supervised
+- [p302] **Laurieri** | עוגיות | Cookies | Печенье | Stores: Promo | Symbols: OU | Supervised
+- [p303] **Matilde Vicenzi** | עוגיות | Cookies | Печенье | Stores: Stockmann, Promo | Symbols: OU | Supervised
+- [p307] **Casa Milo** | קרקר פוקאצ'ה | Crackers- Focaccia | Крекеры- фокачча | Stores: Stockmann | Symbols: OU | Supervised
+- [p314] **Jolly Rancher** | אבקה להכנת משקה בטעם סוכריות | Drink Mix | Смесь для напитка | Stores: Miniso | Symbols: OU | Supervised
+- [p315] **Skittles** | אבקה להכנת משקה בטעם סוכריות | Drink Mix | Смесь для напитка | Stores: Miniso | Symbols: OU | Supervised
+- [p316] **Kool-Aid** | אבקה להכנת משקה בטעם סוכריות | Drink Mix | Смесь для напитка | Stores: Miniso | Symbols: OK | Supervised
+- [p317] **Dolfin** | שלגונים להקפאה | Freeze Pops | Фруктовый лёд для заморозки | Stores: Rimi, Maxima, CITRO | Symbols:  | Supervised
+- [p318] **Warheads** | קרטיב / שלוק | Freeze Pops | Фруктовый лёд для заморозки | Stores: Super Selection, Miniso | Symbols: OU | Supervised
+- [p319] **Bob Snail** | לדר פירות | Fruit Roll Up | Снек, фруктовый | Stores: Depo, Stockmann, Dabas Stacija | Symbols:  | Supervised
+- [p320] **Orbit by Wrigley** | מסטיק/סוכריה Orbit | Gum | Жвачка | Stores: Rimi, Promo, Depo, Mego, Vesko, Top!, LaTS, Narvesen, Lidl, Abrands, CITRO | Symbols:  | Supervised
+- [p322] **Ben&Jerry** | גלידה חלבית | Ice Cream- Dairy | Мороженое- молочное | Stores: Rimi, Maxima, Top!, Promo, Abrands | Symbols: Kכ | Supervised
+- [p323] **Häagen-Dazs** | גלידה חלבית | Ice Cream- Dairy | Мороженое- молочное | Stores: Maxima, Stockmann | Symbols: OU | Supervised
+- [p467] **Swedish Glace** | גלידות בטעם וניל | Ice Cream- Vanilla | Мороженое ванильное | Stores: IKEA | Symbols: KLBD | Supervised
+- [p325] **None** | איגלו | Ices | Фруктовый лёд | Stores: Kosher Store | Symbols:  | Supervised
+- [p328] **Durkee Mower** | קרם מרשמלו | Marshmallow Fluff | Зефир- кремовый | Stores: Candy POP | Symbols: OU | Supervised
+- [p339] **Rice Up** | פריכיות אורז מלא | Brown Rice Cakes | Хлебцы из цельного риса | Stores: Rimi, Maxima, Mego, Vesko, Stockmann, Promo, Depo, Top! | Symbols:  | Supervised
+- [p341] **Бабкины семечки** | גרעיני חמניות | Seeds | Семечки | Stores: Mego, Vesko | Symbols: הרב לאזאר | Supervised
+- [p342] **Koska** | רחת לוקום | Turkish Delight | Рахат-лукум | Stores: Turkish Gourmet | Symbols: OK | Supervised
+- [p343] **None** | וופלים -סוגים | Wafers | Вафли | Stores: Kosher Store | Symbols:  | Supervised
+- [p344] **Жигулівське** | בירה | Beer | Пиво | Stores: Fix Price, Skarb (Ukrainian shop, Central Market) | Symbols: UK | Supervised
+- [p348] **Leffe Brune** | בירה בלגית | Beer- Belgian | Пиво- бельгийское | Stores: Rimi, Maxima, Alkoutlet, Spirits & Wine | Symbols:  | Supervised
+- [p352] **Airheads** | פחית מוגז | Carbonated Drinks | Газированные напитки | Stores: Skarb (Ukrainian shop, Central Market) | Symbols: OU | Supervised
+- [p353] **Coca Cola Company** | פחית מוגז | Carbonated Drinks | Газированные напитки | Stores: Candy POP | Symbols: OU | Supervised
+- [p355] **Maison Perrier** | מים מוגזים בטעמים | Carbonated Drinks | Газированные напитки | Stores: Spirits & Wine | Symbols:  | Supervised
+- [p356] **Pepsi** | קולה ללא סוכר | Carbonated Drinks | Газированные напитки | Stores: Rimi, Maxima, LaTS, Mego, Vesko, Top!, Promo, Abrands, Alkoutlet, CITRO | Symbols:  | Supervised
+- [p357] **Perrier** | מים מינרליים מוגזים | Carbonated Drinks | Газированные напитки | Stores: Rimi, Stockmann, Mego, Vesko, Top!, Maxima, LaTS, Spirits & Wine, CITRO | Symbols:  | Supervised
+- [p358] **Sanpellegrino** | מים מינרליים מוגזים | Sparkling Mineral Water | Минеральная вода- газированная | Stores: Maxima, Rimi, Depo, Stockmann, Abrands, Alkoutlet, Spirits & Wine | Symbols:  | Supervised
+- [p360] **Voss** | מים מינרלים | Mineral Water | Минеральная вода | Stores: Stockmann | Symbols: OU | Supervised
+- [p361] **Warheads** | פחית מוגז | Carbonated Drinks | Газированные напитки | Stores: Candy POP | Symbols: OU | Supervised
+- [p362] **Borjomi** | מים מינרליים מוגזים | Carbonated Water | Газированная вода | Stores: LaTS, Spirits & Wine, Alkoutlet, CITRO | Symbols:  | Supervised
+- [p363] **Red Bull** | משקה אנרגיה | Energy Drink | Энергетический напиток | Stores: Spirits & Wine, Rimi, Maxima, Alkoutlet, CITRO | Symbols: KF | Supervised
+- [p366] **Pfanner** | מיץ תפוחים | Fruit Juice | Сок- яблочный | Stores: Maxima | Symbols:  | Supervised
+- [p376] **Arizona** | משקה תה | Ice Tea | Холодный чай | Stores: Stockmann, Promo, LaTS, Candy POP, Top!, Depo | Symbols: OU | Supervised
+- [p378] **Benedictine D.O.M** | ליקר בנדיקטין DOM | Liqueur | Ликер | Stores: Promo | Symbols:  | Supervised
+- [p379] **Cointreau** | ליקר קוינטרו | Liqueur | Ликер | Stores: Rimi, Alkoutlet | Symbols:  | Supervised
+- [p380] **Disaronno Originale** | ליקר דיסארונו אורגנלי | Liqueur | Ликер | Stores: Promo | Symbols:  | Supervised
+- [p381] **Drambuie** | ליקר דראמבוי | Liqueur | Ликер | Stores: Premium Dzērieni, Spirits & Wine | Symbols:  | Supervised
+- [p382] **Jägermeister** | ליקר יגרמייסטר | Liqueur | Ликер | Stores: Promo, Spirits & Wine, Rimi, Vynoteka, Alkoutlet | Symbols:  | Supervised
+- [p383] **Luxardo** | ליקר לוקסארדו | Liqueur | Ликер | Stores: Promo | Symbols: KLBD | Supervised
+- [p384] **Tubi 60** | ליקר טובי 60 | Liqueur | Ликер | Stores: Spirits & Wine | Symbols: הרבנות חיפה | Supervised
+- [p385] **Flor de Caña Extra Seco 4** | רום פלור דה קהיה אקסטרה סקו 4 | Rum | Ром | Stores: Promo | Symbols: OK | Supervised
+- [p387] **Alpro** | תחליף חלב/יוגורט | Milk/Yogurt Substitute | Заменитель молока/йогурта | Stores: Maxima, Rimi, LaTS, Stockmann, Depo, Mego, PROMO, Vesko, Top!, Dabas Stacija | Symbols:  | Supervised
+- [p388] **Cocomi** | חלב קוקוס | Coconut Milk | Кокосовое молоко | Stores: Dabas Stacija | Symbols: KLBD | Supervised
+- [p389] **The Bridge** | תחליף חלב/יוגורט | Milk/Yogurt Substitute | Заменитель молока/йогурта | Stores: Rimi, Gemoss, Depo, Stockmann, Abrands | Symbols: KLBD, בית יוסף | Supervised
+- [p390] **Soda Stream** | סירופ לסודה סטרים | Syrup | Сироп | Stores: Euronics, Depo | Symbols: OU | Supervised
+- [p391] **Cazcabel** | טקילה קזקבל | Tequila | Текила | Stores: Alkoutlet | Symbols:  | Supervised
+- [p392] **Cenote Blanco** | טקילה סנוטה בלנקו | Tequila | Текила | Stores: Latvijas Balzams | Symbols:  | Supervised
+- [p393] **Sierra Silver** | טקילה סיירה סילבר | Tequila | Текила | Stores: Rimi, Alkoutlet | Symbols:  | Supervised
+- [p470] **Don Julio** | טקילה דון חוליו | Tequila | Текила | Stores: Alkoutlet | Symbols:  | Supervised
+- [p394] **Absolut Vodka** | וודקה אבסלוט | Vodka | Водка | Stores: Maxima, Rimi, Alkoutlet | Symbols:  | Supervised
+- [p395] **Beluga** | וודקה בלוגה | Vodka | Водка | Stores: Spirits & Wine, Alkoutlet | Symbols:  | Supervised
+- [p396] **Grey Goose** | וודקה גרייגוס | Vodka | Водка | Stores: Rimi, Spirits & Wine, Alkoutlet | Symbols:  | Supervised
+- [p397] **Finlandia** | וודקה פינלנדיה | Vodka | Водка | Stores: Maxima, Lidl, Alkoutlet, Spirits & Wine | Symbols:  | Supervised
+- [p399] **Nemiroff** | וודקה נמירוף | Vodka | Водка | Stores: Rimi, Spirits & Wine, Alkoutlet | Symbols:  | Supervised
+- [p402] **Stoli** | וודקה סטולי | Vodka | Водка | Stores: Maxima, Rimi, Alkoutlet, Spirits & Wine | Symbols: OU | Supervised
+- [p404] **Żubrówka Biała** | וודקה זוברובקה | Vodka | Водка | Stores: Rimi, Maxima, Promo, Alkoutlet | Symbols:  | Supervised
+- [p405] **Buffalo Trace** | ויסקי בופלו טרייס | Whisky | Виски | Stores: Spirits & Wine, Alkoutlet | Symbols:  | Supervised
+- [p406] **Grant's** | ויסקי גרנט'ס | Whisky | Виски | Stores: Rimi, Maxima, Promo, Spirits & Wine, Alkoutlet | Symbols:  | Supervised
+- [p407] **Jack Daniel's Gentleman Jack** | ויסקי ג'נטלמן ג'ק | Whisky | Виски | Stores: Alkoutlet | Symbols:  | Supervised
+- [p408] **Jim Beam Bourbon** | ויסקי ג'ים בים | Whisky | Виски | Stores: Maxima, Rimi, Lidl, Alkoutlet, Spirits & Wine | Symbols:  | Supervised
+- [p410] **Maker's Mark** | ויסקי מייקרס מארק | Whisky | Виски | Stores: Rimi, Spirits & Wine, Lidl | Symbols:  | Supervised
+- [p411] **Monkey Shoulder** | ויסקי מונקי שולדר | Whisky | Виски | Stores: Rimi, Spirits & Wine, Alkoutlet | Symbols: MK | Supervised
+- [p412] **Wild Turkey Rye** | ויסקי ווילד טרקי ריי | Whisky | Виски | Stores: Maxima, Spirits & Wine | Symbols:  | Supervised
+- [p413] **Woodford Reserve** | ויסקי וודפורד ריזרב | Whisky | Виски | Stores: Spirits & Wine | Symbols:  | Supervised
+- [p415] **Royal Salute 21** | ויסקי רויאל סאליוט 21 | Whisky | Виски | Stores: Promo, SuperAlko, Premium Dzērieni, Spirits & Wine | Symbols:  | Supervised
+- [p469] **Teacher's** | ויסקי טיצ'רס | Whisky | Виски | Stores: LaTS | Symbols:  | Supervised
+- [p471] **Glen Moray** | ויסקי גלן מוריי | Whisky | Виски | Stores: Rimi, Alkoutlet, Spirits & Wine | Symbols:  | Supervised
+- [p473] **Proper No. Twelve** | ויסקי פרופר 12 | Whisky | Виски | Stores: Spirits & Wine, Alkoutlet | Symbols:  | Supervised
+- [p474] **Ardbeg 10** | ויסקי ארדבג 10 | Whisky | Виски | Stores: Spirits & Wine, Promo | Symbols:  | Supervised
+- [p475] **Laphroaig 10** | ויסקי לפרויג 10 | Whisky | Виски | Stores: Promo | Symbols:  | Supervised
+- [p476] **Laphroaig Quarter Cask** | ויסקי לפרויג קווטר קאסק | Whisky | Виски | Stores: Promo | Symbols:  | Supervised
+- [p416] **None** | יין -סוגים | Wine | Вино | Stores: Kosher Store | Symbols:  | Supervised
+- [p419] **Luzzatto** | יין | Wine | Вино | Stores: Noble Wine | Symbols: OU | Supervised
+- [p421] **None** | גרעינים/זרעים | Seeds | Семечки/семена | Stores:  | Symbols:  | Natural
+- [p472] **None** | זרעי צ'יה | Chia Seeds | Семена чиа | Stores:  | Symbols:  | Natural
+- [p422] **ОЛІС** | מיונז | Mayonnaise | Майонез | Stores: Skarb (Ukrainian shop, Central Market) | Symbols:  | Supervised
+- [p423] **Chernigivske** | בירה | Beer | Пиво | Stores: Skarb (Ukrainian shop, Central Market) | Symbols: UK | Supervised
+- [p424] **Icelandic glacial** | מי מעיינות | Spring Water | Родниковая вода | Stores: Stockmann | Symbols: OU | Supervised
+- [p425] **Fiji** | מים ארטזיים | Artesian Water | Артезианская вода | Stores: Stockmann, Candy POP | Symbols: OU | Supervised
+- [p427] **Jack Daniel's** | ויסקי ג'ק דניאל'ס | Whisky | Виски | Stores: Maxima, Rimi, Spirits & Wine, Lidl, Alkoutlet | Symbols:  | Supervised
+- [p430] **None** | ביצים לבנים | White Eggs | Яйца белые | Stores: Kosher Store | Symbols:  | Supervised
+- [p432] **None** | חצילים מוחמצים | Pickled Eggplant | Баклажаны маринованные | Stores: Kosher Store | Symbols:  | Supervised
+- [p435] **None** | ממרח שומשום עם סילאן /שוקולד | Sesame Spread with Silan / Chocolate | Кунжутная паста с силаном / шоколадом | Stores: Kosher Store | Symbols:  | Supervised
+- [p441] **None** | סוכריות על מקל | Lollipops | Леденцы на палочке | Stores: Kosher Store | Symbols:  | Supervised
+- [p445] **None** | שימורי שעועית | Canned Beans | Фасоль консервированная | Stores: Kosher Store | Symbols:  | Supervised
+- [p477] **Osem** | תערובת פלאפל | Falafel mix | Смесь для фалафеля | Stores: Kosher Store | Symbols:  | Supervised
+- [p478] **Achva** | עוגות -סוגים | Cakes- various | Кексы- разные | Stores: Kosher Store | Symbols:  | Supervised
+- [p479] **Makabi** | חלב עמיד 1.5% | Long-life milk 1.5% | Молоко ультрапастеризованное 1,5% | Stores: Kosher Store | Symbols:  | Supervised
+- [p480] **None** | סלק אדום מבושל | Cooked red beetroot | Свекла варёная | Stores: Kosher Store | Symbols:  | Supervised
+- [p481] **Kvuzat Yavne, Bnei Darom** | פלפלים כבושים | Pickled peppers | Маринованный перец | Stores: Kosher Store | Symbols:  | Supervised
+- [p482] **Mae Ploy** | רוטב צ'ילי מתוק | Sweet chili sauce | Сладкий соус чили | Stores: Kosher Store | Symbols:  | Supervised
+- [p446] **None** | בית מזוזה | Mezuzah case | Футляр для мезузы | Stores: Kosher Store | Symbols:  | Supervised
+- [p449] **None** | כיסוי לחלה | Challah cover | Покрытие для халы | Stores: Kosher Store | Symbols:  | Supervised
+- [p451] **None** | נטלות | Netilat yadayim cups | Кружки для омовения рук (нетилат ядаим) | Stores: Kosher Store | Symbols:  | Supervised
+- [p452] **None** | נר הבדלה | Havdalah candle | Свеча для Авдалы | Stores: Kosher Store | Symbols:  | Supervised
+- [p453] **None** | נר נשמה 24/שבוע | Memorial candle (24-hour / 7-day) | Поминальная свеча (24 часа / неделя) | Stores: Kosher Store | Symbols:  | Supervised
+- [p454] **None** | סביבונים | Dreidels | Дрейдлы (севивоны) | Stores: Kosher Store | Symbols:  | Supervised
+- [p455] **None** | ערכה שמן זית לחנוכה | Chanukah olive oil kit | Набор оливкового масла для Хануки | Stores: Kosher Store | Symbols:  | Supervised
+- [p483] **Ateret Judaica** | טלית | Tallit | Талит | Stores: Kosher Store | Symbols:  | Supervised
+- [p484] **None** | גביע קידוש | Kiddush cup | Бокал для кидуша | Stores: Kosher Store | Symbols:  | Supervised
+- [p485] **None** | פמוטים לשבת | Shabbat candlesticks | Подсвечники для Шаббата | Stores: Kosher Store | Symbols:  | Supervised
+- [p486] **None** | נרות חנוכה וחנוכיות | Chanukah candles and menorahs | Ханукальные свечи и ханукии | Stores: Kosher Store | Symbols:  | Supervised
