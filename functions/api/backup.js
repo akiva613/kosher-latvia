@@ -1,14 +1,14 @@
 import { validCookie } from "../_middleware.js";
 
 // Copies the live data back into the GitHub repository, so the repo keeps a dated copy.
-// Needs one Cloudflare variable: GH_TOKEN (a fine-grained token with Contents: read and write).
+// Needs one Cloudflare variable: GH_TOKEN or GITHUB_TOKEN (a fine-grained token with Contents: read and write).
 export async function onRequestPost({ request, env }) {
   if (!(await validCookie(request, env.ADMIN_SECRET))) {
     return json({ ok: false, error: "unauthorized" }, 401);
   }
-  const token = env.GH_TOKEN;
+  const token = env.GH_TOKEN || env.GITHUB_TOKEN;
   if (!token) {
-    return json({ ok: false, error: "missing GH_TOKEN", hint: "הוסף GH_TOKEN במשתני הסביבה של Cloudflare" }, 501);
+    return json({ ok: false, error: "missing GH_TOKEN", hint: "הוסף GH_TOKEN או GITHUB_TOKEN במשתני הסביבה של Cloudflare" }, 501);
   }
   const owner = env.GH_OWNER || "akiva613";
   const repo = env.GH_REPO || "kosher-latvia";
