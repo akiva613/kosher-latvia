@@ -46,6 +46,10 @@ export async function onRequestPost({ request, env }) {
   } catch {
     return new Response("Bad Request", { status: 400 });
   }
+  if (update?.callback_query) {
+    await handleCallback(update.callback_query, env);
+    return new Response("OK", { status: 200 });
+  }
   await handleUpdate(update, env);
   return new Response("OK", { status: 200 });
 }
@@ -92,6 +96,28 @@ async function tgSend(token, chatId, text) {
   });
 }
 
+async function tgEdit(token, chatId, messageId, text) {
+  if (!token || !chatId || !messageId) return;
+  await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      chat_id: chatId,
+      message_id: messageId,
+      text,
+      reply_markup: { inline_keyboard: [] },
+    }),
+  });
+}
+
+async function tgAnswerCb(token, cbId, text) {
+  await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ callback_query_id: cbId, text }),
+  });
+}
+
 async function ghGet(path, ghToken) {
   const r = await fetch(`https://api.github.com/repos/akiva613/kosher-latvia/contents/${path}`, {
     headers: {
@@ -119,6 +145,63 @@ async function ghPut(path, b64Content, message, ghToken, sha = null) {
   });
   if (!r.ok) throw new Error(`GitHub PUT ${path}: ${r.status}`);
   return r.json();
+}
+
+async function handleCallback(cb, env) {
+  const botToken = String(env.TELEGRAM_BOT_TOKEN || "").trim();
+  const allowedChatId = String(env.TELEGRAM_CHAT_ID || "").trim();
+  const ghToken = String(env.GH_TOKEN || env.GITHUB_TOKEN || "").trim();
+  if (!botToken || !cb) return;
+
+  const senderId = String(cb.from?.id || "").trim();
+  const chatId = String(cb.message?.chat?.id || "").trim();
+  const msgId = cb.message?.message_id;
+  const origText = cb.message?.text || "";
+
+  if (!allowedChatId || senderId !== allowedChatId) {
+    await tgAnswerCb(botToken, cb.id, "לא מורשה");
+    return;
+  }
+
+  const parts = String(cb.data || "").split("|");
+  const cmd = parts[0];
+
+  if (cmd === "keep") {
+    await tgAnswerCb(botToken, cb.id, "נשמר ללא שינוי");
+    await tgEdit(botToken, chatId, msgId, `${origText}\n\n✅ החלטתך: נשאר באתר ללא שינוי.`);
+    return;
+  }
+
+  if (cmd === "rm_store" && parts[1] && parts[2]) {
+    const pid = parts[1];
+    const storeName = parts[2];
+    await tgAnswerCb(botToken, cb.id, "מעדכן הסרה באתר...");
+    try {
+      const fileInfo = await ghGet("data.js", ghToken);
+      const rawJs = b64ToUtf8(fileInfo.content);
+      const eqIdx = rawJs.indexOf("=");
+      const data = JSON.parse(rawJs.slice(eqIdx + 1).trim().replace(/;$/, ""));
+      const prod = (data.products || []).find((p) => p.id === pid);
+      if (!prod) {
+        await tgEdit(botToken, chatId, msgId, `${origText}\n\n❌ מוצר ${pid} לא נמצא.`);
+        return;
+      }
+      prod.stores = (prod.stores || []).filter((s) => s.toLowerCase() !== storeName.toLowerCase());
+      data.updated = new Date().toISOString().slice(0, 10);
+      const outStr = "window.KOSHER_DATA = " + JSON.stringify(data) + ";";
+      await ghPut("data.js", utf8ToB64(outStr), `Telegram button: remove ${storeName} from ${pid}`, ghToken, fileInfo.sha);
+      if (env.KL_STATS) {
+        try {
+          await env.KL_STATS.put("site:data", outStr, { expirationTtl: 180 });
+        } catch {}
+      }
+      await tgEdit(botToken, chatId, msgId, `${origText}\n\n🗑️ בוצע: ${storeName} הוסר ממוצר ${pid}.`);
+    } catch (e) {
+      await tgSend(botToken, chatId, `❌ שגיאה בביצוע הפעולה: ${e?.message || String(e)}`);
+    }
+    return;
+  }
+  await tgAnswerCb(botToken, cb.id, "פעולה לא מוכרת");
 }
 
 async function handleUpdate(update, env) {
