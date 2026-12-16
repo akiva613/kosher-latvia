@@ -62,9 +62,12 @@ Languages supported: Hebrew (he), English (en), Russian (ru).
 - **Turkish Gourmet** (HE: None, RU: Dzirnavu iela 121, Rīga)
 - **Vesko** (HE: אותם מוצרים כמו ב-Mego, RU: Те же товары, что и в Mego)
 - **Vynoteka** (HE: None, RU: Список магазинов)
+- **Eirovīns** (HE: None, RU: Eirovīns)
+- **Liviko** (HE: None, RU: Liviko)
+- **Drinks & Drinks** (HE: None, RU: Drinks & Drinks)
 
 ## Active Products
-- [p764] **** | יין רימונים | Pomegranate Wine | Гранатовое вино | Stores:  | Symbols:  | Supervised
+- [p763] **BAGDAN** | מיץ רימונים | Pomegranate Juice | Гранатовый сок | Stores: Stockmann | Symbols: בית יוסף | Supervised
 - [p700] **Achva** | עוגיות מעמול | Ma'amoul cookies | Печенье маамуль | Stores: Kosher Store | Symbols:  | Supervised
 - [p701] **Osem** | פתי בר | Petit beurre | Пти-бёр | Stores: Kosher Store | Symbols:  | Supervised
 - [p702] **Lotus** | עוגיות ביסקוף | Biscoff biscuits | Печенье Бискофф | Stores: Kosher Store | Symbols:  | Supervised
@@ -131,7 +134,6 @@ Languages supported: Hebrew (he), English (en), Russian (ru).
 - [p527] **Tropical Gourmet** | צ'יפס בננות | Plantain Chips | Чипсы из банана | Stores: Marbona | Symbols: Aleph Kosher | Supervised
 - [p526] **Alpro** | קינוח סויה | Soya Dessert | Соевый десерт | Stores: LaTS | Symbols:  | Supervised
 - [p525] **ALPRO** | קרם סויה | Soya Cuisine | Соевые сливки | Stores: Rimi, Mēness Aptieka | Symbols:  | Supervised
-- [p524] **None** | מוצר חדש |  |  | Stores:  | Symbols:  | Supervised
 - [p523] **Alpro** | סויה שוקולד | Chocolate Soya | Шоколадный соевый | Stores: Rimi | Symbols:  | Supervised
 - [p522] **Alpro** | סויה וניל | Vanilla Soya | Ванильный соевый | Stores: Rimi, maxima, LaTS, Stockmann, Depo, Mego, Vesko, Top!, Dabas Stacija | Symbols:  | Supervised
 - [p520] **Alpro** | משקה בריסטה | Barista Drink | Напиток Бариста | Stores: Rimi, Narvesen, MAXIMA, LaTS, Depo, Promo, Mego, Vesko, Top!, Dabas Stacija, Augļu Serviss | Symbols:  | Supervised
@@ -422,3 +424,8 @@ Languages supported: Hebrew (he), English (en), Russian (ru).
 - [p484] **None** | גביע קידוש | Kiddush cup | Бокал для кидуша | Stores: Kosher Store | Symbols:  | Supervised
 - [p485] **None** | פמוטים לשבת | Shabbat candlesticks | Подсвечники для Шаббата | Stores: Kosher Store | Symbols:  | Supervised
 - [p486] **None** | נרות חנוכה וחנוכיות | Chanukah candles and menorahs | Ханукальные свечи и ханукии | Stores: Kosher Store | Symbols:  | Supervised
+- [p764] **Jim Beam** |  |  |  | Stores: Maxima, Alkoutlet | Symbols:  | Supervised
+- [p765] **Four Roses** |  |  |  | Stores: Rimi, Spirits & Wine, Alkoutlet, Vynoteka, SuperAlko, Premium Dzērieni | Symbols:  | Supervised
+- [p766] **Jack Daniels Single Barrel** |  |  |  | Stores: Rimi, Alkoutlet, Vynoteka, Spirits & Wine, SuperAlko, Liviko, Eirovīns | Symbols:  | Supervised
+- [p767] **Basil Hayden** |  |  |  | Stores: Latvijas Balzams, Alkoutlet | Symbols:  | Supervised
+- [p768] **Michters US1** |  |  |  | Stores: Alkoutlet, Spirits & Wine, Drinks & Drinks | Symbols:  | Supervised
