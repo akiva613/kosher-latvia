@@ -146,11 +146,56 @@
     if (full) { var x = txt(p); if (x.lang !== state.lang) box.appendChild(el("span", "b b-lang", x.lang.toUpperCase() + " · " + t("inOther"))); }
     return box;
   }
+  function getImages(p) {
+    var list = [];
+    if (p.img) list.push(p.img);
+    if (p.img2 && list.indexOf(p.img2) < 0) list.push(p.img2);
+    if (Array.isArray(p.imgs)) {
+      p.imgs.forEach(function (im) {
+        if (im && list.indexOf(im) < 0) list.push(im);
+      });
+    }
+    return list;
+  }
   var __tc = 0;
   function thumb(p, cls) {
     var w = el("div", cls);
-    if (p.img) { var im = new Image(); var __i = __tc++; im.loading = __i < 8 ? "eager" : "lazy"; im.decoding = "async"; if (__i < 3) im.setAttribute("fetchpriority", "high"); im.src = p.img; im.alt = txt(p).name; w.appendChild(im); }
-    else w.appendChild(el("div", "ph", catOf(p.cat).icon));
+    var imgs = getImages(p);
+    if (imgs.length > 0) {
+      var im = new Image(); var __i = __tc++; im.loading = __i < 8 ? "eager" : "lazy"; im.decoding = "async"; if (__i < 3) im.setAttribute("fetchpriority", "high"); im.src = imgs[0]; im.alt = txt(p).name; w.appendChild(im);
+      if (imgs.length > 1) {
+        w.classList.add("has-gallery");
+        var curIdx = 0;
+        var prevBtn = el("button", "gal-btn gal-prev", "‹"); prevBtn.type = "button"; prevBtn.setAttribute("aria-label", "Previous photo");
+        var nextBtn = el("button", "gal-btn gal-next", "›"); nextBtn.type = "button"; nextBtn.setAttribute("aria-label", "Next photo");
+        var dots = el("div", "gal-dots");
+        for (var di = 0; di < imgs.length; di++) {
+          var dot = el("span", "gal-dot" + (di === 0 ? " on" : ""));
+          dots.appendChild(dot);
+        }
+        var updateGal = function (idx) {
+          curIdx = (idx + imgs.length) % imgs.length;
+          im.src = imgs[curIdx];
+          var dList = dots.querySelectorAll(".gal-dot");
+          for (var dj = 0; dj < dList.length; dj++) {
+            dList[dj].classList.toggle("on", dj === curIdx);
+          }
+        };
+        prevBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          e.preventDefault();
+          updateGal(curIdx - 1);
+        });
+        nextBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          e.preventDefault();
+          updateGal(curIdx + 1);
+        });
+        w.appendChild(prevBtn);
+        w.appendChild(nextBtn);
+        w.appendChild(dots);
+      }
+    } else w.appendChild(el("div", "ph", catOf(p.cat).icon));
     return w;
   }
   function filtered() {
@@ -475,16 +520,29 @@
   function openModal(p) {
     tAdd({ t: "o", id: String(p.id || "") }); /* v73 */
     var x = txt(p), m = $("modal");
-    var mi = $("m-img"); mi.textContent = ""; var th = thumb(p, ""); while (th.firstChild) mi.appendChild(th.firstChild);
-    if (p.img && p.img2) {
-      var strip = el("div", "m-thumbs"), pics = [p.img, p.img2];
-      pics.forEach(function (src, k) {
-        var b = el("button", "m-th" + (k === 0 ? " on" : "")); b.type = "button"; b.setAttribute("aria-label", t("photoN", { n: k + 1 }));
-        var ti = new Image(); ti.src = src; ti.alt = ""; b.appendChild(ti);
-        b.addEventListener("click", function () { var big = mi.querySelector("img"); if (big) big.src = src; strip.querySelectorAll(".m-th").forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on"); });
-        strip.appendChild(b);
-      });
-      mi.appendChild(strip);
+    var mi = $("m-img"); mi.textContent = "";
+    var imgs = getImages(p);
+    if (imgs.length > 0) {
+      var im = new Image(); im.src = imgs[0]; im.alt = x.name; mi.appendChild(im);
+      if (imgs.length > 1) {
+        var strip = el("div", "m-thumbs");
+        var curModalIdx = 0;
+        pics = imgs; // reuse or define array
+        imgs.forEach(function (src, k) {
+          var b = el("button", "m-th" + (k === 0 ? " on" : "")); b.type = "button"; b.setAttribute("aria-label", t("photoN", { n: k + 1 }));
+          var ti = new Image(); ti.src = src; ti.alt = ""; b.appendChild(ti);
+          b.addEventListener("click", function () {
+            var big = mi.querySelector("img"); if (big) big.src = src;
+            strip.querySelectorAll(".m-th").forEach(function (x) { x.classList.remove("on"); });
+            b.classList.add("on");
+            curModalIdx = k;
+          });
+          strip.appendChild(b);
+        });
+        mi.appendChild(strip);
+      }
+    } else {
+      mi.appendChild(el("div", "ph", catOf(p.cat).icon));
     }
     fillModalBody(p, state.lang);
     $("m-close").setAttribute("aria-label", t("close"));
