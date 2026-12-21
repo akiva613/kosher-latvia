@@ -147,6 +147,84 @@ async function ghPut(path, b64Content, message, ghToken, sha = null) {
   return r.json();
 }
 
+function escapeRx(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function tryDirectFallback(text, data) {
+  const active = (data.products || []).filter((p) => !p.archivedAt);
+  const low = text.toLowerCase();
+
+  let matchedProds = [];
+  const idMatch = text.match(/\bp\d{1,5}\b/i);
+  if (idMatch) {
+    const found = active.find((p) => p.id.toLowerCase() === idMatch[0].toLowerCase());
+    if (found) matchedProds = [found];
+  }
+
+  if (matchedProds.length === 0) {
+    matchedProds = active.filter((p) => {
+      const b = (p.brand || "").trim();
+      const he = (p.he?.name || "").trim();
+      const en = (p.en?.name || "").trim();
+      const bOk = b.length >= 3 && new RegExp(`(?:^|[^a-z0-9])${escapeRx(b.toLowerCase())}(?:$|[^a-z0-9])`, "i").test(low);
+      const heOk = he.length >= 4 && text.includes(he);
+      const enOk = en.length >= 4 && new RegExp(`(?:^|[^a-z0-9])${escapeRx(en.toLowerCase())}(?:$|[^a-z0-9])`, "i").test(low);
+      return bOk || heOk || enOk;
+    });
+  }
+
+  if (matchedProds.length !== 1) return null;
+  const prod = matchedProds[0];
+
+  const storeNames = (data.stores || []).map((s) => s.name).filter(Boolean);
+  for (const extra of ["SuperAlko", "Latvijas Balzams", "Premium Dzērieni", "Eirovīns", "Liviko", "Drinks & Drinks"]) {
+    if (!storeNames.includes(extra)) storeNames.push(extra);
+  }
+  const matchedStores = storeNames.filter((st) =>
+    new RegExp(`(?:^|[\\s\\u0590-\\u05FF\\-.,])${escapeRx(st.toLowerCase())}(?:$|[\\s\\-.,!])`, "i").test(low)
+  );
+
+  if (matchedStores.length > 0 && /נמכר|להוסיף|הוסף|תוסיף|גם ב|ב-|חנות/.test(text)) {
+    const cur = [...(prod.stores || [])];
+    const curLow = new Set(cur.map((s) => s.toLowerCase()));
+    const added = [];
+    for (const st of matchedStores) {
+      if (!curLow.has(st.toLowerCase())) {
+        cur.push(st);
+        curLow.add(st.toLowerCase());
+        added.push(st);
+      }
+    }
+    if (added.length === 0) {
+      return {
+        operations: [{ action: "update", target_id: prod.id, patch: { stores: cur } }],
+        reply_he: `המוצר ${prod.he?.name || prod.brand} [${prod.id}] כבר מסומן כנמכר ב-${matchedStores.join(", ")}.`,
+      };
+    }
+    return {
+      operations: [{ action: "update", target_id: prod.id, patch: { stores: cur } }],
+      reply_he: `הוספתי את ${added.join(", ")} למוצר ${prod.he?.name || prod.brand} (${prod.brand || "-"}) [${prod.id}] (באמצעות עדכון ישיר בזמן עומס בג'מיני).`,
+    };
+  }
+
+  if (/לא זמין|אזל/.test(text)) {
+    return {
+      operations: [{ action: "update", target_id: prod.id, patch: { outOfStock: true } }],
+      reply_he: `המוצר ${prod.he?.name || prod.brand} [${prod.id}] סומן כלא זמין (בגיבוי ישיר).`,
+    };
+  }
+
+  if (/ארכיון/.test(text)) {
+    return {
+      operations: [{ action: "archive", target_id: prod.id }],
+      reply_he: `המוצר ${prod.he?.name || prod.brand} [${prod.id}] הועבר לארכיון (בגיבוי ישיר).`,
+    };
+  }
+
+  return null;
+}
+
 async function handleCallback(cb, env) {
   const botToken = String(env.TELEGRAM_BOT_TOKEN || "").trim();
   const allowedChatId = String(env.TELEGRAM_CHAT_ID || "").trim();
@@ -321,7 +399,7 @@ ${existingList}
 
 כללים:
 1. אם המנהל ביקש להעביר לארכיון / להוריד מדף הבית מוצר קיים – השתמש ב-action="archive" וב-target_id המדויק מהרשימה.
-2. אם המנהל ביקש להעביר ל"לא זמין" או "זמין" או לעדכן שדה במוצר קיים – השתמש ב-action="update", ב-target_id המדויק, ובשדה patch עם השינויים.
+2. אם המנהל ביקש להעביר ל"לא זמין" או "זמין" או לעדכן חנויות/שדה במוצר קיים – השתמש ב-action="update", ב-target_id המדויק, ובשדה patch עם השינויים.
 3. אם המנהל תיקן את עצמו באותה הודעה – בצע רק את הפעולה הסופית הנכונה.
 4. בהוספת מוצר חדש (action="add"), מלא את כל שדות product ב-3 שפות. אם יש למוצר מותג או סמל כשרות, חובה לשים natural=false. אם יש תנאי מדינה/חותמת שים condApply=true.
 5. הערה חשובה: הבוט אינו יכול לערוך תמונות או להסיר רקע. אם צורפה תמונה, היא נשמרת כפי שהיא ויש לציין זאת בקצרה ב-reply_he אם המנהל ביקש עריכת תמונה.`;
@@ -332,9 +410,15 @@ ${existingList}
     }
 
     let parsed = null;
-    let lastErr = "";
-    for (const model of ["gemini-3.5-flash-lite", "gemini-3.8-flash"]) {
-      const gRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    const errs = [];
+    const attempts = [
+      { model: "gemini-3.5-flash-lite", waitMs: 0 },
+      { model: "gemini-3.5-flash-lite", waitMs: 2500 },
+      { model: "gemini-3.8-flash", waitMs: 1500 },
+    ];
+    for (const att of attempts) {
+      if (att.waitMs > 0) await new Promise((r) => setTimeout(r, att.waitMs));
+      const gRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${att.model}:generateContent`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": geminiKey },
         body: JSON.stringify({
@@ -348,7 +432,7 @@ ${existingList}
       });
       if (!gRes.ok) {
         const errBody = await gRes.text();
-        lastErr = `${model} HTTP ${gRes.status}: ${errBody.slice(0, 220)}`;
+        errs.push(`${att.model} (${gRes.status}): ${errBody.slice(0, 140)}`);
         continue;
       }
       const gJson = await gRes.json();
@@ -358,12 +442,16 @@ ${existingList}
         parsed = JSON.parse(rawTxt);
         break;
       } catch (e) {
-        lastErr = `${model} JSON error: ${e.message}`;
+        errs.push(`${att.model} JSON: ${e.message}`);
       }
     }
 
+    if (!parsed && !photoBuf) {
+      parsed = tryDirectFallback(text, data);
+    }
+
     if (!parsed || !Array.isArray(parsed.operations) || parsed.operations.length === 0) {
-      await tgSend(botToken, chatId, `❌ לא הצלחתי לפענח את הפעולה מג'מיני.\n${lastErr}`);
+      await tgSend(botToken, chatId, `❌ לא הצלחתי לפענח את הפעולה מג'מיני.\n${errs.join("\n")}`);
       return;
     }
 
