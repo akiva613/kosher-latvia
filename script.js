@@ -496,7 +496,6 @@
       if (imgs.length > 1) {
         var strip = el("div", "m-thumbs");
         var curModalIdx = 0;
-        pics = imgs; // reuse or define array
         imgs.forEach(function (src, k) {
           var b = el("button", "m-th" + (k === 0 ? " on" : "")); b.type = "button"; b.setAttribute("aria-label", t("photoN", { n: k + 1 }));
           var ti = new Image(); ti.src = src; ti.alt = ""; b.appendChild(ti);
