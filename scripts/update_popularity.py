@@ -12,7 +12,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 def main():
-    with urllib.request.urlopen(SITE + "/api/popularity", timeout=60) as r:
+    req = urllib.request.Request(SITE + "/api/popularity", headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=60) as r:
         usage = json.loads(r.read().decode("utf-8"))
     if not usage.get("ok"):
         print("usage endpoint unavailable:", usage)
