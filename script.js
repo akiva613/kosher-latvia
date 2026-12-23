@@ -163,38 +163,7 @@
     var imgs = getImages(p);
     if (imgs.length > 0) {
       var im = new Image(); var __i = __tc++; im.loading = __i < 8 ? "eager" : "lazy"; im.decoding = "async"; if (__i < 3) im.setAttribute("fetchpriority", "high"); im.src = imgs[0]; im.alt = txt(p).name; w.appendChild(im);
-      if (imgs.length > 1) {
-        w.classList.add("has-gallery");
-        var curIdx = 0;
-        var prevBtn = el("button", "gal-btn gal-prev", "‹"); prevBtn.type = "button"; prevBtn.setAttribute("aria-label", "Previous photo");
-        var nextBtn = el("button", "gal-btn gal-next", "›"); nextBtn.type = "button"; nextBtn.setAttribute("aria-label", "Next photo");
-        var dots = el("div", "gal-dots");
-        for (var di = 0; di < imgs.length; di++) {
-          var dot = el("span", "gal-dot" + (di === 0 ? " on" : ""));
-          dots.appendChild(dot);
-        }
-        var updateGal = function (idx) {
-          curIdx = (idx + imgs.length) % imgs.length;
-          im.src = imgs[curIdx];
-          var dList = dots.querySelectorAll(".gal-dot");
-          for (var dj = 0; dj < dList.length; dj++) {
-            dList[dj].classList.toggle("on", dj === curIdx);
-          }
-        };
-        prevBtn.addEventListener("click", function (e) {
-          e.stopPropagation();
-          e.preventDefault();
-          updateGal(curIdx - 1);
-        });
-        nextBtn.addEventListener("click", function (e) {
-          e.stopPropagation();
-          e.preventDefault();
-          updateGal(curIdx + 1);
-        });
-        w.appendChild(prevBtn);
-        w.appendChild(nextBtn);
-        w.appendChild(dots);
-      }
+
     } else w.appendChild(el("div", "ph", catOf(p.cat).icon));
     return w;
   }

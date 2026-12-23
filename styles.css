@@ -103,10 +103,10 @@ h1{font-size:clamp(1.55rem,4vw,2.4rem);margin:.1em 0 .2em;letter-spacing:-.02em}
 .sources{font-size:.85rem}
 .sources a{margin-inline-end:10px}
 .foot{color:var(--muted);font-size:.85rem;padding:30px 0 40px;text-align:center}
-dialog{border:0;border-radius:20px;padding:0;max-width:760px;width:calc(100% - 24px);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(760px,calc(100% - 24px));width:fit-content;min-width:min(480px,calc(100% - 24px));box-shadow:0 20px 60px rgba(0,0,0,.25)}
 dialog::backdrop{background:rgba(17,24,39,.55)}
 .m-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);position:relative}
-.m-img{background:#fff;display:flex;align-items:center;justify-content:center;min-height:260px;border-inline-end:1px solid var(--line)}
+.m-img{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px;min-height:260px;border-inline-end:1px solid var(--line)}
 .m-img img{max-height:360px;object-fit:contain;padding:16px}
 .m-img .ph{font-size:5rem}
 .m-body{padding:22px 22px 24px}
@@ -224,7 +224,7 @@ dialog::backdrop{background:rgba(17,24,39,.55)}
 .pname{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
 .snip{min-height:2.7em;line-height:1.35}
 .cmeta{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding-top:4px}
-.syms{display:flex;align-items:center;gap:5px;height:28px;overflow:hidden;flex-wrap:nowrap}
+.syms{display:flex;align-items:center;gap:5px;min-height:28px;height:auto;overflow:visible;flex-wrap:wrap}
 .syms .b{white-space:nowrap;font-size:.7rem;padding:3px 8px}
 .sy{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;height:28px}
 .sy img{height:28px;width:auto;max-width:56px;object-fit:contain;display:block}
@@ -250,7 +250,7 @@ dialog::backdrop{background:rgba(17,24,39,.55)}
 .store-list li .st.list{margin-bottom:4px;display:flex;justify-content:flex-start}
 @media (max-width:640px){
   .cbody{padding:9px 9px 10px}
-  .syms{height:26px;gap:4px}
+  .syms{min-height:26px;height:auto;overflow:visible;gap:4px}
   .sy,.sy img{height:26px}
   .sy img{max-width:48px}
   .st,.st img{height:20px;width:42px}
@@ -464,3 +464,10 @@ a.btn.ks-full{display:inline-block;text-decoration:none;max-width:100%;white-spa
 /* v122: a condition card text (b-ctext) may wrap to up to 3 lines instead of being cut with "…" (Floriol, Alpro) */
 .syms:has(.b-ctext){height:auto;min-height:26px}
 .syms .b-cond.b-ctext{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;line-height:1.25;text-overflow:clip;border-radius:10px}
+
+/* modal gallery thumbnails & symbol anti-clipping */
+.m-thumbs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:4px 8px;max-width:100%}
+.m-th{width:46px;height:46px;padding:2px;border:2px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.m-th.on{border-color:var(--green)}
+.m-th img{width:100%;height:100%;object-fit:contain;padding:0;max-height:none}
+.sy,.sy img{overflow:visible!important;object-fit:contain!important}
