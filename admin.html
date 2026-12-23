@@ -40,6 +40,8 @@ label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
 .tag{font-size:11px;padding:2px 7px;border-radius:99px;background:#eef1f4;color:var(--muted);margin-inline-start:4px}
 .tag.o{background:#fdeaea;color:#a32727}
 .tag.n{background:#fff4d6;color:#7a5b12}
+.prow.active{border-color:var(--brand);background:#f0fdfa;box-shadow:0 0 0 2px rgba(15,118,110,.2)}
+
 .sheet{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding:12px;display:none}
 .sheet.on{display:block}
 .sheet .bar{position:sticky;top:0;background:var(--bg);padding:6px 0 10px;display:flex;gap:8px;z-index:2}
@@ -59,6 +61,15 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
 .empty{color:var(--muted);text-align:center;padding:20px}
 .fab{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;border:0;border-radius:99px;padding:14px 18px;background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(15,118,110,.35);font-size:15px;cursor:pointer}
 @media(min-width:641px){.fab{display:none}}
+
+/* Desktop layout enhancement (960px and above) */
+@media(min-width:960px){
+  main {max-width:1400px}
+  .products-layout {display:grid;grid-template-columns:360px minmax(0,1fr);gap:16px;align-items:start}
+  .products-sidebar {position:sticky;top:68px;max-height:calc(100vh - 84px);overflow-y:auto;padding-left:4px}
+  .products-editor {background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-height:calc(100vh - 84px)}
+  #sheet {display:none !important}
+}
 </style>
 </head>
 <body>
