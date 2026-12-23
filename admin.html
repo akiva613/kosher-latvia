@@ -161,7 +161,7 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
   function productsView(){
     var rows=D.products.filter(matches);
     var opts=D.categories.map(function(c){return '<option value="'+esc(c.id)+'"'+(F.cat===c.id?' selected':'')+'>'+esc((c.icon?c.icon+' ':'')+(c.he||c.en||c.id))+'</option>'}).join('');
-    var html='<div class="card"><div class="filters">'+
+    var rightHtml='<div class="card"><div class="filters">'+
       '<div class="full"><input type="search" id="fq" placeholder="חיפוש מוצר, מותג, חנות" value="'+esc(F.q)+'"></div>'+
       '<div><select id="fcat"><option value="">כל הקטגוריות</option>'+opts+'</select></div>'+
       '<div><button class="btn" id="fclear">נקה סינון</button></div></div>'+
@@ -173,11 +173,26 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
       '</div><p class="hint" style="margin:10px 0 0">'+rows.length+' מתוך '+D.products.length+' מוצרים</p></div>'+
       '<div id="plist">'+ (rows.length? rows.map(function(p){
         var img=p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'<div class="ph">'+catIcon(p.cat)+'</div>';
-        return '<div class="prow" data-id="'+esc(p.id)+'">'+img+'<div class="t"><b>'+(esc(p.he&&p.he.name)||esc(p.brand)||p.id)+
+        var isActive=(sel===p.id);
+        return '<div class="prow'+(isActive?' active':'')+'" data-id="'+esc(p.id)+'">'+img+'<div class="t"><b>'+(esc(p.he&&p.he.name)||esc(p.brand)||p.id)+
           (p.outOfStock?'<span class="tag o">אזל</span>':'')+(p.notMehadrin?'<span class="tag n">✻</span>':'')+
           (!p.img?'<span class="tag">בלי תמונה</span>':'')+'</b><small>'+esc(p.brand||'')+' · '+esc(catName(p.cat))+' · '+esc((p.stores||[]).join(', ')||'בלי חנות')+'</small></div></div>';
       }).join('') : '<p class="empty">אין תוצאות</p>')+'</div>';
-    $('#view').innerHTML=html;
+
+    var leftHtml='<div id="editorPane">';
+    if(!sel){
+      leftHtml+='<div class="empty" style="padding:60px 20px; font-size:16px;">בחר מוצר מהרשימה לעריכה</div>';
+    } else {
+      leftHtml+='<div id="editorContent"></div>';
+    }
+    leftHtml+='</div>';
+
+    if(window.innerWidth >= 960){
+      $('#view').innerHTML='<div class="products-layout"><div class="products-col-right">'+rightHtml+'</div><div class="products-col-left">'+leftHtml+'</div></div>';
+      if(sel) renderEditorContent(sel);
+    } else {
+      $('#view').innerHTML=rightHtml;
+    }
     $('#fq').oninput=function(){F.q=this.value;var s=this.selectionStart;productsView();var q=$('#fq');q.focus();q.setSelectionRange(s,s)};
     $('#fcat').onchange=function(){F.cat=this.value;productsView()};
     $('#fnoimg').onchange=function(){F.noimg=this.checked;productsView()};
@@ -191,6 +206,18 @@ iframe.stats{width:100%;height:78vh;border:1px solid var(--line);border-radius:1
   function openProduct(id){
     var p=D.products.filter(function(x){return x.id===id})[0];
     if(!p){p={id:'p'+Date.now().toString(36),cat:(D.categories[0]||{}).id||'',brand:'',symbols:[],notMehadrin:false,outOfStock:false,natural:false,stores:[],img:'',img2:'',he:{name:'',details:''},en:{name:'',details:''},ru:{name:'',details:''},review:''};D.products.unshift(p);mark()}
+    sel=id;
+    if(window.innerWidth >= 960){
+      productsView();
+      renderEditorContent(p.id);
+    } else {
+      openMobileSheet(p.id);
+    }
+  }
+
+  function renderEditorContent(id){
+    var p=D.products.filter(function(x){return x.id===id})[0];
+    if(!p) return;
     sel=id;
     var catOpts=D.categories.map(function(c){return '<option value="'+esc(c.id)+'"'+(p.cat===c.id?' selected':'')+'>'+esc((c.icon?c.icon+' ':'')+(c.he||c.en||c.id))+'</option>'}).join('');
     var storeBox=D.stores.map(function(s){return '<label><input type="checkbox" data-store="'+esc(s.name)+'"'+((p.stores||[]).indexOf(s.name)>=0?' checked':'')+'> '+esc(s.name)+'</label>'}).join('')||'<p class="hint">אין חנויות עדיין</p>';

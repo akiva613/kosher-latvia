@@ -119,3 +119,12 @@ legend{font-weight:700;padding:0 6px}
 
 /* v94: logout button */
 .btn2.logout{color:#b91c1c;border-color:#fca5a5}
+
+/* Desktop 2-column products layout (min-width: 960px) */
+@media(min-width: 960px) {
+  main { max-width: 1400px; }
+  .products-layout { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 20px; align-items: start; }
+  .products-col-right { position: sticky; top: 65px; max-height: calc(100vh - 85px); overflow-y: auto; }
+  .products-col-left { min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; position: sticky; top: 65px; max-height: calc(100vh - 85px); overflow-y: auto; }
+  .sheet { display: none !important; }
+}
