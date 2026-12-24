@@ -2,7 +2,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;overflow-x:hidden}
 body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Hebrew","Noto Sans",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;overflow-x:hidden}
-[lang="he"] body,body[lang="he"]{font-family:"Noto Sans Hebrew","Segoe UI",Arial,system-ui,sans-serif}
+[lang="he"] body,body[lang="he"]{font-family:"QHeebo","Segoe UI",Arial,system-ui,sans-serif}
 img{max-width:100%;display:block}
 a{color:var(--green-d)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 18px}
