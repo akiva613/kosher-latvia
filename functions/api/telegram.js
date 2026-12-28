@@ -40,6 +40,21 @@ export async function onRequestGet({ request, env }) {
 }
 
 export async function onRequestPost({ request, env }) {
+  const botTok = String(env.TELEGRAM_BOT_TOKEN || "").trim();
+  const auditTok = String(request.headers.get("x-audit-token") || "").trim();
+  if (auditTok && botTok && auditTok === botTok) {
+    try {
+      const body = await request.json();
+      if (env.KL_STATS && body && body.proposals) {
+        await env.KL_STATS.put("audit:pending", JSON.stringify(body.proposals), { expirationTtl: 604800 });
+        return jsonRes({ ok: true, saved: Object.keys(body.proposals).length });
+      }
+      return jsonRes({ ok: false, error: "missing KL_STATS or proposals" }, 400);
+    } catch (e) {
+      return jsonRes({ ok: false, error: e?.message || "bad json" }, 400);
+    }
+  }
+
   let update;
   try {
     update = await request.json();
@@ -196,33 +211,101 @@ function tryDirectFallback(text, data) {
         added.push(st);
       }
     }
-    if (added.length === 0) {
-      return {
-        operations: [{ action: "update", target_id: prod.id, patch: { stores: cur } }],
-        reply_he: `המוצר ${prod.he?.name || prod.brand} [${prod.id}] כבר מסומן כנמכר ב-${matchedStores.join(", ")}.`,
-      };
-    }
     return {
       operations: [{ action: "update", target_id: prod.id, patch: { stores: cur } }],
-      reply_he: `הוספתי את ${added.join(", ")} למוצר ${prod.he?.name || prod.brand} (${prod.brand || "-"}) [${prod.id}] (באמצעות עדכון ישיר בזמן עומס בג'מיני).`,
+      reply_he: added.length
+        ? `הוספתי את ${added.join(", ")} למוצר ${prod.he?.name || prod.brand} [${prod.id}].`
+        : `המוצר ${prod.he?.name || prod.brand} [${prod.id}] כבר מסומן בחנויות אלו.`,
     };
   }
 
   if (/לא זמין|אזל/.test(text)) {
     return {
       operations: [{ action: "update", target_id: prod.id, patch: { outOfStock: true } }],
-      reply_he: `המוצר ${prod.he?.name || prod.brand} [${prod.id}] סומן כלא זמין (בגיבוי ישיר).`,
+      reply_he: `המוצר ${prod.he?.name || prod.brand} [${prod.id}] סומן כלא זמין.`,
     };
   }
 
   if (/ארכיון/.test(text)) {
     return {
       operations: [{ action: "archive", target_id: prod.id }],
-      reply_he: `המוצר ${prod.he?.name || prod.brand} [${prod.id}] הועבר לארכיון (בגיבוי ישיר).`,
+      reply_he: `המוצר ${prod.he?.name || prod.brand} [${prod.id}] הועבר לארכיון.`,
     };
   }
 
   return null;
+}
+
+async function handleAuditApproval(text, chatId, env) {
+  const botToken = String(env.TELEGRAM_BOT_TOKEN || "").trim();
+  const ghToken = String(env.GH_TOKEN || env.GITHUB_TOKEN || "").trim();
+
+  if (/^(בטל|אל תאשר|מחק דוח)$/.test(text)) {
+    if (env.KL_STATS) await env.KL_STATS.delete("audit:pending");
+    await tgSend(botToken, chatId, "👍 הדוח בוטל, לא בוצעו שינויים באתר.");
+    return true;
+  }
+
+  const m = text.match(/^(?:אשר|לאשר)\s+(.+)$/);
+  if (!m) return false;
+
+  if (!env.KL_STATS) {
+    await tgSend(botToken, chatId, "שגיאה: חסר חיבור KL_STATS לשמירת הצעות דוח.");
+    return true;
+  }
+
+  const rawPending = await env.KL_STATS.get("audit:pending");
+  if (!rawPending) {
+    await tgSend(botToken, chatId, "אין כרגע הצעות דוח שמחכות לאישור.");
+    return true;
+  }
+
+  const proposals = JSON.parse(rawPending);
+  const arg = m[1].trim();
+  const keys = /הכל|הכול/.test(arg)
+    ? Object.keys(proposals)
+    : (arg.match(/\d+/g) || []).filter((k) => proposals[k]);
+
+  if (keys.length === 0) {
+    await tgSend(botToken, chatId, "לא נמצאו מספרים תואמים מהדוח. כתוב למשל: אשר 1 3");
+    return true;
+  }
+
+  await tgSend(botToken, chatId, `⏳ מיישם ${keys.length} תיקונים שאישרת...`);
+  const fileInfo = await ghGet("data.js", ghToken);
+  const rawJs = b64ToUtf8(fileInfo.content);
+  const eqIdx = rawJs.indexOf("=");
+  const data = JSON.parse(rawJs.slice(eqIdx + 1).trim().replace(/;$/, ""));
+  const byId = new Map((data.products || []).map((p) => [p.id, p]));
+
+  const applied = [];
+  for (const k of keys) {
+    const prop = proposals[k];
+    if (!prop || !prop.pid || !prop.patch) continue;
+    const prod = byId.get(prop.pid);
+    if (!prod) continue;
+    for (const [fld, val] of Object.entries(prop.patch)) {
+      if (fld === "he" || fld === "en" || fld === "ru") {
+        prod[fld] = { ...(prod[fld] || {}), ...val };
+      } else {
+        prod[fld] = val;
+      }
+    }
+    applied.push(`#${k} (${prop.pid})`);
+    delete proposals[k];
+  }
+
+  if (applied.length > 0) {
+    data.updated = new Date().toISOString().slice(0, 10);
+    const outStr = "window.KOSHER_DATA = " + JSON.stringify(data) + ";";
+    await ghPut("data.js", utf8ToB64(outStr), `Audit approved: ${applied.join(", ")}`, ghToken, fileInfo.sha);
+    await env.KL_STATS.put("site:data", outStr, { expirationTtl: 180 });
+    await env.KL_STATS.put("audit:pending", JSON.stringify(proposals), { expirationTtl: 604800 });
+    await tgSend(botToken, chatId, `✅ בוצעו התיקונים שאישרת: ${applied.join(", ")}`);
+  } else {
+    await tgSend(botToken, chatId, "לא נמצאו תיקונים ישומיים במספרים שצוינו.");
+  }
+  return true;
 }
 
 async function handleCallback(cb, env) {
@@ -307,8 +390,17 @@ async function handleUpdate(update, env) {
   if (!text && !currentFileId) return;
 
   if (text.startsWith("/start")) {
-    await tgSend(botToken, chatId, "שלום! אני מחובר בזמן אמת לאתר הכשרות. שלח לי הוראה על מוצר (הוספה, עדכון, לא זמין או ארכיון) ואעדכן.");
+    await tgSend(botToken, chatId, "שלום! אני מחובר בזמן אמת לאתר הכשרות. שלח לי הוראה על מוצר או 'אשר 1 2' על דוח תיקונים.");
     return;
+  }
+
+  if (text && !currentFileId) {
+    try {
+      if (await handleAuditApproval(text, chatId, env)) return;
+    } catch (e) {
+      await tgSend(botToken, chatId, `❌ שגיאה ביישום אישור דוח: ${e?.message || String(e)}`);
+      return;
+    }
   }
 
   if (!text && currentFileId) {
@@ -377,6 +469,7 @@ ${existingList}
     {
       "action": "add",
       "target_id": "",
+      "photo_mode": "add",
       "patch": {},
       "product": {
         "cat": "sweets",
@@ -399,10 +492,12 @@ ${existingList}
 
 כללים:
 1. אם המנהל ביקש להעביר לארכיון / להוריד מדף הבית מוצר קיים – השתמש ב-action="archive" וב-target_id המדויק מהרשימה.
-2. אם המנהל ביקש להעביר ל"לא זמין" או "זמין" או לעדכן חנויות/שדה במוצר קיים – השתמש ב-action="update", ב-target_id המדויק, ובשדה patch עם השינויים.
+2. אם המנהל ביקש לעדכן מוצר קיים (כמו להוסיף תמונה, להחליף תמונה, לא זמין/זמין, או חנויות) – השתמש ב-action="update" וב-target_id המדויק. אם המנהל ביקש להוסיף תמונה נוספת כתוב photo_mode="add", ואם ביקש להחליף את התמונה הראשית כתוב photo_mode="replace".
 3. אם המנהל תיקן את עצמו באותה הודעה – בצע רק את הפעולה הסופית הנכונה.
 4. בהוספת מוצר חדש (action="add"), מלא את כל שדות product ב-3 שפות. אם יש למוצר מותג או סמל כשרות, חובה לשים natural=false. אם יש תנאי מדינה/חותמת שים condApply=true.
-5. הערה חשובה: הבוט אינו יכול לערוך תמונות או להסיר רקע. אם צורפה תמונה, היא נשמרת כפי שהיא ויש לציין זאת בקצרה ב-reply_he אם המנהל ביקש עריכת תמונה.`;
+5. הערה חשובה: הבוט אינו יכול לערוך תמונות או להסיר רקע. אם צורפה תמונה, היא נשמרת כפי שהיא ויש לציין זאת בקצרה ב-reply_he אם המנהל ביקש עריכת תמונה.
+6. לעולם אל תכניס סוגריים (...) בשדה brand!
+7. אל תיצור שדה card (טקסט קצר מתחת למוצר) אלא אם המנהל ביקש במפורש טקסט קצר מתחת לכרטיס; עבור condApply=true השתמש רק ב-details כדי שיוצג רק "ⓘ כפוף לפרטים".`;
 
     const parts = [{ text: prompt }];
     if (photoBuf) {
@@ -464,53 +559,4 @@ ${existingList}
 
     let changed = false;
     for (const op of parsed.operations) {
-      if (op.action === "archive" && op.target_id) {
-        const prod = products.find((p) => p.id === op.target_id);
-        if (prod) {
-          prod.archivedAt = today;
-          prod.archivedReason = "telegram";
-          changed = true;
-        }
-      } else if (op.action === "delete" && op.target_id) {
-        const idx = products.findIndex((p) => p.id === op.target_id);
-        if (idx !== -1) {
-          products.splice(idx, 1);
-          changed = true;
-        }
-      } else if (op.action === "update" && op.target_id && op.patch) {
-        const prod = products.find((p) => p.id === op.target_id);
-        if (prod) {
-          Object.assign(prod, op.patch);
-          changed = true;
-        }
-      } else if (op.action === "add" && op.product) {
-        maxNum += 1;
-        const pid = `p${maxNum}`;
-        const newProd = { id: pid, img: "", img2: "", imgIllustrative: false, review: [], ...op.product };
-        if (photoBuf) {
-          await ghPut(`img/p/${pid}.jpg`, bufToB64(photoBuf), `Telegram: photo for ${pid}`, ghToken);
-          newProd.img = `img/p/${pid}.jpg`;
-          newProd.imgSrc = "telegram";
-        }
-        products.unshift(newProd);
-        changed = true;
-      }
-    }
-
-    if (changed) {
-      data.updated = today;
-      const outStr = "window.KOSHER_DATA = " + JSON.stringify(data) + ";";
-      await ghPut("data.js", utf8ToB64(outStr), "Telegram: instant update", ghToken, fileInfo.sha);
-      if (env.KL_STATS) {
-        try {
-          await env.KL_STATS.put("site:data", outStr, { expirationTtl: 180 });
-        } catch {}
-      }
-      await tgSend(botToken, chatId, `✅ ${parsed.reply_he || "האתר עודכן בהצלחה!"}`);
-    } else {
-      await tgSend(botToken, chatId, "לא נמצא מוצר תואם לשינוי באתר.");
-    }
-  } catch (e) {
-    await tgSend(botToken, chatId, `❌ אירעה שגיאה בעדכון: ${e?.message || String(e)}`);
-  }
-}
+      if (op.action === "archive" &&
