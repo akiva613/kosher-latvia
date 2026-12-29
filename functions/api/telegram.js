@@ -560,3 +560,85 @@ ${existingList}
     let changed = false;
     for (const op of parsed.operations) {
       if (op.action === "archive" &&
+op.target_id) {
+        const prod = products.find((p) => p.id === op.target_id);
+        if (prod) {
+          prod.archivedAt = today;
+          prod.archivedReason = "telegram";
+          changed = true;
+        }
+      } else if (op.action === "delete" && op.target_id) {
+        const idx = products.findIndex((p) => p.id === op.target_id);
+        if (idx !== -1) {
+          products.splice(idx, 1);
+          changed = true;
+        }
+      } else if (op.action === "update" && op.target_id) {
+        const prod = products.find((p) => p.id === op.target_id);
+        if (prod) {
+          if (op.patch && typeof op.patch === "object") {
+            const safePatch = { ...op.patch };
+            if (photoBuf) {
+              delete safePatch.img;
+              delete safePatch.img2;
+              delete safePatch.imgs;
+            }
+            Object.assign(prod, safePatch);
+            if (Object.keys(safePatch).length > 0) changed = true;
+          }
+          if (photoBuf) {
+            const stamp = Date.now().toString().slice(-5);
+            if (op.photo_mode === "replace" || !prod.img) {
+              const imgPath = `img/p/${prod.id}-${stamp}.jpg`;
+              await ghPut(imgPath, bufToB64(photoBuf), `Telegram: photo for ${prod.id}`, ghToken);
+              prod.img = imgPath;
+              prod.imgSrc = "telegram";
+              prod.imgIllustrative = false;
+            } else {
+              const imgPath = `img/p/${prod.id}-g${stamp}.jpg`;
+              await ghPut(imgPath, bufToB64(photoBuf), `Telegram: extra photo for ${prod.id}`, ghToken);
+              if (!prod.img2 && (!Array.isArray(prod.imgs) || prod.imgs.length === 0)) {
+                prod.img2 = imgPath;
+              } else {
+                const list = Array.isArray(prod.imgs) ? [...prod.imgs] : [];
+                if (prod.img2 && !list.includes(prod.img2)) list.push(prod.img2);
+                list.push(imgPath);
+                prod.imgs = list;
+                prod.img2 = "";
+              }
+            }
+            changed = true;
+          }
+        }
+      } else if (op.action === "add" && op.product) {
+        maxNum += 1;
+        const pid = `p${maxNum}`;
+        if (op.product.brand) op.product.brand = String(op.product.brand).replace(/\s*\([^)]*\)/g, "").trim();
+        const newProd = { id: pid, img: "", img2: "", imgIllustrative: false, review: [], ...op.product };
+        if (photoBuf) {
+          await ghPut(`img/p/${pid}.jpg`, bufToB64(photoBuf), `Telegram: photo for ${pid}`, ghToken);
+          newProd.img = `img/p/${pid}.jpg`;
+          newProd.imgSrc = "telegram";
+        }
+        products.unshift(newProd);
+        changed = true;
+      }
+    }
+
+    if (changed) {
+      data.updated = today;
+      const outStr = "window.KOSHER_DATA = " + JSON.stringify(data) + ";";
+      await ghPut("data.js", utf8ToB64(outStr), "Telegram: instant update", ghToken, fileInfo.sha);
+      if (env.KL_STATS) {
+        try {
+          await env.KL_STATS.put("site:data", outStr, { expirationTtl: 180 });
+        } catch {}
+      }
+      await tgSend(botToken, chatId, `✅ ${parsed.reply_he || "האתר עודכן בהצלחה!"}`);
+    } else {
+      await tgSend(botToken, chatId, "לא נמצא מוצר תואם לשינוי באתר.");
+    }
+  } catch (e) {
+    await tgSend(botToken, chatId, `❌ אירעה שגיאה בעדכון: ${e?.message || String(e)}`);
+  }
+}
