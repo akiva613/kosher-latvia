@@ -1,0 +1,192 @@
+# דו"ח בדיקת חנויות חודשי
+**סטטוס פרומו:** אתר פרומו חסם את הכניסה האוטומטית בהגנת אבטחה (Cloudflare).
+**נבדקו:** 235 מוצרים ממותגים.
+
+## מוצרים שנמצאו בחנויות חדשות (הוצעו לעדכון)
+- **פסטה (Primo)** `[p773]`: נמצא גם ב- **Maxima**
+- **פסטה (Belinni)** `[p772]`: נמצא גם ב- **Rimi, Maxima**
+- **זפיר מרשמלו בטעם חלב מרוכז ממותק (Neva (Lanesch))** `[p771]`: נמצא גם ב- **Rimi, Maxima**
+- **עוגיות צ'יפס מיניאטוריות משולבות בעדשי שוקולד (Keebler)** `[p769]`: נמצא גם ב- **Rimi, Maxima**
+- **מיץ רימונים (BAGDAN)** `[p763]`: נמצא גם ב- **Rimi, Maxima**
+- **צ'יפס בננות (Tropical Gourmet)** `[p527]`: נמצא גם ב- **Rimi, Maxima**
+- **קינוח סויה (Alpro)** `[p526]`: נמצא גם ב- **Rimi, Maxima**
+- **משקה קוקוס (Alpro)** `[p519]`: נמצא גם ב- **Rimi**
+- **חיטה תפוחה (Kellogg’s)** `[p516]`: נמצא גם ב- **Rimi**
+- **פתיתים מסוכרים (Kellogg’s)** `[p515]`: נמצא גם ב- **Rimi**
+- **גרנולה קלאסית (Kellogg’s)** `[p514]`: נמצא גם ב- **Rimi**
+- **בירת חיטה (Paulaner)** `[p510]`: נמצא גם ב- **Alkoutlet**
+- **בירה לבנה (Coors)** `[p509]`: נמצא גם ב- **Alkoutlet**
+- **בירה בלונד (Chouffe)** `[p508]`: נמצא גם ב- **Rimi, Maxima, Alkoutlet**
+- **בירת חיטה (Oettinger)** `[p507]`: נמצא גם ב- **Maxima, Alkoutlet**
+- **בירה פילזנר (Oettinger)** `[p506]`: נמצא גם ב- **Maxima, Alkoutlet**
+- **בירה לבנה (Oettinger)** `[p505]`: נמצא גם ב- **Maxima, Alkoutlet**
+- **בירה לבנה (Stella Artois)** `[p504]`: נמצא גם ב- **Rimi, Maxima, Alkoutlet**
+- **בירה קלאסית (Corona)** `[p502]`: נמצא גם ב- **Alkoutlet**
+- **בירה לבנה (Berliner)** `[p497]`: נמצא גם ב- **Rimi, Maxima, Alkoutlet**
+- **בירה כהה (Guinness)** `[p495]`: נמצא גם ב- **Maxima, Alkoutlet**
+- **ממרח בוטנים (Nutella)** `[p494]`: נמצא גם ב- **Rimi**
+- **דגני בוקר (Kellogg’s)** `[p493]`: נמצא גם ב- **Rimi**
+- **דגני בוקר (Kellogg’s)** `[p492]`: נמצא גם ב- **Rimi, Maxima**
+- **אוזו 12 (Ouzo 12)** `[p491]`: נמצא גם ב- **Rimi, Maxima, Alkoutlet**
+- **ויסקי גלנליווט רזרב (Glenlivet Reserve)** `[p490]`: נמצא גם ב- **Rimi, Maxima, Alkoutlet**
+- **דגני דבש (Dolci Preziosi)** `[p489]`: נמצא גם ב- **Maxima**
+- **שוקולד צ'יפס (Belcolade)** `[p488]`: נמצא גם ב- **Rimi, Maxima**
+- **חטיפי ג'לאטו (Dough licious)** `[p487]`: נמצא גם ב- **Rimi**
+- **אבקת אפייה (Aloja Starkelsen)** `[p51]`: נמצא גם ב- **Rimi**
+- **רוטב BBQ (Mississippi)** `[p55]`: נמצא גם ב- **Rimi, Maxima**
+- **צנצנת זיתים (Marmarabirlik)** `[p62]`: נמצא גם ב- **Rimi, Maxima**
+- **פלפלים קלויים (Greene Conserve)** `[p63]`: נמצא גם ב- **Rimi, Maxima**
+- **דגני בוקר Minis (General Mills)** `[p66]`: נמצא גם ב- **Rimi, Maxima**
+- **גרנולה (Kellogg’s)** `[p73]`: נמצא גם ב- **Rimi**
+- **גרנולה (Lizi's)** `[p74]`: נמצא גם ב- **Rimi, Maxima**
+- **צנצנת חומוס (Clearspring)** `[p80]`: נמצא גם ב- **Maxima**
+- **קפה (Pellini)** `[p84]`: נמצא גם ב- **Rimi**
+- **קפה נמס (Folgers)** `[p85]`: נמצא גם ב- **Rimi, Maxima**
+- **קוסקוס (Bacchini)** `[p92]`: נמצא גם ב- **Maxima**
+- **Anti-Leg Cramps (Naveh Pharma)** `[p97]`: נמצא גם ב- **Rimi, Maxima**
+- **ריבה (מרמלדה) (Mackays)** `[p106]`: נמצא גם ב- **Rimi, Maxima**
+- **קטשופ לגידניי (Olis Lagydny)** `[p108]`: נמצא גם ב- **Rimi, Maxima**
+- **מיץ לימון סחוט (Limmi)** `[p109]`: נמצא גם ב- **Rimi**
+- **סירופ מייפל (The Maple Treat)** `[p112]`: נמצא גם ב- **Rimi, Maxima**
+- **סירופ מייפל (Vertmont)** `[p113]`: נמצא גם ב- **Rimi, Maxima**
+- **מיונז, קטשופ, חרדל (Махеевъ)** `[p117]`: נמצא גם ב- **Maxima**
+- **תחליף בשר (Beyond Meat)** `[p120]`: נמצא גם ב- **Rimi, Maxima**
+- **חרדל (Vinnytsia)** `[p121]`: נמצא גם ב- **Maxima**
+- **מבחר סוגי שמן (Basso)** `[p125]`: נמצא גם ב- **Rimi**
+- **מבחר סוגי שמן (Golden Kings of Ukraine)** `[p128]`: נמצא גם ב- **Rimi, Maxima**
+- **מבחר סוגי שמן (La Espanola)** `[p129]`: נמצא גם ב- **Rimi**
+- **מבחר סוגי שמן (Monini)** `[p130]`: נמצא גם ב- **Rimi, Maxima**
+- **מבחר סוגי שמן (Olitalia)** `[p131]`: נמצא גם ב- **Rimi, Maxima**
+- **שמן קנולה (Elore)** `[p134]`: נמצא גם ב- **Rimi, Maxima**
+- **שמן קנולה/חמניות (Amphora)** `[p136]`: נמצא גם ב- **Rimi, Maxima**
+- **שמן זית/ קנולה (Colavita)** `[p142]`: נמצא גם ב- **Rimi, Maxima**
+- **שמן זית (Divo)** `[p143]`: נמצא גם ב- **Rimi, Maxima**
+- **שמן זית (Mas Portell)** `[p147]`: נמצא גם ב- **Rimi, Maxima**
+- **שמן זית (Luglio)** `[p149]`: נמצא גם ב- **Rimi**
+- **שמן זית (Pons)** `[p150]`: נמצא גם ב- **Maxima**
+- **שמן זית (Terra Ceta)** `[p152]`: נמצא גם ב- **Rimi, Maxima**
+- **שמן חמניות (Brolio)** `[p155]`: נמצא גם ב- **Rimi, Maxima**
+- **שמן חמניות (Золота)** `[p160]`: נמצא גם ב- **Rimi, Maxima**
+- **פסטה ללא גלוטן (Sam Mills)** `[p162]`: נמצא גם ב- **Rimi, Maxima**
+- **פסטה ללא גלוטן (Felicia Bio)** `[p166]`: נמצא גם ב- **Rimi, Maxima**
+- **פסטה ונודלס (Alb Gold)** `[p167]`: נמצא גם ב- **Rimi, Maxima**
+- **פסטה רגילה (Colavita)** `[p170]`: נמצא גם ב- **Maxima**
+- **פסטה במבחר סוגים (Dalla Costa)** `[p172]`: נמצא גם ב- **Rimi, Maxima**
+- **פסטה מאיטליה (De Cecco)** `[p173]`: נמצא גם ב- **Rimi**
+- **פסטה (Divella)** `[p176]`: נמצא גם ב- **Rimi**
+- **פסטה (Garofalo)** `[p178]`: נמצא גם ב- **Rimi, Maxima**
+- **פסטה/לזניה (PastaZARA)** `[p182]`: נמצא גם ב- **Rimi, Maxima**
+- **פסטה (Presto)** `[p183]`: נמצא גם ב- **Rimi, Maxima**
+- **פסטה רגילה (Rummo)** `[p185]`: נמצא גם ב- **Rimi, Maxima**
+- **חטיף מלפפון חמוץ (Van Holten's)** `[p193]`: נמצא גם ב- **Rimi, Maxima**
+- **פיתה קטנה (Nina)** `[p194]`: נמצא גם ב- **Rimi, Maxima**
+- **מלח פתיתים/מעושן (Maldon)** `[p201]`: נמצא גם ב- **Rimi, Maxima**
+- **מלח הימלאיה (Himalayan Chef)** `[p202]`: נמצא גם ב- **Rimi**
+- **רוטב פלפל חריף (Öncü)** `[p206]`: נמצא גם ב- **Rimi, Maxima**
+- **רוטב רימון (Öncü)** `[p207]`: נמצא גם ב- **Rimi, Maxima**
+- **רוטב סויה (Clearspring)** `[p210]`: נמצא גם ב- **Rimi, Maxima**
+- **שפרוטים (Kaija)** `[p215]`: נמצא גם ב- **Maxima**
+- **ממרח אגוז ושוקולד (Nutella)** `[p218]`: נמצא גם ב- **Maxima**
+- **טחינה (Tuna's)** `[p231]`: נמצא גם ב- **Rimi, Maxima**
+- **תה (Ahmad)** `[p232]`: נמצא גם ב- **Maxima**
+- **תה (Celestial Seasonings)** `[p233]`: נמצא גם ב- **Rimi, Maxima**
+- **תה (English Tea Shop)** `[p235]`: נמצא גם ב- **Rimi, Maxima**
+- **תה (Pukka)** `[p238]`: נמצא גם ב- **Rimi, Maxima**
+- **תה (Tess)** `[p239]`: נמצא גם ב- **Rimi, Maxima**
+- **תה (Greenfield)** `[p240]`: נמצא גם ב- **Rimi, Maxima**
+- **שימורי עגבניות (Mutti)** `[p246]`: נמצא גם ב- **Rimi**
+- **שמרים אינסטנט (Instaferm)** `[p256]`: נמצא גם ב- **Rimi, Maxima**
+- **חלווה (Koska)** `[p258]`: נמצא גם ב- **Rimi, Maxima**
+- **חטיף פירות Nakd (Nakd)** `[p259]`: נמצא גם ב- **Rimi**
+- **ביסקווט (Roshen)** `[p265]`: נמצא גם ב- **Rimi, Maxima**
+- **חטיף טופי (Airheads)** `[p271]`: נמצא גם ב- **Rimi, Maxima**
+- **סוכריה מקל קריסטל (Crystal Wands)** `[p272]`: נמצא גם ב- **Rimi**
+- **קריסטלי/גבישי סוכר (Roses Brands)** `[p276]`: נמצא גם ב- **Rimi, Maxima**
+- **סוכריות על מקל (Yumearth)** `[p278]`: נמצא גם ב- **Rimi, Maxima**
+- **סוכריות (Jelly Belly)** `[p279]`: נמצא גם ב- **Rimi, Maxima**
+- **סוכריות ג'לי (Mike and Ike)** `[p282]`: נמצא גם ב- **Rimi, Maxima**
+- **עוגת ספוג (Balconi)** `[p284]`: נמצא גם ב- **Rimi**
+- **צ'יפס (Herr's)** `[p286]`: נמצא גם ב- **Rimi, Maxima**
+- **צ'יפס חלבי (Herr's)** `[p287]`: נמצא גם ב- **Rimi, Maxima**
+- **פריכיות תירס BBQ (Rice Up)** `[p288]`: נמצא גם ב- **Rimi**
+- **שוקולד פרווה (Benjamissimo)** `[p291]`: נמצא גם ב- **Rimi, Maxima**
+- **שוקולד מריר (Vanini)** `[p292]`: נמצא גם ב- **Rimi, Maxima**
+- **עוגיות (Walkers)** `[p304]`: נמצא גם ב- **Rimi, Maxima**
+- **שוקולד צדפים (Guylian)** `[p296]`: נמצא גם ב- **Rimi, Maxima**
+- **עוגיות (Laurieri)** `[p302]`: נמצא גם ב- **Rimi, Maxima**
+- **עוגיות (Matilde Vicenzi)** `[p303]`: נמצא גם ב- **Rimi, Maxima**
+- **קרקר פוקאצ'ה (Casa Milo)** `[p307]`: נמצא גם ב- **Rimi, Maxima**
+- **אבקה להכנת משקה בטעם סוכריות (Jolly Rancher)** `[p314]`: נמצא גם ב- **Rimi, Maxima**
+- **אבקה להכנת משקה בטעם סוכריות (Skittles)** `[p315]`: נמצא גם ב- **Rimi, Maxima**
+- **אבקה להכנת משקה בטעם סוכריות (Kool-Aid)** `[p316]`: נמצא גם ב- **Rimi, Maxima**
+- **קרטיב / שלוק (Warheads)** `[p318]`: נמצא גם ב- **Rimi, Maxima**
+- **לדר פירות (Bob Snail)** `[p319]`: נמצא גם ב- **Maxima**
+- **מסטיק/סוכריה Orbit (Orbit by Wrigley)** `[p320]`: נמצא גם ב- **Maxima**
+- **גלידה חלבית (Häagen-Dazs)** `[p323]`: נמצא גם ב- **Rimi**
+- **גלידות בטעם וניל (Swedish Glace)** `[p467]`: נמצא גם ב- **Rimi, Maxima**
+- **קרם מרשמלו (Durkee Mower)** `[p328]`: נמצא גם ב- **Rimi, Maxima**
+- **גרעיני חמניות (Бабкины семечки)** `[p341]`: נמצא גם ב- **Maxima**
+- **רחת לוקום (Koska)** `[p342]`: נמצא גם ב- **Rimi, Maxima**
+- **בירה (Жигулівське)** `[p344]`: נמצא גם ב- **Rimi, Maxima, Alkoutlet**
+- **פחית מוגז (Airheads)** `[p352]`: נמצא גם ב- **Rimi, Maxima**
+- **פחית מוגז (Coca Cola Company)** `[p353]`: נמצא גם ב- **Rimi, Maxima**
+- **מים מוגזים בטעמים (Maison Perrier)** `[p355]`: נמצא גם ב- **Rimi, Maxima**
+- **מים מינרלים (Voss)** `[p360]`: נמצא גם ב- **Rimi, Maxima**
+- **פחית מוגז (Warheads)** `[p361]`: נמצא גם ב- **Rimi, Maxima**
+- **מים מינרליים מוגזים (Borjomi)** `[p362]`: נמצא גם ב- **Rimi, Maxima**
+- **מיץ תפוחים (Pfanner)** `[p366]`: נמצא גם ב- **Rimi**
+- **משקה תה (Arizona)** `[p376]`: נמצא גם ב- **Rimi, Maxima**
+- **ליקר בנדיקטין DOM (Benedictine D.O.M)** `[p378]`: נמצא גם ב- **Rimi, Maxima, Alkoutlet**
+- **ליקר דיסארונו אורגנלי (Disaronno Originale)** `[p380]`: נמצא גם ב- **Alkoutlet**
+- **ליקר דראמבוי (Drambuie)** `[p381]`: נמצא גם ב- **Maxima, Alkoutlet**
+- **ליקר יגרמייסטר (Jägermeister)** `[p382]`: נמצא גם ב- **Maxima**
+- **ליקר לוקסארדו (Luxardo)** `[p383]`: נמצא גם ב- **Maxima, Alkoutlet**
+- **ליקר טובי 60 (Tubi 60)** `[p384]`: נמצא גם ב- **Rimi, Maxima, Alkoutlet**
+- **רום פלור דה קהיה אקסטרה סקו 4 (Flor de Caña Extra Seco 4)** `[p385]`: נמצא גם ב- **Rimi, Maxima, Alkoutlet**
+- **חלב קוקוס (Cocomi)** `[p388]`: נמצא גם ב- **Rimi, Maxima**
+- **תחליף חלב/יוגורט (The Bridge)** `[p389]`: נמצא גם ב- **Maxima**
+- **סירופ לסודה סטרים (Soda Stream)** `[p390]`: נמצא גם ב- **Rimi, Maxima**
+- **טקילה קזקבל (Cazcabel)** `[p391]`: נמצא גם ב- **Rimi, Maxima**
+- **טקילה סנוטה בלנקו (Cenote Blanco)** `[p392]`: נמצא גם ב- **Rimi, Maxima, Alkoutlet**
+- **טקילה סיירה סילבר (Sierra Silver)** `[p393]`: נמצא גם ב- **Maxima**
+- **טקילה דון חוליו (Don Julio)** `[p470]`: נמצא גם ב- **Rimi, Maxima**
+- **וודקה בלוגה (Beluga)** `[p395]`: נמצא גם ב- **Rimi, Maxima**
+- **ויסקי בופלו טרייס (Buffalo Trace)** `[p405]`: נמצא גם ב- **Rimi, Maxima**
+- **ויסקי ווילד טרקי ריי (Wild Turkey Rye)** `[p412]`: נמצא גם ב- **Rimi, Alkoutlet**
+- **ויסקי וודפורד ריזרב (Woodford Reserve)** `[p413]`: נמצא גם ב- **Rimi, Maxima, Alkoutlet**
+- **ויסקי רויאל סאליוט 21 (Royal Salute 21)** `[p415]`: נמצא גם ב- **Rimi, Maxima, Alkoutlet**
+- **ויסקי טיצ'רס (Teacher's)** `[p469]`: נמצא גם ב- **Rimi, Maxima, Alkoutlet**
+- **ויסקי גלן מוריי (Glen Moray)** `[p471]`: נמצא גם ב- **Maxima**
+- **ויסקי פרופר 12 (Proper No. Twelve)** `[p473]`: נמצא גם ב- **Rimi**
+- **ויסקי ארדבג 10 (Ardbeg 10)** `[p474]`: נמצא גם ב- **Rimi, Maxima, Alkoutlet**
+- **ויסקי לפרויג 10 (Laphroaig 10)** `[p475]`: נמצא גם ב- **Rimi, Maxima, Alkoutlet**
+- **ויסקי לפרויג קווטר קאסק (Laphroaig Quarter Cask)** `[p476]`: נמצא גם ב- **Rimi, Maxima, Alkoutlet**
+- **יין (Luzzatto)** `[p419]`: נמצא גם ב- **Rimi, Maxima, Alkoutlet**
+- **מיונז (ОЛІС)** `[p422]`: נמצא גם ב- **Maxima**
+- **בירה (Chernigivske)** `[p423]`: נמצא גם ב- **Rimi, Maxima, Alkoutlet**
+- **מי מעיינות (Icelandic glacial)** `[p424]`: נמצא גם ב- **Rimi, Maxima**
+- **מים ארטזיים (Fiji)** `[p425]`: נמצא גם ב- **Rimi, Maxima**
+- **ויסקי ג'ים בים בלק (Jim Beam)** `[p764]`: נמצא גם ב- **Rimi**
+- **ויסקי פור רוזס (Four Roses)** `[p765]`: נמצא גם ב- **Maxima**
+- **ויסקי בזיל היידן (Basil Hayden)** `[p767]`: נמצא גם ב- **Rimi, Maxima**
+- **ויסקי מיקטרס US*1 (Michter's)** `[p768]`: נמצא גם ב- **Rimi, Maxima**
+
+## מוצרים שלא הופיעו בחלק מהחנויות (לבדיקה לפני הסרה)
+- **שוקולד צ'יפס (Belcolade)** `[p488]`: לא הופיע החודש באתר של **Gemoss** (ייתכן שאזל זמנית)
+- **אבקת אפייה (Aloja Starkelsen)** `[p51]`: לא הופיע החודש באתר של **Gemoss** (ייתכן שאזל זמנית)
+- **מבחר סוגי שמן (Goccia D'oro)** `[p127]`: לא הופיע החודש באתר של **Rimi, Maxima** (ייתכן שאזל זמנית)
+- **שמן קנולה (Elore)** `[p134]`: לא הופיע החודש באתר של **Gemoss** (ייתכן שאזל זמנית)
+- **שמן זית (Costa D'oro)** `[p141]`: לא הופיע החודש באתר של **Rimi** (ייתכן שאזל זמנית)
+- **פסטה ונודלס (Alb Gold)** `[p167]`: לא הופיע החודש באתר של **Gemoss** (ייתכן שאזל זמנית)
+- **עמילן תפו"א (Alojas)** `[p195]`: לא הופיע החודש באתר של **Gemoss** (ייתכן שאזל זמנית)
+- **רוטב פלפל חריף (Tabasco)** `[p208]`: לא הופיע החודש באתר של **Gemoss** (ייתכן שאזל זמנית)
+- **רוטב סויה (Kikkoman)** `[p211]`: לא הופיע החודש באתר של **Gemoss** (ייתכן שאזל זמנית)
+- **סוכר /סוגים (Tate & Lyle)** `[p222]`: לא הופיע החודש באתר של **Gemoss** (ייתכן שאזל זמנית)
+- **סירופ בטעמים (Monin)** `[p225]`: לא הופיע החודש באתר של **Gemoss** (ייתכן שאזל זמנית)
+- **גבינה טופו (Mori-nu Morinaga)** `[p241]`: לא הופיע החודש באתר של **Gemoss** (ייתכן שאזל זמנית)
+- **סוכריות מנתול (Fisherman's Friend)** `[p273]`: לא הופיע החודש באתר של **Rimi, Gemoss** (ייתכן שאזל זמנית)
+- **צ'יפס (Eat Real)** `[p285]`: לא הופיע החודש באתר של **Gemoss** (ייתכן שאזל זמנית)
+- **תחליף חלב/יוגורט (The Bridge)** `[p389]`: לא הופיע החודש באתר של **Gemoss** (ייתכן שאזל זמנית)
+- **ויסקי ג'נטלמן ג'ק (Jack Daniel's Gentleman Jack)** `[p407]`: לא הופיע החודש באתר של **Rimi, Alkoutlet** (ייתכן שאזל זמנית)
+- **ויסקי מייקרס מארק (Maker's Mark)** `[p410]`: לא הופיע החודש באתר של **Rimi, Maxima** (ייתכן שאזל זמנית)
+- **ויסקי ג'ק דניאל'ס סינגל בארל (Jack Daniel's Single Barrel)** `[p766]`: לא הופיע החודש באתר של **Rimi, Alkoutlet** (ייתכן שאזל זמנית)
